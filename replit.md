@@ -1,0 +1,96 @@
+# ExamCoach AI - Replit Configuration
+
+## Overview
+
+ExamCoach AI is a comprehensive exam preparation platform that provides AI-powered practice questions, personalized tutoring, and progress tracking for various standardized tests (IELTS, TOEFL, CELPIP, CAE). The application features a React frontend with Express.js backend, utilizing OpenAI for intelligent question generation and tutoring capabilities.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite for fast development and optimized builds
+- **UI Library**: Shadcn/ui components with Radix UI primitives
+- **Styling**: Tailwind CSS with custom design tokens
+- **State Management**: TanStack Query for server state management
+- **Routing**: Wouter for lightweight client-side routing
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **Language**: TypeScript with ES modules
+- **API Design**: RESTful API with structured route handlers
+- **Middleware**: Custom logging and error handling
+
+### Key Design Decisions
+- **Monorepo Structure**: Single repository with client/server/shared directories for code organization
+- **Type Safety**: Full TypeScript implementation across frontend and backend
+- **Component System**: Modular UI components with consistent design system
+- **Development Experience**: Hot module replacement and runtime error overlays for rapid development
+
+## Key Components
+
+### Frontend Components
+- **Header**: Navigation and user interface
+- **Question Display**: Interactive question presentation with timer functionality
+- **Progress Charts**: Visual progress tracking with circular progress indicators
+- **AI Tutor Modal**: Chat interface for AI-powered tutoring sessions
+- **Weakness Analysis**: Personalized learning insights and recommendations
+
+### Backend Services
+- **OpenAI Integration**: Question generation, answer explanation, and tutoring chat
+- **Storage Layer**: Abstracted data persistence with in-memory implementation
+- **Route Handlers**: Structured API endpoints for questions, sessions, and user progress
+
+### Shared Schema
+- **Database Models**: User, questions, practice sessions, and progress tracking
+- **Validation**: Zod schemas for type-safe data validation
+- **Type Definitions**: Shared TypeScript interfaces between client and server
+
+## Data Flow
+
+1. **Question Generation**: User selects exam type and difficulty → AI generates contextual questions → Questions stored and served to frontend
+2. **Practice Sessions**: User answers questions → Responses tracked with timing → Progress calculated and stored
+3. **AI Tutoring**: User asks questions → OpenAI processes context → Conversational responses provided
+4. **Progress Tracking**: Session data aggregated → Weakness analysis performed → Personalized recommendations generated
+
+## External Dependencies
+
+### Core Dependencies
+- **OpenAI API**: GPT-4o model for question generation and tutoring
+- **Neon Database**: PostgreSQL-compatible serverless database (configured but not yet implemented)
+- **Drizzle ORM**: Type-safe database operations with PostgreSQL dialect
+
+### UI and Development
+- **Radix UI**: Accessible component primitives
+- **Tailwind CSS**: Utility-first styling framework
+- **React Hook Form**: Form management with validation
+- **Date-fns**: Date manipulation utilities
+
+### Development Tools
+- **Vite**: Build tool with HMR and optimization
+- **ESBuild**: Fast TypeScript compilation for production
+- **TSX**: TypeScript execution for development server
+
+## Deployment Strategy
+
+### Development
+- **Local Development**: `npm run dev` starts both frontend and backend with hot reloading
+- **Type Checking**: `npm run check` validates TypeScript across the entire codebase
+- **Database Migrations**: `npm run db:push` applies schema changes
+
+### Production Build
+- **Frontend**: Vite builds optimized static assets to `dist/public`
+- **Backend**: ESBuild bundles server code to `dist/index.js`
+- **Deployment**: `npm start` runs production server serving both API and static files
+
+### Environment Configuration
+- **DATABASE_URL**: PostgreSQL connection string for Drizzle ORM
+- **OPENAI_API_KEY**: Required for AI-powered features
+- **NODE_ENV**: Environment detection for build optimization
+
+## Changelog
+- July 02, 2025. Initial setup
+- July 02, 2025. Added separate Questions page for browsing and generating practice questions, updated navigation to include 4 distinct pages (Practice, Questions, Progress, AI Tutor)
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.

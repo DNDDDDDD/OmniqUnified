@@ -1,0 +1,113 @@
+import { Link, useLocation } from "wouter";
+import { GraduationCap, Menu, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useQuery } from "@tanstack/react-query";
+
+export default function Header() {
+  const [location] = useLocation();
+  
+  const { data: user } = useQuery({
+    queryKey: ["/api/user"],
+  });
+
+  const isActive = (path: string) => {
+    if (path === "/" && location === "/") return true;
+    if (path !== "/" && location.startsWith(path)) return true;
+    return false;
+  };
+
+  const navigation = [
+    { name: "Practice", href: "/" },
+    { name: "Questions", href: "/questions" },
+    { name: "Progress", href: "/progress" },
+    { name: "AI Tutor", href: "/ai-tutor" },
+  ];
+
+  return (
+    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+              <GraduationCap className="text-white" size={16} />
+            </div>
+            <h1 className="text-xl font-bold text-primary">ExamCoach AI</h1>
+          </div>
+          
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex space-x-6">
+            {navigation.map((item) => (
+              <Link key={item.name} href={item.href}>
+                <a
+                  className={`transition-colors pb-1 ${
+                    isActive(item.href)
+                      ? "text-primary font-medium border-b-2 border-primary"
+                      : "text-textSecondary hover:text-primary"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              </Link>
+            ))}
+          </nav>
+
+          {/* Mobile Menu */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden">
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right">
+              <div className="flex flex-col space-y-4 mt-6">
+                {navigation.map((item) => (
+                  <Link key={item.name} href={item.href}>
+                    <a
+                      className={`block py-2 px-3 rounded-lg transition-colors ${
+                        isActive(item.href)
+                          ? "bg-primary text-white font-medium"
+                          : "text-textSecondary hover:bg-gray-100"
+                      }`}
+                    >
+                      {item.name}
+                    </a>
+                  </Link>
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
+
+          {/* User Profile */}
+          <div className="hidden md:flex items-center space-x-3">
+            <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+              <User className="text-white" size={14} />
+            </div>
+            <span className="text-sm font-medium">
+              {user?.username || "Guest"}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Tabs */}
+      <div className="md:hidden bg-white border-b border-gray-200">
+        <div className="flex overflow-x-auto px-4 py-2 space-x-6">
+          {navigation.map((item) => (
+            <Link key={item.name} href={item.href}>
+              <a
+                className={`whitespace-nowrap pb-1 transition-colors ${
+                  isActive(item.href)
+                    ? "text-primary font-medium border-b-2 border-primary"
+                    : "text-textSecondary"
+                }`}
+              >
+                {item.name}
+              </a>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </header>
+  );
+}
