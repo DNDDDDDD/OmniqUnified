@@ -1,8 +1,8 @@
-# ExamCoach AI - Replit Configuration
+# PrepAI - Replit Configuration
 
 ## Overview
 
-ExamCoach AI is a comprehensive exam preparation platform that provides AI-powered practice questions, personalized tutoring, and progress tracking for various standardized tests (IELTS, TOEFL, CELPIP, CAE). The application features a React frontend with Express.js backend, utilizing OpenAI for intelligent question generation and tutoring capabilities.
+PrepAI is a comprehensive exam preparation platform that provides AI-powered practice questions, personalized tutoring, and progress tracking for various standardized tests (IELTS, TOEFL, CELPIP, CAE). The application features a React frontend with Express.js backend, utilizing OpenAI for intelligent question generation and tutoring capabilities.
 
 ## System Architecture
 
@@ -90,6 +90,7 @@ ExamCoach AI is a comprehensive exam preparation platform that provides AI-power
 ## Changelog
 - July 02, 2025. Initial setup
 - July 02, 2025. Added separate Questions page for browsing and generating practice questions, updated navigation to include 4 distinct pages (Practice, Questions, Progress, AI Tutor)
+- July 08, 2025. Transformed AI Tutor page into modern messaging interface with WhatsApp-like design, integrated OpenAI API for intelligent responses, changed app name from ExamCoach AI to PrepAI
 
 ## User Preferences
 

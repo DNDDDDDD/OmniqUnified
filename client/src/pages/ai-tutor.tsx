@@ -1,262 +1,266 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useState, useRef, useEffect } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import Header from "@/components/header";
-import AiTutorModal from "@/components/ai-tutor-modal";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { 
   Bot, 
-  MessageSquare, 
-  BookOpen, 
-  HelpCircle, 
-  Lightbulb,
-  Clock,
-  Plus
+  User,
+  Send, 
+  Paperclip, 
+  Mic, 
+  MoreHorizontal,
+  Phone,
+  Video
 } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+import { ChatMessage } from "@/lib/types";
 
 export default function AiTutor() {
-  const [modalOpen, setModalOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   // Get user data
   const { data: user } = useQuery({
     queryKey: ["/api/user"],
   });
 
-  // Get chat sessions
-  const { data: sessions = [] } = useQuery({
-    queryKey: [`/api/tutor/sessions/${user?.id}`],
-    enabled: !!user?.id
+  // Auto-scroll to bottom when new messages arrive
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      const scrollContainer = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
+      if (scrollContainer) {
+        scrollContainer.scrollTop = scrollContainer.scrollHeight;
+      }
+    }
+  }, [messages]);
+
+  const chatMutation = useMutation({
+    mutationFn: async (userMessage: string) => {
+      const response = await apiRequest("/api/tutor/chat", {
+        method: "POST",
+        body: { message: userMessage, userId: user?.id },
+      });
+      return response;
+    },
+    onSuccess: (data) => {
+      setMessages(prev => [...prev, 
+        { role: "user", content: message, timestamp: new Date().toISOString() },
+        { role: "assistant", content: data.response, timestamp: new Date().toISOString() }
+      ]);
+      setMessage("");
+    },
+    onError: (error: any) => {
+      setMessages(prev => [...prev, 
+        { role: "user", content: message, timestamp: new Date().toISOString() },
+        { role: "assistant", content: "I apologize, but I'm currently experiencing some issues. This could be due to API quota limits or connectivity problems. Please try again in a moment, or contact support if the issue persists.", timestamp: new Date().toISOString() }
+      ]);
+      setMessage("");
+    },
   });
 
-  const quickPrompts = [
-    {
-      title: "Grammar Help",
-      prompt: "Can you explain the difference between present perfect and past simple?",
-      icon: BookOpen,
-      category: "Grammar"
-    },
-    {
-      title: "Essay Structure",
-      prompt: "How should I structure an IELTS Task 2 essay?",
-      icon: HelpCircle,
-      category: "Writing"
-    },
-    {
-      title: "Vocabulary Tips",
-      prompt: "What are some advanced vocabulary words for academic writing?",
-      icon: Lightbulb,
-      category: "Vocabulary"
-    },
-    {
-      title: "Speaking Practice",
-      prompt: "Give me some common IELTS Speaking Part 2 topics to practice.",
-      icon: MessageSquare,
-      category: "Speaking"
-    },
-    {
-      title: "Reading Strategies",
-      prompt: "What are the best strategies for IELTS reading comprehension?",
-      icon: BookOpen,
-      category: "Reading"
-    },
-    {
-      title: "Time Management",
-      prompt: "How can I manage my time better during the actual exam?",
-      icon: Clock,
-      category: "Strategy"
+  const handleSendMessage = () => {
+    if (!message.trim()) return;
+    chatMutation.mutate(message);
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
     }
+  };
+
+  const quickMessages = [
+    "How can I improve my reading speed?",
+    "What are common grammar mistakes to avoid?",
+    "How should I prepare for the speaking section?",
+    "Can you explain the difference between IELTS and TOEFL?",
+    "What's the best way to expand my vocabulary?",
+    "How can I manage time during the exam?"
   ];
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
-
-  const getLastMessage = (messages: any[]) => {
-    if (!messages || messages.length === 0) return "No messages yet";
-    const lastMessage = messages[messages.length - 1];
-    return lastMessage.content.length > 60 
-      ? lastMessage.content.substring(0, 60) + "..."
-      : lastMessage.content;
-  };
-
   return (
-    <div className="min-h-screen bg-background-gray">
+    <div className="min-h-screen bg-gray-50">
       <Header />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mobile-bottom-safe">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center space-x-3 mb-4">
-            <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
-              <Bot className="text-white" size={24} />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-textPrimary">AI Tutor</h1>
-              <p className="text-textSecondary">Get personalized help with your exam preparation</p>
+      
+      <main className="max-w-4xl mx-auto px-4 py-6 mobile-bottom-safe">
+        {/* Chat Container */}
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+          {/* Chat Header */}
+          <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <Avatar className="w-10 h-10 border-2 border-white/20">
+                    <AvatarFallback className="bg-white/10 text-white">
+                      <Bot className="w-5 h-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white"></div>
+                </div>
+                <div>
+                  <h2 className="text-white font-semibold text-lg">AI Tutor</h2>
+                  <p className="text-blue-100 text-sm">Always here to help • Online</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 rounded-full p-2">
+                  <Phone className="w-5 h-5" />
+                </Button>
+                <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 rounded-full p-2">
+                  <Video className="w-5 h-5" />
+                </Button>
+                <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 rounded-full p-2">
+                  <MoreHorizontal className="w-5 h-5" />
+                </Button>
+              </div>
             </div>
           </div>
-          
-          <Button 
-            onClick={() => setModalOpen(true)}
-            className="bg-accent hover:bg-orange-600 text-white"
-          >
-            <Plus size={16} className="mr-2" />
-            Start New Chat
-          </Button>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Quick Prompts */}
-          <div className="lg:col-span-2">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Lightbulb size={20} />
-                  <span>Quick Help Topics</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {quickPrompts.map((prompt, index) => (
-                    <div
-                      key={index}
-                      onClick={() => setModalOpen(true)}
-                      className="p-4 border border-gray-200 rounded-lg hover:border-accent hover:bg-orange-50 cursor-pointer transition-all"
-                    >
-                      <div className="flex items-start space-x-3">
-                        <div className="w-10 h-10 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <prompt.icon className="text-accent" size={16} />
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-2 mb-2">
-                            <h4 className="font-semibold text-textPrimary">{prompt.title}</h4>
-                            <Badge variant="secondary" className="text-xs">
-                              {prompt.category}
-                            </Badge>
-                          </div>
-                          <p className="text-sm text-textSecondary">{prompt.prompt}</p>
+          {/* Messages Area */}
+          <div className="h-[500px] flex flex-col">
+            <ScrollArea className="flex-1 px-6 py-4" ref={scrollAreaRef}>
+              {messages.length === 0 ? (
+                <div className="flex flex-col items-center justify-center h-full text-center py-12">
+                  <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                    <Bot className="w-10 h-10 text-white" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Welcome to AI Tutor!</h3>
+                  <p className="text-gray-600 mb-6 max-w-md">
+                    I'm here to help you with your exam preparation. Ask me anything about grammar, vocabulary, study strategies, or exam tips.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-md">
+                    {quickMessages.slice(0, 4).map((msg, index) => (
+                      <Button
+                        key={index}
+                        variant="outline"
+                        size="sm"
+                        className="text-xs h-9 px-3 text-left justify-start hover:bg-blue-50 hover:border-blue-200 transition-colors"
+                        onClick={() => setMessage(msg)}
+                      >
+                        {msg}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {messages.map((msg, index) => (
+                    <div key={index} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                      {msg.role === 'assistant' && (
+                        <Avatar className="w-8 h-8 flex-shrink-0">
+                          <AvatarFallback className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                            <Bot className="w-4 h-4" />
+                          </AvatarFallback>
+                        </Avatar>
+                      )}
+                      <div className={`max-w-[75%] rounded-2xl px-4 py-3 shadow-sm ${
+                        msg.role === 'user' 
+                          ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-br-md' 
+                          : 'bg-gray-100 text-gray-900 rounded-bl-md border border-gray-200'
+                      }`}>
+                        <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
+                        <span className={`text-xs mt-1 block ${
+                          msg.role === 'user' ? 'text-blue-100' : 'text-gray-500'
+                        }`}>
+                          {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </span>
+                      </div>
+                      {msg.role === 'user' && (
+                        <Avatar className="w-8 h-8 flex-shrink-0">
+                          <AvatarFallback className="bg-gray-600 text-white">
+                            <User className="w-4 h-4" />
+                          </AvatarFallback>
+                        </Avatar>
+                      )}
+                    </div>
+                  ))}
+                  {chatMutation.isPending && (
+                    <div className="flex gap-3">
+                      <Avatar className="w-8 h-8">
+                        <AvatarFallback className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                          <Bot className="w-4 h-4" />
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="bg-gray-100 rounded-2xl rounded-bl-md px-4 py-3 border border-gray-200">
+                        <div className="flex items-center gap-1">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+                          <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                          <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                         </div>
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
-              </CardContent>
-            </Card>
-          </div>
+              )}
+            </ScrollArea>
 
-          {/* Recent Chats */}
-          <div>
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <MessageSquare size={20} />
-                  <span>Recent Chats</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {sessions.length === 0 ? (
-                  <div className="text-center py-8 text-textSecondary">
-                    <Bot size={48} className="mx-auto mb-4 opacity-50" />
-                    <p className="font-medium mb-2">No chat history yet</p>
-                    <p className="text-sm">Start a conversation to get personalized help!</p>
+            {/* Message Input */}
+            <div className="border-t border-gray-200 p-4 bg-gray-50">
+              <div className="flex items-end gap-3">
+                <div className="flex-1 relative">
+                  <Input
+                    placeholder="Type your message..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    onKeyPress={handleKeyPress}
+                    disabled={chatMutation.isPending}
+                    className="pr-20 py-3 rounded-3xl border-gray-300 focus:border-blue-500 focus:ring-blue-500 bg-white shadow-sm"
+                  />
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="w-8 h-8 p-0 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full"
+                    >
+                      <Paperclip className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="w-8 h-8 p-0 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full"
+                    >
+                      <Mic className="w-4 h-4" />
+                    </Button>
                   </div>
-                ) : (
-                  <div className="space-y-3">
-                    {sessions.slice(0, 5).map((session) => (
-                      <div
-                        key={session.id}
-                        onClick={() => setModalOpen(true)}
-                        className="p-3 border border-gray-200 rounded-lg hover:border-accent hover:bg-orange-50 cursor-pointer transition-all"
-                      >
-                        <div className="flex items-start space-x-3">
-                          <div className="w-8 h-8 bg-accent bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
-                            <Bot className="text-accent" size={14} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm text-textPrimary font-medium mb-1">
-                              Chat Session
-                            </p>
-                            <p className="text-xs text-textSecondary truncate">
-                              {getLastMessage(session.messages)}
-                            </p>
-                            <p className="text-xs text-textSecondary mt-1">
-                              {session.updatedAt && formatDate(session.updatedAt)}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                </div>
+                <Button
+                  onClick={handleSendMessage}
+                  disabled={!message.trim() || chatMutation.isPending}
+                  className="w-12 h-12 p-0 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:bg-gray-300 shadow-lg"
+                >
+                  <Send className="w-5 h-5" />
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Features Section */}
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle>What can the AI Tutor help you with?</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <BookOpen className="text-primary" size={24} />
-                </div>
-                <h4 className="font-semibold mb-2">Grammar & Vocabulary</h4>
-                <p className="text-sm text-textSecondary">
-                  Get explanations of grammar rules, vocabulary usage, and common mistakes.
-                </p>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-16 h-16 bg-secondary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <MessageSquare className="text-secondary" size={24} />
-                </div>
-                <h4 className="font-semibold mb-2">Writing Feedback</h4>
-                <p className="text-sm text-textSecondary">
-                  Improve your essays with structure tips, vocabulary suggestions, and style advice.
-                </p>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-16 h-16 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <HelpCircle className="text-accent" size={24} />
-                </div>
-                <h4 className="font-semibold mb-2">Exam Strategies</h4>
-                <p className="text-sm text-textSecondary">
-                  Learn time management, question types, and test-taking strategies.
-                </p>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Clock className="text-purple-600" size={24} />
-                </div>
-                <h4 className="font-semibold mb-2">24/7 Support</h4>
-                <p className="text-sm text-textSecondary">
-                  Get instant answers anytime you need help with your preparation.
-                </p>
-              </div>
+        {/* Quick Actions */}
+        {messages.length > 0 && (
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">Quick Questions</h3>
+            <div className="flex flex-wrap gap-2">
+              {quickMessages.map((msg, index) => (
+                <Button
+                  key={index}
+                  variant="outline"
+                  size="sm"
+                  className="text-sm h-9 px-4 rounded-full hover:bg-blue-50 hover:border-blue-200 transition-colors"
+                  onClick={() => setMessage(msg)}
+                >
+                  {msg}
+                </Button>
+              ))}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        )}
       </main>
-
-      {/* AI Tutor Modal */}
-      {user && (
-        <AiTutorModal
-          isOpen={modalOpen}
-          onClose={() => setModalOpen(false)}
-          userId={user.id}
-        />
-      )}
     </div>
   );
 }
