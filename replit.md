@@ -80,6 +80,7 @@ PrepAI is a comprehensive exam preparation platform that provides AI-powered pra
 ### Production Build
 - **Frontend**: Vite builds optimized static assets to `dist/public`
 - **Backend**: ESBuild bundles server code to `dist/index.js`
+- **Deployment Preparation**: Run `./build-deploy.sh` to build and prepare files for deployment (copies client files from `dist/public` to `dist` root for proper Replit deployment structure)
 - **Deployment**: `npm start` runs production server serving both API and static files
 
 ### Environment Configuration
@@ -92,6 +93,7 @@ PrepAI is a comprehensive exam preparation platform that provides AI-powered pra
 - July 02, 2025. Added separate Questions page for browsing and generating practice questions, updated navigation to include 4 distinct pages (Practice, Questions, Progress, AI Tutor)
 - July 08, 2025. Transformed AI Tutor page into modern messaging interface with WhatsApp-like design, integrated OpenAI API for intelligent responses, changed app name from ExamCoach AI to PrepAI
 - July 08, 2025. Complete EdTech redesign with modern educational color scheme, gradient backgrounds, interactive animations, and professional UI components optimized for learning experience
+- July 08, 2025. Fixed deployment issue by creating build-deploy.sh script that copies client files from dist/public to dist/ for proper Replit deployment structure
 
 ## User Preferences
 
