@@ -85,14 +85,14 @@ export default function AiTutor() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
       <Header />
       
       <main className="max-w-4xl mx-auto px-4 py-6 mobile-bottom-safe">
         {/* Chat Container */}
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-3xl shadow-2xl border border-indigo-100 overflow-hidden">
           {/* Chat Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+          <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative">
@@ -201,7 +201,7 @@ export default function AiTutor() {
             </ScrollArea>
 
             {/* Message Input */}
-            <div className="border-t border-gray-200 p-4 bg-gray-50">
+            <div className="border-t border-indigo-100 p-4 bg-gradient-to-r from-indigo-50 to-purple-50">
               <div className="flex items-end gap-3">
                 <div className="flex-1 relative">
                   <Input
@@ -210,20 +210,20 @@ export default function AiTutor() {
                     onChange={(e) => setMessage(e.target.value)}
                     onKeyPress={handleKeyPress}
                     disabled={chatMutation.isPending}
-                    className="pr-20 py-3 rounded-3xl border-gray-300 focus:border-blue-500 focus:ring-blue-500 bg-white shadow-sm"
+                    className="pr-20 py-3 rounded-3xl border-indigo-200 focus:border-indigo-500 focus:ring-indigo-500 bg-white shadow-sm"
                   />
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="w-8 h-8 p-0 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full"
+                      className="w-8 h-8 p-0 text-indigo-400 hover:text-indigo-600 hover:bg-indigo-100 rounded-full"
                     >
                       <Paperclip className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="w-8 h-8 p-0 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full"
+                      className="w-8 h-8 p-0 text-indigo-400 hover:text-indigo-600 hover:bg-indigo-100 rounded-full"
                     >
                       <Mic className="w-4 h-4" />
                     </Button>
@@ -232,7 +232,7 @@ export default function AiTutor() {
                 <Button
                   onClick={handleSendMessage}
                   disabled={!message.trim() || chatMutation.isPending}
-                  className="w-12 h-12 p-0 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:bg-gray-300 shadow-lg"
+                  className="w-12 h-12 p-0 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:bg-gray-300 shadow-lg transform hover:scale-105 transition-all"
                 >
                   <Send className="w-5 h-5" />
                 </Button>

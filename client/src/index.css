@@ -3,34 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 98%);
-  --foreground: hsl(213, 14%, 13%);
-  --muted: hsl(210, 40%, 96%);
-  --muted-foreground: hsl(215, 16%, 47%);
+  --background: hsl(248, 100%, 99%);
+  --foreground: hsl(231, 30%, 15%);
+  --muted: hsl(244, 50%, 96%);
+  --muted-foreground: hsl(226, 15%, 50%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(213, 14%, 13%);
+  --popover-foreground: hsl(231, 30%, 15%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(213, 14%, 13%);
-  --border: hsl(214, 32%, 91%);
-  --input: hsl(214, 32%, 91%);
-  --primary: hsl(207, 90%, 54%);
-  --primary-foreground: hsl(211, 100%, 99%);
-  --secondary: hsl(142, 71%, 45%);
-  --secondary-foreground: hsl(211, 100%, 99%);
-  --accent: hsl(33, 100%, 52%);
-  --accent-foreground: hsl(211, 100%, 99%);
+  --card-foreground: hsl(231, 30%, 15%);
+  --border: hsl(240, 30%, 90%);
+  --input: hsl(240, 30%, 90%);
+  --primary: hsl(249, 89%, 65%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(271, 91%, 65%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(160, 84%, 39%);
+  --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 9%, 98%);
-  --ring: hsl(213, 14%, 13%);
-  --radius: 0.5rem;
+  --ring: hsl(249, 89%, 65%);
+  --radius: 0.75rem;
   
-  /* Custom colors matching design */
-  --textPrimary: hsl(213, 14%, 13%);
-  --textSecondary: hsl(215, 16%, 47%);
-  --success: hsl(122, 39%, 49%);
-  --warning: hsl(33, 93%, 54%);
+  /* EdTech specific colors */
+  --textPrimary: hsl(231, 30%, 15%);
+  --textSecondary: hsl(226, 15%, 50%);
+  --success: hsl(160, 84%, 39%);
+  --warning: hsl(43, 96%, 56%);
   --error: hsl(0, 65%, 51%);
-  --background-gray: hsl(210, 17%, 98%);
+  --learning: hsl(271, 91%, 65%);
+  --progress: hsl(160, 84%, 39%);
+  --background-gray: hsl(244, 50%, 96%);
+  --achievement: hsl(32, 95%, 60%);
+  --quiz: hsl(282, 100%, 75%);
+  --streak: hsl(9, 100%, 64%);
 }
 
 .dark {
@@ -115,9 +120,128 @@
   border-color: var(--error);
 }
 
+/* EdTech specific utility classes */
+.text-learning {
+  color: var(--learning);
+}
+
+.text-progress {
+  color: var(--progress);
+}
+
+.text-achievement {
+  color: var(--achievement);
+}
+
+.text-quiz {
+  color: var(--quiz);
+}
+
+.text-streak {
+  color: var(--streak);
+}
+
+.bg-learning {
+  background-color: var(--learning);
+}
+
+.bg-progress {
+  background-color: var(--progress);
+}
+
+.bg-achievement {
+  background-color: var(--achievement);
+}
+
+.bg-quiz {
+  background-color: var(--quiz);
+}
+
+.bg-streak {
+  background-color: var(--streak);
+}
+
 /* Smooth transitions */
 .transition-all {
   transition: all 0.2s ease-in-out;
+}
+
+/* EdTech Components */
+@layer components {
+  .learning-card {
+    @apply bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:scale-105;
+  }
+  
+  .progress-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+  
+  .edtech-button {
+    @apply bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .study-metric {
+    @apply bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300;
+  }
+  
+  .achievement-badge {
+    @apply inline-flex items-center gap-2 bg-gradient-to-r from-green-400 to-emerald-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg;
+  }
+  
+  .quiz-card {
+    @apply bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300;
+  }
+  
+  .streak-indicator {
+    @apply bg-gradient-to-r from-orange-400 to-red-500 text-white px-3 py-1 rounded-full text-sm font-medium;
+  }
+}
+
+/* Custom EdTech animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  100% { width: var(--progress-width); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.progress-bar {
+  animation: progress-fill 1.5s ease-out forwards;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Custom scrollbar for chat */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: hsl(244, 50%, 96%);
+  border-radius: 10px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(240, 30%, 90%);
+  border-radius: 10px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(226, 15%, 50%);
 }
 
 /* Mobile bottom navigation padding */

@@ -19,7 +19,8 @@ import {
   Bot,
   Lightbulb,
   Trophy,
-  X
+  X,
+  GraduationCap
 } from "lucide-react";
 
 export default function Home() {
@@ -97,31 +98,31 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-background-gray">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
       <Header />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mobile-bottom-safe">
         {/* Welcome Section */}
         <div className="mb-8">
-          <div className="bg-gradient-to-r from-primary to-blue-600 rounded-2xl p-6 text-white">
+          <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-8 text-white shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold mb-2">Ready to ace your exam?</h2>
-                <p className="text-blue-100 mb-4">Continue your {selectedExam} preparation journey</p>
-                <div className="flex items-center space-x-4 text-sm">
-                  <div className="flex items-center space-x-1">
-                    <Flame className="text-accent" size={16} />
-                    <span>{user?.streak || 0} day streak</span>
+                <h2 className="text-3xl font-bold mb-2">Ready to ace your exam?</h2>
+                <p className="text-indigo-100 mb-4 text-lg">Continue your {selectedExam} preparation journey</p>
+                <div className="flex items-center space-x-6 text-sm">
+                  <div className="flex items-center space-x-2 bg-white bg-opacity-20 px-3 py-1 rounded-full">
+                    <Flame className="text-orange-300" size={16} />
+                    <span className="font-medium">{user?.streak || 0} day streak</span>
                   </div>
-                  <div className="flex items-center space-x-1">
-                    <Target className="text-secondary" size={16} />
-                    <span>{user?.overallAccuracy || 0}% accuracy</span>
+                  <div className="flex items-center space-x-2 bg-white bg-opacity-20 px-3 py-1 rounded-full">
+                    <Target className="text-green-300" size={16} />
+                    <span className="font-medium">{user?.overallAccuracy || 0}% accuracy</span>
                   </div>
                 </div>
               </div>
               <div className="hidden sm:block">
-                <div className="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
-                  <TrendingUp size={32} />
+                <div className="w-24 h-24 bg-gradient-to-br from-white/20 to-white/10 rounded-2xl flex items-center justify-center backdrop-blur-sm">
+                  <GraduationCap size={36} className="text-white" />
                 </div>
               </div>
             </div>
@@ -131,31 +132,31 @@ export default function Home() {
         {/* Exam Selector */}
         <div className="mb-8">
           <h3 className="text-lg font-semibold mb-4">Choose Your Exam</h3>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {examTypes.map((exam) => (
               <Card
                 key={exam.id}
-                className={`cursor-pointer transition-all hover:shadow-md ${
+                className={`cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 ${
                   selectedExam === exam.name
-                    ? "border-2 border-primary shadow-sm"
-                    : "border border-gray-200"
+                    ? "border-2 border-indigo-500 shadow-lg bg-gradient-to-br from-indigo-50 to-purple-50"
+                    : "border border-gray-200 hover:border-indigo-200"
                 }`}
                 onClick={() => setSelectedExam(exam.name)}
               >
-                <CardContent className="p-4 text-center">
-                  <div className={`w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-3 ${
+                <CardContent className="p-6 text-center">
+                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
                     selectedExam === exam.name 
-                      ? "bg-primary bg-opacity-10" 
-                      : "bg-gray-100"
+                      ? "bg-gradient-to-r from-indigo-500 to-purple-600 shadow-lg" 
+                      : "bg-gradient-to-br from-gray-100 to-gray-200"
                   }`}>
-                    <BookOpen className={selectedExam === exam.name ? "text-primary" : "text-textSecondary"} size={20} />
+                    <BookOpen className={selectedExam === exam.name ? "text-white" : "text-textSecondary"} size={24} />
                   </div>
-                  <h4 className={`font-semibold mb-1 ${
-                    selectedExam === exam.name ? "text-primary" : "text-textPrimary"
+                  <h4 className={`font-bold mb-2 ${
+                    selectedExam === exam.name ? "text-indigo-600" : "text-textPrimary"
                   }`}>
                     {exam.name}
                   </h4>
-                  <p className="text-xs text-textSecondary">
+                  <p className="text-sm text-textSecondary">
                     {exam.name === "IELTS" ? "Most Popular" : 
                      exam.name === "TOEFL" ? "Academic" :
                      exam.name === "CELPIP" ? "Canadian" : "Advanced"}
@@ -168,27 +169,32 @@ export default function Home() {
 
         {/* Quick Actions */}
         <div className="mb-8">
-          <h3 className="text-lg font-semibold mb-4">Quick Practice</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <h3 className="text-2xl font-bold mb-6 text-textPrimary">Quick Practice</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {quickActions.map((action) => (
               <Link
                 key={action.section}
                 href={`/practice?exam=${selectedExam}&section=${action.section}`}
               >
-                <Card className="hover:shadow-md transition-all cursor-pointer">
-                  <CardContent className="p-5">
-                    <div className="flex items-center space-x-3 mb-3">
-                      <div className={`w-10 h-10 ${action.color} rounded-lg flex items-center justify-center`}>
-                        <action.icon size={20} />
+                <Card className="learning-card hover:shadow-xl transition-all duration-300 cursor-pointer group">
+                  <CardContent className="p-6">
+                    <div className="flex items-center space-x-4 mb-4">
+                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ${
+                        action.section === "Reading" ? "bg-gradient-to-r from-blue-500 to-indigo-500" :
+                        action.section === "Listening" ? "bg-gradient-to-r from-green-500 to-emerald-500" :
+                        action.section === "Writing" ? "bg-gradient-to-r from-purple-500 to-pink-500" :
+                        "bg-gradient-to-r from-orange-500 to-red-500"
+                      }`}>
+                        <action.icon size={24} className="text-white" />
                       </div>
                       <div>
-                        <h4 className="font-semibold">{action.title}</h4>
-                        <p className="text-xs text-textSecondary">{action.description}</p>
+                        <h4 className="font-bold text-textPrimary">{action.title}</h4>
+                        <p className="text-sm text-textSecondary">{action.description}</p>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-textSecondary">{action.duration}</span>
-                      <Badge variant="secondary" className="text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-textSecondary font-medium">{action.duration}</span>
+                      <Badge className="bg-gradient-to-r from-green-400 to-emerald-500 text-white border-none">
                         Ready
                       </Badge>
                     </div>
