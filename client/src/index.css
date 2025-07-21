@@ -3,39 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(248, 100%, 99%);
-  --foreground: hsl(231, 30%, 15%);
-  --muted: hsl(244, 50%, 96%);
-  --muted-foreground: hsl(226, 15%, 50%);
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(220, 13%, 13%);
+  --muted: hsl(220, 13%, 95%);
+  --muted-foreground: hsl(220, 8%, 46%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(231, 30%, 15%);
+  --popover-foreground: hsl(220, 13%, 13%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(231, 30%, 15%);
-  --border: hsl(240, 30%, 90%);
-  --input: hsl(240, 30%, 90%);
-  --primary: hsl(249, 89%, 65%);
+  --card-foreground: hsl(220, 13%, 13%);
+  --border: hsl(220, 13%, 91%);
+  --input: hsl(220, 13%, 91%);
+  --primary: hsl(158, 64%, 52%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(271, 91%, 65%);
+  --secondary: hsl(217, 91%, 60%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --accent: hsl(160, 84%, 39%);
+  --accent: hsl(38, 92%, 50%);
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 9%, 98%);
-  --ring: hsl(249, 89%, 65%);
+  --ring: hsl(158, 64%, 52%);
   --radius: 0.75rem;
   
-  /* EdTech specific colors */
-  --textPrimary: hsl(231, 30%, 15%);
-  --textSecondary: hsl(226, 15%, 50%);
-  --success: hsl(160, 84%, 39%);
-  --warning: hsl(43, 96%, 56%);
-  --error: hsl(0, 65%, 51%);
-  --learning: hsl(271, 91%, 65%);
-  --progress: hsl(160, 84%, 39%);
-  --background-gray: hsl(244, 50%, 96%);
-  --achievement: hsl(32, 95%, 60%);
-  --quiz: hsl(282, 100%, 75%);
-  --streak: hsl(9, 100%, 64%);
+  /* Omniq Brand Colors - Modern, Clean, Confident */
+  --omniq-primary: hsl(158, 64%, 52%);     /* Emerald Green - Confident growth */
+  --omniq-secondary: hsl(217, 91%, 60%);   /* Vibrant Blue - Tech-savvy */
+  --omniq-accent: hsl(38, 92%, 50%);       /* Golden Yellow - Achievement */
+  --omniq-dark: hsl(220, 13%, 13%);        /* Clean Dark - Professional */
+  --omniq-light: hsl(220, 13%, 95%);       /* Clean Light - Friendly */
+  --omniq-purple: hsl(262, 83%, 58%);      /* Purple - Creative learning */
+  
+  /* Semantic Colors */
+  --textPrimary: hsl(220, 13%, 13%);
+  --textSecondary: hsl(220, 8%, 46%);
+  --success: hsl(158, 64%, 52%);
+  --warning: hsl(38, 92%, 50%);
+  --error: hsl(0, 84%, 60%);
+  --learning: hsl(262, 83%, 58%);
+  --progress: hsl(158, 64%, 52%);
+  --background-gray: hsl(220, 13%, 95%);
+  --achievement: hsl(38, 92%, 50%);
+  --quiz: hsl(262, 83%, 58%);
+  --streak: hsl(14, 100%, 57%);
 }
 
 .dark {
@@ -67,7 +75,7 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   }
 }
 
@@ -169,31 +177,43 @@
 /* EdTech Components */
 @layer components {
   .learning-card {
-    @apply bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:scale-105;
+    @apply bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-emerald-200;
   }
   
   .progress-ring {
     @apply relative inline-flex items-center justify-center;
   }
   
-  .edtech-button {
-    @apply bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+  .omniq-button {
+    @apply bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 hover:from-emerald-600 hover:to-blue-700;
+  }
+  
+  .omniq-button-secondary {
+    @apply bg-white border-2 border-emerald-500 text-emerald-600 font-semibold py-3 px-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 hover:bg-emerald-50;
   }
   
   .study-metric {
-    @apply bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300;
+    @apply bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 hover:border-emerald-200;
   }
   
   .achievement-badge {
-    @apply inline-flex items-center gap-2 bg-gradient-to-r from-green-400 to-emerald-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg;
+    @apply inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg;
   }
   
   .quiz-card {
-    @apply bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300;
+    @apply bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-purple-200;
   }
   
   .streak-indicator {
-    @apply bg-gradient-to-r from-orange-400 to-red-500 text-white px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold;
+  }
+  
+  .omniq-card {
+    @apply bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:border-emerald-200;
+  }
+  
+  .omniq-gradient-text {
+    @apply bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent font-bold;
   }
 }
 

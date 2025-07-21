@@ -85,14 +85,14 @@ export default function AiTutor() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50">
       <Header />
       
       <main className="max-w-4xl mx-auto px-4 py-6 mobile-bottom-safe">
         {/* Chat Container */}
-        <div className="bg-white rounded-3xl shadow-2xl border border-indigo-100 overflow-hidden">
+        <div className="bg-white rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden">
           {/* Chat Header */}
-          <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 px-6 py-4">
+          <div className="bg-gradient-to-r from-emerald-600 via-blue-600 to-indigo-600 px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative">
@@ -104,8 +104,8 @@ export default function AiTutor() {
                   <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white"></div>
                 </div>
                 <div>
-                  <h2 className="text-white font-semibold text-lg">AI Tutor</h2>
-                  <p className="text-blue-100 text-sm">Always here to help • Online</p>
+                  <h2 className="text-white font-semibold text-lg">Omniq AI Tutor</h2>
+                  <p className="text-emerald-100 text-sm">Your personal exam coach • Online</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -127,12 +127,12 @@ export default function AiTutor() {
             <ScrollArea className="flex-1 px-6 py-4" ref={scrollAreaRef}>
               {messages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center py-12">
-                  <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                  <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                     <Bot className="w-10 h-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Welcome to AI Tutor!</h3>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Welcome to Omniq AI Tutor!</h3>
                   <p className="text-gray-600 mb-6 max-w-md">
-                    I'm here to help you with your exam preparation. Ask me anything about grammar, vocabulary, study strategies, or exam tips.
+                    I'm your personal exam preparation coach. Ask me anything about strategies, tips, and skills to master your exam.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-md">
                     {quickMessages.slice(0, 4).map((msg, index) => (

@@ -1,4 +1,4 @@
-# Deployment Guide for PrepAI
+# Deployment Guide for Omniq
 
 ## Issue Resolution
 

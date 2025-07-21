@@ -1,8 +1,8 @@
-# PrepAI - Replit Configuration
+# Omniq - Replit Configuration
 
 ## Overview
 
-PrepAI is a comprehensive exam preparation platform that provides AI-powered practice questions, personalized tutoring, and progress tracking for various standardized tests (IELTS, TOEFL, CELPIP, CAE). The application features a React frontend with Express.js backend, utilizing OpenAI for intelligent question generation and tutoring capabilities.
+Omniq is a comprehensive exam preparation platform that provides AI-powered practice questions, personalized tutoring, and progress tracking for various standardized tests (IELTS, TOEFL, CELPIP, CAE). Built with the philosophy that "Average Gets You Nowhere. Omniq Gets You Ready", the application features a modern React frontend with Express.js backend, utilizing OpenAI for intelligent question generation and tutoring capabilities.
 
 ## System Architecture
 
@@ -94,6 +94,7 @@ PrepAI is a comprehensive exam preparation platform that provides AI-powered pra
 - July 08, 2025. Transformed AI Tutor page into modern messaging interface with WhatsApp-like design, integrated OpenAI API for intelligent responses, changed app name from ExamCoach AI to PrepAI
 - July 08, 2025. Complete EdTech redesign with modern educational color scheme, gradient backgrounds, interactive animations, and professional UI components optimized for learning experience
 - July 08, 2025. Fixed deployment issue by creating build-deploy.sh script that copies client files from dist/public to dist/ for proper Replit deployment structure
+- July 21, 2025. Major rebrand from PrepAI to Omniq with motto "Average Gets You Nowhere. Omniq Gets You Ready", updated color palette to emerald/blue theme inspired by Duolingo, Notion, and Replit, modernized typography and UI components
 
 ## User Preferences
 

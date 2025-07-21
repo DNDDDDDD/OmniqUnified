@@ -98,25 +98,26 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50">
       <Header />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mobile-bottom-safe">
         {/* Welcome Section */}
         <div className="mb-8">
-          <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-8 text-white shadow-2xl">
+          <div className="bg-gradient-to-r from-emerald-600 via-blue-600 to-indigo-600 rounded-3xl p-8 text-white shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-3xl font-bold mb-2">Ready to ace your exam?</h2>
-                <p className="text-indigo-100 mb-4 text-lg">Continue your {selectedExam} preparation journey</p>
+                <h2 className="text-4xl font-bold mb-1">Average Gets You Nowhere.</h2>
+                <h2 className="text-4xl font-bold mb-4 text-emerald-200">Omniq Gets You Ready.</h2>
+                <p className="text-blue-100 mb-4 text-lg">Master your {selectedExam} preparation with AI-powered practice</p>
                 <div className="flex items-center space-x-6 text-sm">
                   <div className="flex items-center space-x-2 bg-white bg-opacity-20 px-3 py-1 rounded-full">
                     <Flame className="text-orange-300" size={16} />
                     <span className="font-medium">{user?.streak || 0} day streak</span>
                   </div>
                   <div className="flex items-center space-x-2 bg-white bg-opacity-20 px-3 py-1 rounded-full">
-                    <Target className="text-green-300" size={16} />
-                    <span className="font-medium">{user?.overallAccuracy || 0}% accuracy</span>
+                    <Target className="text-emerald-300" size={16} />
+                    <span className="font-medium">{user?.overallAccuracy || 0}% mastery</span>
                   </div>
                 </div>
               </div>
@@ -138,21 +139,21 @@ export default function Home() {
                 key={exam.id}
                 className={`cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 ${
                   selectedExam === exam.name
-                    ? "border-2 border-indigo-500 shadow-lg bg-gradient-to-br from-indigo-50 to-purple-50"
-                    : "border border-gray-200 hover:border-indigo-200"
+                    ? "border-2 border-emerald-500 shadow-lg bg-gradient-to-br from-emerald-50 to-blue-50"
+                    : "border border-gray-200 hover:border-emerald-200"
                 }`}
                 onClick={() => setSelectedExam(exam.name)}
               >
                 <CardContent className="p-6 text-center">
                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
                     selectedExam === exam.name 
-                      ? "bg-gradient-to-r from-indigo-500 to-purple-600 shadow-lg" 
+                      ? "bg-gradient-to-r from-emerald-500 to-blue-600 shadow-lg" 
                       : "bg-gradient-to-br from-gray-100 to-gray-200"
                   }`}>
                     <BookOpen className={selectedExam === exam.name ? "text-white" : "text-textSecondary"} size={24} />
                   </div>
                   <h4 className={`font-bold mb-2 ${
-                    selectedExam === exam.name ? "text-indigo-600" : "text-textPrimary"
+                    selectedExam === exam.name ? "text-emerald-600" : "text-textPrimary"
                   }`}>
                     {exam.name}
                   </h4>
