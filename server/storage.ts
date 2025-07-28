@@ -1,17 +1,20 @@
 import { 
   users, examTypes, questions, practiceSessions, questionAttempts, userProgress, chatSessions,
-  type User, type InsertUser, type ExamType, type InsertExamType,
+  type User, type InsertUser, type UpsertUser, type ExamType, type InsertExamType,
   type Question, type InsertQuestion, type PracticeSession, type InsertPracticeSession,
   type QuestionAttempt, type InsertQuestionAttempt, type UserProgress, type InsertUserProgress,
   type ChatSession, type InsertChatSession
 } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  // Users
-  getUser(id: number): Promise<User | undefined>;
+  // Users (updated for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-  updateUser(id: number, updates: Partial<User>): Promise<User | undefined>;
+  updateUser(id: string, updates: Partial<User>): Promise<User | undefined>;
 
   // Exam Types
   getExamTypes(): Promise<ExamType[]>;
@@ -26,217 +29,203 @@ export interface IStorage {
   createPracticeSession(session: InsertPracticeSession): Promise<PracticeSession>;
   updatePracticeSession(id: number, updates: Partial<PracticeSession>): Promise<PracticeSession | undefined>;
   getPracticeSession(id: number): Promise<PracticeSession | undefined>;
-  getUserPracticeSessions(userId: number): Promise<PracticeSession[]>;
+  getUserPracticeSessions(userId: string): Promise<PracticeSession[]>;
 
   // Question Attempts
   createQuestionAttempt(attempt: InsertQuestionAttempt): Promise<QuestionAttempt>;
-  getUserQuestionAttempts(userId: number): Promise<QuestionAttempt[]>;
+  getUserQuestionAttempts(userId: string): Promise<QuestionAttempt[]>;
 
   // User Progress
-  getUserProgress(userId: number): Promise<UserProgress[]>;
-  updateUserProgress(userId: number, examType: string, section: string, updates: Partial<UserProgress>): Promise<UserProgress>;
+  getUserProgress(userId: string): Promise<UserProgress[]>;
+  updateUserProgress(userId: string, examType: string, section: string, updates: Partial<UserProgress>): Promise<UserProgress>;
 
   // Chat Sessions
   createChatSession(session: InsertChatSession): Promise<ChatSession>;
   updateChatSession(id: number, messages: any[]): Promise<ChatSession | undefined>;
-  getUserChatSessions(userId: number): Promise<ChatSession[]>;
+  getUserChatSessions(userId: string): Promise<ChatSession[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User> = new Map();
-  private examTypes: Map<number, ExamType> = new Map();
-  private questions: Map<number, Question> = new Map();
-  private practiceSessions: Map<number, PracticeSession> = new Map();
-  private questionAttempts: Map<number, QuestionAttempt> = new Map();
-  private userProgress: Map<string, UserProgress> = new Map(); // key: userId-examType-section
-  private chatSessions: Map<number, ChatSession> = new Map();
-  
-  private currentUserId = 1;
-  private currentExamTypeId = 1;
-  private currentQuestionId = 1;
-  private currentSessionId = 1;
-  private currentAttemptId = 1;
-  private currentProgressId = 1;
-  private currentChatId = 1;
-
-  constructor() {
-    // Initialize with default exam types
-    this.initializeExamTypes();
-    // Create a default user
-    this.createUser({
-      username: "Sarah M.",
-      email: "sarah@example.com",
-      streak: 7,
-      overallAccuracy: 89
-    });
-  }
-
-  private initializeExamTypes() {
-    const defaultExamTypes = [
-      { name: "IELTS", sections: ["Reading", "Writing", "Listening", "Speaking"] },
-      { name: "TOEFL", sections: ["Reading", "Writing", "Listening", "Speaking"] },
-      { name: "CELPIP", sections: ["Reading", "Writing", "Listening", "Speaking"] },
-      { name: "CAE", sections: ["Reading", "Writing", "Listening", "Speaking", "Grammar"] }
-    ];
-
-    defaultExamTypes.forEach(examType => {
-      this.createExamType(examType);
-    });
-  }
-
-  // Users
-  async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByEmail(email: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(user => user.email === email);
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { id, ...insertUser };
-    this.users.set(id, user);
+export class DatabaseStorage implements IStorage {
+  // User operations (required for Replit Auth)
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
-  async updateUser(id: number, updates: Partial<User>): Promise<User | undefined> {
-    const user = this.users.get(id);
-    if (!user) return undefined;
-    
-    const updatedUser = { ...user, ...updates };
-    this.users.set(id, updatedUser);
-    return updatedUser;
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
   }
 
-  // Exam Types
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
+
+  async createUser(userData: InsertUser): Promise<User> {
+    const [user] = await db.insert(users).values(userData).returning();
+    return user;
+  }
+
+  async updateUser(id: string, updates: Partial<User>): Promise<User | undefined> {
+    const [user] = await db
+      .update(users)
+      .set(updates)
+      .where(eq(users.id, id))
+      .returning();
+    return user;
+  }
+
+  // Exam Types - using in-memory for simplicity
+  private defaultExamTypes: ExamType[] = [
+    { id: 1, name: "IELTS", sections: ["Reading", "Writing", "Listening", "Speaking"] },
+    { id: 2, name: "TOEFL", sections: ["Reading", "Writing", "Listening", "Speaking"] },
+    { id: 3, name: "CELPIP", sections: ["Reading", "Writing", "Listening", "Speaking"] },
+    { id: 4, name: "CAE", sections: ["Reading", "Writing", "Listening", "Speaking", "Grammar"] }
+  ];
+
   async getExamTypes(): Promise<ExamType[]> {
-    return Array.from(this.examTypes.values());
+    return this.defaultExamTypes;
   }
 
   async createExamType(insertExamType: InsertExamType): Promise<ExamType> {
-    const id = this.currentExamTypeId++;
+    const id = this.defaultExamTypes.length + 1;
     const examType: ExamType = { id, ...insertExamType };
-    this.examTypes.set(id, examType);
+    this.defaultExamTypes.push(examType);
     return examType;
   }
 
-  // Questions
+  // Questions - simplified in-memory implementation for now
+  private questions: Question[] = [];
+  private currentQuestionId = 1;
+
   async getQuestionsByExamAndSection(examType: string, section: string, difficulty?: string, limit = 10): Promise<Question[]> {
-    let questions = Array.from(this.questions.values())
-      .filter(q => q.examType === examType && q.section === section);
+    let filtered = this.questions.filter(q => q.examType === examType && q.section === section);
     
     if (difficulty) {
-      questions = questions.filter(q => q.difficulty === difficulty);
+      filtered = filtered.filter(q => q.difficulty === difficulty);
     }
     
-    return questions.slice(0, limit);
+    return filtered.slice(0, limit);
   }
 
   async createQuestion(insertQuestion: InsertQuestion): Promise<Question> {
-    const id = this.currentQuestionId++;
-    const question: Question = { id, ...insertQuestion };
-    this.questions.set(id, question);
+    const question: Question = { id: this.currentQuestionId++, ...insertQuestion };
+    this.questions.push(question);
     return question;
   }
 
   async getQuestion(id: number): Promise<Question | undefined> {
-    return this.questions.get(id);
+    return this.questions.find(q => q.id === id);
   }
 
-  // Practice Sessions
-  async createPracticeSession(insertSession: InsertPracticeSession): Promise<PracticeSession> {
-    const id = this.currentSessionId++;
-    const session: PracticeSession = { id, ...insertSession };
-    this.practiceSessions.set(id, session);
-    return session;
+  // Practice Sessions - simplified implementation
+  private sessions: PracticeSession[] = [];
+  private currentSessionId = 1;
+
+  async createPracticeSession(session: InsertPracticeSession): Promise<PracticeSession> {
+    const newSession: PracticeSession = { id: this.currentSessionId++, ...session };
+    this.sessions.push(newSession);
+    return newSession;
   }
 
   async updatePracticeSession(id: number, updates: Partial<PracticeSession>): Promise<PracticeSession | undefined> {
-    const session = this.practiceSessions.get(id);
-    if (!session) return undefined;
+    const index = this.sessions.findIndex(s => s.id === id);
+    if (index === -1) return undefined;
     
-    const updatedSession = { ...session, ...updates };
-    this.practiceSessions.set(id, updatedSession);
-    return updatedSession;
+    this.sessions[index] = { ...this.sessions[index], ...updates };
+    return this.sessions[index];
   }
 
   async getPracticeSession(id: number): Promise<PracticeSession | undefined> {
-    return this.practiceSessions.get(id);
+    return this.sessions.find(s => s.id === id);
   }
 
-  async getUserPracticeSessions(userId: number): Promise<PracticeSession[]> {
-    return Array.from(this.practiceSessions.values())
-      .filter(session => session.userId === userId);
+  async getUserPracticeSessions(userId: string): Promise<PracticeSession[]> {
+    return this.sessions.filter(s => s.userId === userId);
   }
 
-  // Question Attempts
-  async createQuestionAttempt(insertAttempt: InsertQuestionAttempt): Promise<QuestionAttempt> {
-    const id = this.currentAttemptId++;
-    const attempt: QuestionAttempt = { id, ...insertAttempt };
-    this.questionAttempts.set(id, attempt);
-    return attempt;
+  // Question Attempts - simplified implementation
+  private attempts: QuestionAttempt[] = [];
+  private currentAttemptId = 1;
+
+  async createQuestionAttempt(attempt: InsertQuestionAttempt): Promise<QuestionAttempt> {
+    const newAttempt: QuestionAttempt = { id: this.currentAttemptId++, ...attempt };
+    this.attempts.push(newAttempt);
+    return newAttempt;
   }
 
-  async getUserQuestionAttempts(userId: number): Promise<QuestionAttempt[]> {
-    return Array.from(this.questionAttempts.values())
-      .filter(attempt => attempt.userId === userId);
+  async getUserQuestionAttempts(userId: string): Promise<QuestionAttempt[]> {
+    return this.attempts.filter(a => a.userId === userId);
   }
 
-  // User Progress
-  async getUserProgress(userId: number): Promise<UserProgress[]> {
-    return Array.from(this.userProgress.values())
-      .filter(progress => progress.userId === userId);
+  // User Progress - simplified implementation
+  private progress: UserProgress[] = [];
+  private currentProgressId = 1;
+
+  async getUserProgress(userId: string): Promise<UserProgress[]> {
+    return this.progress.filter(p => p.userId === userId);
   }
 
-  async updateUserProgress(userId: number, examType: string, section: string, updates: Partial<UserProgress>): Promise<UserProgress> {
-    const key = `${userId}-${examType}-${section}`;
-    const existing = this.userProgress.get(key);
-    
-    const progress: UserProgress = {
-      id: existing?.id || this.currentProgressId++,
-      userId,
-      examType,
-      section,
-      accuracy: 0,
-      totalQuestions: 0,
-      correctAnswers: 0,
-      weakTopics: [],
-      strongTopics: [],
-      lastPracticed: null,
-      ...existing,
-      ...updates
-    };
-    
-    this.userProgress.set(key, progress);
-    return progress;
+  async updateUserProgress(userId: string, examType: string, section: string, updates: Partial<UserProgress>): Promise<UserProgress> {
+    const existing = this.progress.find(p => 
+      p.userId === userId && p.examType === examType && p.section === section
+    );
+
+    if (existing) {
+      Object.assign(existing, updates);
+      return existing;
+    } else {
+      const newProgress: UserProgress = {
+        id: this.currentProgressId++,
+        userId,
+        examType,
+        section,
+        accuracy: 0,
+        totalQuestions: 0,
+        correctAnswers: 0,
+        weakTopics: [],
+        strongTopics: [],
+        lastPracticed: null,
+        ...updates
+      };
+      this.progress.push(newProgress);
+      return newProgress;
+    }
   }
 
-  // Chat Sessions
-  async createChatSession(insertSession: InsertChatSession): Promise<ChatSession> {
-    const id = this.currentChatId++;
-    const session: ChatSession = { id, ...insertSession };
-    this.chatSessions.set(id, session);
-    return session;
+  // Chat Sessions - simplified implementation
+  private chatSessions: ChatSession[] = [];
+  private currentChatId = 1;
+
+  async createChatSession(session: InsertChatSession): Promise<ChatSession> {
+    const newSession: ChatSession = { id: this.currentChatId++, ...session };
+    this.chatSessions.push(newSession);
+    return newSession;
   }
 
   async updateChatSession(id: number, messages: any[]): Promise<ChatSession | undefined> {
-    const session = this.chatSessions.get(id);
+    const session = this.chatSessions.find(s => s.id === id);
     if (!session) return undefined;
     
-    const updatedSession = { 
-      ...session, 
-      messages,
-      updatedAt: new Date()
-    };
-    this.chatSessions.set(id, updatedSession);
-    return updatedSession;
+    session.messages = messages;
+    session.updatedAt = new Date();
+    return session;
   }
 
-  async getUserChatSessions(userId: number): Promise<ChatSession[]> {
-    return Array.from(this.chatSessions.values())
-      .filter(session => session.userId === userId);
+  async getUserChatSessions(userId: string): Promise<ChatSession[]> {
+    return this.chatSessions.filter(s => s.userId === userId);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

@@ -1,14 +1,30 @@
-import { pgTable, text, serial, integer, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, jsonb, varchar, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+import { sql } from 'drizzle-orm';
 
-// Users table
+// Session storage table (required for Replit Auth)
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// Users table (updated for Replit Auth)
 export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
-  username: text("username").notNull().unique(),
-  email: text("email").notNull().unique(),
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
   streak: integer("streak").default(0),
   overallAccuracy: integer("overall_accuracy").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Exam types and sections
@@ -36,7 +52,7 @@ export const questions = pgTable("questions", {
 // User practice sessions
 export const practiceSessions = pgTable("practice_sessions", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  userId: varchar("user_id").notNull(),
   examType: text("exam_type").notNull(),
   section: text("section").notNull(),
   questionsAttempted: integer("questions_attempted").default(0),
@@ -49,7 +65,7 @@ export const practiceSessions = pgTable("practice_sessions", {
 // Individual question attempts
 export const questionAttempts = pgTable("question_attempts", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  userId: varchar("user_id").notNull(),
   questionId: integer("question_id").notNull(),
   sessionId: integer("session_id"),
   userAnswer: text("user_answer"),
@@ -61,7 +77,7 @@ export const questionAttempts = pgTable("question_attempts", {
 // User progress tracking
 export const userProgress = pgTable("user_progress", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  userId: varchar("user_id").notNull(),
   examType: text("exam_type").notNull(),
   section: text("section").notNull(),
   accuracy: integer("accuracy").default(0),
@@ -75,14 +91,14 @@ export const userProgress = pgTable("user_progress", {
 // AI tutor chat sessions
 export const chatSessions = pgTable("chat_sessions", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  userId: varchar("user_id").notNull(),
   messages: jsonb("messages").notNull(), // Array of {role, content, timestamp}
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Insert schemas
-export const insertUserSchema = createInsertSchema(users).omit({ id: true });
+export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
 export const insertExamTypeSchema = createInsertSchema(examTypes).omit({ id: true });
 export const insertQuestionSchema = createInsertSchema(questions).omit({ id: true });
 export const insertPracticeSessionSchema = createInsertSchema(practiceSessions).omit({ id: true });
@@ -93,6 +109,7 @@ export const insertChatSessionSchema = createInsertSchema(chatSessions).omit({ i
 // Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
+export type UpsertUser = typeof users.$inferInsert;
 export type ExamType = typeof examTypes.$inferSelect;
 export type InsertExamType = z.infer<typeof insertExamTypeSchema>;
 export type Question = typeof questions.$inferSelect;
