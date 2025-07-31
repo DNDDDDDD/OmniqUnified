@@ -155,7 +155,7 @@ export default function CountrySelection() {
             Select Your Country
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {countries.map((country) => (
               <Card 
                 key={country.code}
