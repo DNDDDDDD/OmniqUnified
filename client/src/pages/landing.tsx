@@ -82,7 +82,7 @@ export default function Landing() {
               </span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Prepare for the NMT (Ukraine), SAT (USA), or Matura (Poland) with AI-powered practice, personalized tutoring, and intelligent progress tracking — all in one platform. More countries coming soon.
+              Prepare for the NMT (Ukraine), SAT (USA), Matura (Poland), or Canadian Provincial Exams (Alberta, Ontario, BC) with AI-powered practice, personalized tutoring, and intelligent progress tracking — all in one platform.
             </p>
           </div>
 

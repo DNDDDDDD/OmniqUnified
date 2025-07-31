@@ -17,6 +17,8 @@ import SATPractice from "@/pages/sat-practice";
 import SATResults from "@/pages/sat-results";
 import MaturaPractice from "@/pages/matura-practice";
 import MaturaResults from "@/pages/matura-results";
+import CanadaPractice from "@/pages/canada-practice";
+import CanadaResults from "@/pages/canada-results";
 import Results from "@/pages/results";
 import CountrySelection from "@/pages/country-selection";
 
@@ -36,6 +38,8 @@ function Router() {
       <Route path="/sat-results" component={SATResults} />
       <Route path="/matura-practice" component={MaturaPractice} />
       <Route path="/matura-results" component={MaturaResults} />
+      <Route path="/canada-practice" component={CanadaPractice} />
+      <Route path="/canada-results" component={CanadaResults} />
       <Route path="/results" component={Results} />
       
       {/* Home page - shows Landing for non-auth, Home for auth */}

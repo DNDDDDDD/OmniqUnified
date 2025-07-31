@@ -1,0 +1,67 @@
+1. Add “Canada” to Exam Selector
+Label: Canada (🇨🇦 Alberta, Ontario, BC)
+
+Sub-options:
+
+Alberta Diploma
+
+Ontario OSSLT
+
+BC Literacy 12
+
+Show only relevant mock tests per province.
+
+2. Link Each Test to Its Structure
+Province	Exam	Subject Areas	Exam Format
+Alberta	Diploma Exams	Math 30-1/2, English 30-1, Bio 30, Chem 30, Social 30	Multiple choice + written (30% of final grade)
+Ontario	OSSLT	Literacy skills (reading + writing)	Reading comp + short/long writing
+BC	Literacy 12 / Numeracy 10	Reading, Analysis, Argumentation, Numeracy	Scenario-based open-response tasks
+
+3. Customize AI Prompt Templates
+For each province, create a logic prompt like:
+
+Alberta Prompt:
+
+arduino
+Копировать
+Редактировать
+You are an AI exam coach helping a Grade 12 student prepare for Alberta Diploma Exams.
+The student struggled with {Topic}. Provide a concept review and a new practice question in Diploma style (multiple choice or writing).
+Ontario OSSLT Prompt:
+
+css
+Копировать
+Редактировать
+You are a literacy tutor preparing a student for the Ontario OSSLT exam.
+Focus on helping with reading comprehension or clear written responses. Review this mistake: {Q}. Then offer a similar literacy exercise.
+BC Literacy Prompt:
+
+pgsql
+Копировать
+Редактировать
+Help a BC student prepare for Literacy 12.
+Explain the issue with their answer in {Topic}, and guide them to build stronger arguments or interpretations.
+Provide a short practice question with feedback.
+4. Match Explanations to Canadian Curriculum
+Use grade-appropriate vocabulary (Grade 10–12)
+
+Include Canadian spelling (e.g., favour, analyse)
+
+Use context examples from Canadian history, society, or literature (if applicable)
+
+5. Save & Tag Performance Data
+Each student’s province and test type should be saved for future AI sessions
+
+Tag topics (e.g., “Reading Comprehension”, “Thesis Writing”, “Data Interpretation”) for adaptive learning
+
+✅ Deliverables
+ Dropdown UI for “Canada” with 3 test types
+
+ Prompt templates configured per exam
+
+ Response generation logic based on test style
+
+ Mistake analysis tailored to Canadian curriculum
+
+ Saved user province and topic tags for tracking
+

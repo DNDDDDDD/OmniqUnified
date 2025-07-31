@@ -27,7 +27,8 @@ interface Test {
 const countries: Country[] = [
   { code: "UA", name: "Ukraine", flag: "🇺🇦", language: "uk" },
   { code: "US", name: "United States", flag: "🇺🇸", language: "en" },
-  { code: "PL", name: "Poland", flag: "🇵🇱", language: "pl" }
+  { code: "PL", name: "Poland", flag: "🇵🇱", language: "pl" },
+  { code: "CA", name: "Canada", flag: "🇨🇦", language: "en" }
 ];
 
 const tests: Test[] = [
@@ -64,6 +65,33 @@ const tests: Test[] = [
     duration: "5 hours",
     level: "Extended",
     countryCode: "PL"
+  },
+  {
+    id: "alberta-diploma",
+    name: "Alberta Diploma Exams",
+    description: "Provincial standardized exams for Grade 12 students in Alberta",
+    subjects: ["Math 30-1/2", "English 30-1", "Biology 30", "Chemistry 30", "Social Studies 30"],
+    duration: "3 hours per subject",
+    level: "Grade 12",
+    countryCode: "CA"
+  },
+  {
+    id: "ontario-osslt",
+    name: "Ontario Secondary School Literacy Test (OSSLT)",
+    description: "Provincial literacy test for Grade 10 students in Ontario",
+    subjects: ["Reading Comprehension", "Writing Skills"],
+    duration: "2.5 hours",
+    level: "Grade 10",
+    countryCode: "CA"
+  },
+  {
+    id: "bc-literacy",
+    name: "BC Literacy Assessment / Numeracy 10",
+    description: "Provincial literacy and numeracy assessments for BC students",
+    subjects: ["Reading Analysis", "Written Communication", "Numeracy Skills"],
+    duration: "4 hours total",
+    level: "Grade 10-12",
+    countryCode: "CA"
   }
 ];
 
@@ -98,6 +126,8 @@ export default function CountrySelection() {
         setLocation('/sat-practice');
       } else if (selectedTest.includes('matura')) {
         setLocation('/matura-practice');
+      } else if (selectedTest.includes('alberta') || selectedTest.includes('ontario') || selectedTest.includes('bc')) {
+        setLocation('/canada-practice');
       } else {
         setLocation('/practice'); // Generic practice page
       }

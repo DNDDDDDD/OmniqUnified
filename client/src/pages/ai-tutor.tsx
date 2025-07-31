@@ -37,12 +37,15 @@ export default function AiTutor() {
 
   // Initialize with session data if available
   useEffect(() => {
-    // Check URL params for SAT results
+    // Check URL params for test results
     const urlParams = new URLSearchParams(window.location.search);
     const examType = urlParams.get('examType');
     const score = urlParams.get('score');
     const level = urlParams.get('level');
     const sections = urlParams.get('sections');
+    const province = urlParams.get('province');
+    const subjects = urlParams.get('subjects');
+    const weakAreas = urlParams.get('weakAreas');
     
     if (examType === 'SAT' && score && sections) {
       try {
@@ -83,6 +86,63 @@ export default function AiTutor() {
         return;
       } catch (error) {
         console.error('Failed to parse SAT data:', error);
+      }
+    } else if (examType === 'CANADA' && province && score && subjects) {
+      try {
+        const subjectScores = JSON.parse(decodeURIComponent(subjects));
+        const weakAreasData = weakAreas ? JSON.parse(decodeURIComponent(weakAreas)) : [];
+        const scorePercent = parseInt(score);
+        
+        let analysisText = `🇨🇦 **${province} Provincial Exam Results**\n\n`;
+        analysisText += `**Overall Score:** ${scorePercent}% `;
+        
+        // Canadian grading scale
+        if (scorePercent >= 90) {
+          analysisText += `(A+ - Excellent)\n\n🎉 **Outstanding Performance!** You exceed provincial standards.`;
+        } else if (scorePercent >= 85) {
+          analysisText += `(A - Excellent)\n\n✅ **Strong Performance!** You meet the highest provincial standards.`;
+        } else if (scorePercent >= 80) {
+          analysisText += `(A- - Proficient)\n\n👍 **Good Performance!** You fully meet provincial standards.`;
+        } else if (scorePercent >= 75) {
+          analysisText += `(B+ - Proficient)\n\n📈 **Satisfactory Performance.** You meet most standards with room for growth.`;
+        } else if (scorePercent >= 70) {
+          analysisText += `(B - Proficient)\n\n📚 **Adequate Performance.** You meet basic standards - keep building skills.`;
+        } else {
+          analysisText += `(Below B - Needs Improvement)\n\n🔄 **Focus on Growth.** Let's work together to strengthen your foundation.`;
+        }
+        
+        analysisText += `\n\n**Subject Breakdown:**\n`;
+        Object.entries(subjectScores).forEach(([subject, stats]: [string, any]) => {
+          const subjectPercent = Math.round((stats.correct / stats.total) * 100);
+          analysisText += `• ${subject}: ${stats.correct}/${stats.total} (${subjectPercent}%)\n`;
+        });
+        
+        if (weakAreasData.length > 0) {
+          analysisText += `\n**🎯 Priority Areas for ${province}:**\n`;
+          weakAreasData.slice(0, 3).forEach((area: any) => {
+            analysisText += `• ${area.topic} - currently ${area.accuracy}% (aim for 75%+)\n`;
+          });
+        }
+        
+        // Province-specific advice
+        if (province === 'Alberta') {
+          analysisText += `\n**📚 Alberta Study Tips:**\n• Review Alberta Learning curriculum standards\n• Practice with past Diploma Exam questions\n• Focus on show-your-work for math problems\n• Use Canadian examples in essays`;
+        } else if (province === 'Ontario') {
+          analysisText += `\n**📚 Ontario Study Tips:**\n• Practice OSSLT reading strategies\n• Focus on clear, concise writing\n• Use Ontario curriculum expectations\n• Practice with EQAO materials`;
+        } else if (province === 'British Columbia') {
+          analysisText += `\n**📚 BC Study Tips:**\n• Focus on critical thinking skills\n• Practice with BC Assessment scenarios\n• Work on written communication\n• Use BC curriculum competencies`;
+        }
+        
+        analysisText += `\n\nI'm here to help you improve! What specific topic would you like to work on first?`;
+        
+        setMessages([{
+          role: "assistant",
+          content: analysisText,
+          timestamp: new Date().toISOString()
+        }]);
+        return;
+      } catch (error) {
+        console.error('Failed to parse Canada data:', error);
       }
     } else if (examType === 'Matura' && score && sections) {
       // Matura-specific analysis
