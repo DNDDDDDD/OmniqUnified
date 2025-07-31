@@ -95,35 +95,7 @@ export default function Landing() {
               Start Practice Test
             </Button>
             
-            <div className="flex flex-col items-center gap-4">
-              <span className="text-lg font-medium text-gray-600">Choose your country to begin:</span>
-              <div className="flex gap-3">
-                <Button
-                  onClick={() => window.location.href = '/select-country'}
-                  variant="outline"
-                  className="flex items-center gap-2 px-4 py-2 hover:bg-sky-50 hover:border-sky-300"
-                >
-                  <span className="text-xl">🇺🇦</span>
-                  <span>Ukraine</span>
-                </Button>
-                <Button
-                  onClick={() => window.location.href = '/select-country'}
-                  variant="outline"
-                  className="flex items-center gap-2 px-4 py-2 hover:bg-sky-50 hover:border-sky-300"
-                >
-                  <span className="text-xl">🇺🇸</span>
-                  <span>USA</span>
-                </Button>
-                <Button
-                  onClick={() => window.location.href = '/select-country'}
-                  variant="outline"
-                  className="flex items-center gap-2 px-4 py-2 hover:bg-sky-50 hover:border-sky-300"
-                >
-                  <span className="text-xl">🇵🇱</span>
-                  <span>Poland</span>
-                </Button>
-              </div>
-            </div>
+
           </div>
 
 

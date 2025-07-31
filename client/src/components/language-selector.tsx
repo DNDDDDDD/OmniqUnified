@@ -21,7 +21,8 @@ export default function LanguageSelector() {
 
   const languages = [
     { code: 'en' as Language, name: 'English', flag: '🇺🇸' },
-    { code: 'uk' as Language, name: 'Українська', flag: '🇺🇦' }
+    { code: 'uk' as Language, name: 'Українська', flag: '🇺🇦' },
+    { code: 'pl' as Language, name: 'Polski', flag: '🇵🇱' }
   ];
 
   const currentLanguageData = languages.find(lang => lang.code === currentLang);

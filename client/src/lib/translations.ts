@@ -340,10 +340,79 @@ export const translations = {
     "medieval_period": "середньовічний період",
     "modern_history": "нова історія"
   }
+  },
+  
+  pl: {
+    // Navigation
+    nav: {
+      home: "Strona główna",
+      practice: "Praktyka",
+      results: "Wyniki",
+      aiTutor: "AI Tutor",
+      login: "Zaloguj się",
+      logout: "Wyloguj się"
+    },
+    
+    // Landing page
+    landing: {
+      title: "Średnia nic nie znaczy.",
+      subtitle: "Omniq cię przygotuje.",
+      description: "Przygotuj się do NMT (Ukraina), SAT (USA) lub Matura (Polska) z testami praktycznymi wspomaganymi przez AI, spersonalizowanym korepetytorem i inteligentnym śledzeniem postępów — wszystko na jednej platformie. Wkrótce więcej krajów.",
+      startButton: "Rozpocznij test praktyczny",
+      features: {
+        completeTests: {
+          title: "🧠 Kompletne testy egzaminacyjne",
+          description: "Pełne testy AI wspierane symulujące prawdziwe egzaminy NMT, SAT lub Matura. Wybierz swój kraj, przedmiot i zacznij natychmiast."
+        },
+        progressTracking: {
+          title: "📈 Inteligentne śledzenie postępów",
+          description: "Śledź swoje postępy dzięki głębokiej analityce, podziałowi tematycznemu i spersonalizowanym planom nauki opartym na wynikach testów."
+        },
+        aiTutor: {
+          title: "AI Tutor z analizą testów",
+          description: "Otrzymuj spersonalizowane wskazówki do nauki oparte na wynikach testów praktycznych i słabych tematach."
+        },
+        analytics: {
+          title: "Analityka wydajności",
+          description: "Zrozum swoje mocne strony i skup się na obszarach wymagających poprawy."
+        }
+      },
+      socialProof: {
+        title: "Zaufane przez historie sukcesu egzaminacyjnego",
+        description: "Dołącz do tysięcy studentów, którzy poprawili swoje wyniki i osiągnęli swoje marzenia dzięki spersonalizowanemu podejściu Omniq.",
+        stats: {
+          improvement: "Poprawa wyników",
+          questionsGenerated: "Wygenerowane pytania",
+          support: "Wsparcie AI Tutor"
+        }
+      },
+      cta: {
+        title: "Rozpocznij swoją podróż egzaminacyjną",
+        description: "Dołącz do tysięcy studentów, którzy poprawili swoje wyniki testów dzięki platformie przygotowawczej Omniq wspieranej przez AI.",
+        button: "Rozpocznij test praktyczny"
+      }
+    },
+    
+    // Common
+    common: {
+      loading: "Ładowanie...",
+      error: "Błąd",
+      retry: "Ponów",
+      close: "Zamknij",
+      save: "Zapisz",
+      cancel: "Anuluj",
+      submit: "Wyślij",
+      back: "Wstecz",
+      next: "Dalej",
+      finish: "Zakończ",
+      start: "Start",
+      continue: "Kontynuuj",
+      language: "Język"
+    }
   }
 };
 
-export type Language = 'en' | 'uk';
+export type Language = 'en' | 'uk' | 'pl';
 export type TranslationKey = keyof typeof translations.en;
 
 let currentLanguage: Language = 'en';
@@ -358,7 +427,7 @@ export const setLanguage = (lang: Language): void => {
 // Initialize language from localStorage
 if (typeof window !== 'undefined') {
   const saved = localStorage.getItem('omniq-language') as Language;
-  if (saved && (saved === 'en' || saved === 'uk')) {
+  if (saved && (saved === 'en' || saved === 'uk' || saved === 'pl')) {
     currentLanguage = saved;
   }
 }
