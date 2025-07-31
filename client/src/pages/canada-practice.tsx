@@ -317,30 +317,38 @@ export default function CanadaPractice() {
     setIsAITyping(true);
 
     try {
-      const prompt = getCanadianTutorPrompt(selectedTest?.id, currentQuestion, chatInput);
+      const prompt = getCanadianTutorPrompt(selectedTest?.id || '', currentQuestion, chatInput);
       const response = await apiRequest('/api/ai/chat', 'POST', {
         message: prompt,
-        context: `Canadian ${canadianProvinces[selectedTest?.id as keyof typeof canadianProvinces]?.province} exam preparation`
+        context: `Canadian ${canadianProvinces[selectedTest?.id as keyof typeof canadianProvinces]?.province || 'Canada'} exam preparation`
       });
+
+      // Parse response correctly - apiRequest returns the response body
+      let content = 'I understand your question. Let me help you think through this step by step.';
+      if (typeof response === 'string') {
+        content = response;
+      } else if (response && typeof response === 'object') {
+        content = (response as any).message || (response as any).content || content;
+      }
 
       const assistantMessage: ChatMessage = {
         role: 'assistant', 
-        content: typeof response === 'string' ? response : response.message || response.content || 'I understand your question. Let me help you think through this step by step.',
+        content,
         timestamp: new Date().toISOString()
       };
 
       setChatMessages(prev => [...prev, assistantMessage]);
     } catch (error) {
-      console.error("AI chat failed:", error);
+      console.log("AI chat failed, using fallback help");
       const errorMessage: ChatMessage = {
         role: 'assistant',
-        content: "Sorry, I'm having trouble connecting right now. Let me help you with this question: " + getCanadianFallbackHelp(selectedTest?.id, currentQuestion),
+        content: "Sorry, I'm having trouble connecting right now. Let me help you with this question: " + getCanadianFallbackHelp(selectedTest?.id || '', currentQuestion),
         timestamp: new Date().toISOString()
       };
       setChatMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsAITyping(false);
     }
-
-    setIsAITyping(false);
   };
 
   const getCanadianTutorPrompt = (testId: string, question: Question, userQuestion: string): string => {
