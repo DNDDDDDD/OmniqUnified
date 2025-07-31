@@ -13,6 +13,8 @@ import Questions from "@/pages/questions";
 import AiTutor from "@/pages/ai-tutor";
 import NMTPractice from "@/pages/nmt-practice";
 import NMTResults from "@/pages/nmt-results";
+import SATPractice from "@/pages/sat-practice";
+import SATResults from "@/pages/sat-results";
 import Results from "@/pages/results";
 import CountrySelection from "@/pages/country-selection";
 
@@ -28,6 +30,8 @@ function Router() {
       <Route path="/ai-tutor" component={AiTutor} />
       <Route path="/nmt-practice" component={NMTPractice} />
       <Route path="/nmt-results" component={NMTResults} />
+      <Route path="/sat-practice" component={SATPractice} />
+      <Route path="/sat-results" component={SATResults} />
       <Route path="/results" component={Results} />
       
       {/* Home page - shows Landing for non-auth, Home for auth */}

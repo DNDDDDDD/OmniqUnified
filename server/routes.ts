@@ -55,9 +55,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       for (const q of generatedQuestions) {
         const question = await storage.createQuestion({
           examType,
-          section,
+          subject: section, // Map section to subject for storage
+          section: section,
           difficulty,
-          topic: topic || null,
+          topic: topic || 'general',
           questionText: q.questionText,
           options: q.options || null,
           correctAnswer: q.correctAnswer,
@@ -157,7 +158,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get user progress
   app.get("/api/progress/:userId", async (req, res) => {
     try {
-      const userId = parseInt(req.params.userId);
+      const userId = req.params.userId;
       const progress = await storage.getUserProgress(userId);
       res.json(progress);
     } catch (error) {
@@ -169,7 +170,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get user sessions
   app.get("/api/sessions/:userId", async (req, res) => {
     try {
-      const userId = parseInt(req.params.userId);
+      const userId = req.params.userId;
       const sessions = await storage.getUserPracticeSessions(userId);
       res.json(sessions);
     } catch (error) {
@@ -205,7 +206,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get user chat sessions
   app.get("/api/tutor/sessions/:userId", async (req, res) => {
     try {
-      const userId = parseInt(req.params.userId);
+      const userId = req.params.userId;
       const sessions = await storage.getUserChatSessions(userId);
       res.json(sessions);
     } catch (error) {
@@ -241,7 +242,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/user", async (req, res) => {
     try {
       // Return the default user
-      const user = await storage.getUser(1);
+      const user = await storage.getUser("1");
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }

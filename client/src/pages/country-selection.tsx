@@ -94,8 +94,10 @@ export default function CountrySelection() {
       // Navigate to appropriate practice page based on test
       if (selectedTest === 'nmt') {
         setLocation('/nmt-practice');
+      } else if (selectedTest === 'sat') {
+        setLocation('/sat-practice');
       } else {
-        setLocation('/practice'); // Generic practice page for SAT/Matura
+        setLocation('/practice'); // Generic practice page for Matura
       }
     }
   };

@@ -37,6 +37,54 @@ export default function AiTutor() {
 
   // Initialize with session data if available
   useEffect(() => {
+    // Check URL params for SAT results
+    const urlParams = new URLSearchParams(window.location.search);
+    const examType = urlParams.get('examType');
+    const score = urlParams.get('score');
+    const sections = urlParams.get('sections');
+    
+    if (examType === 'SAT' && score && sections) {
+      try {
+        const sectionScores = JSON.parse(decodeURIComponent(sections));
+        const scaledScore = parseInt(score);
+        
+        const mathScore = Math.round(200 + (((sectionScores["Math (Calculator)"]?.correct || 0) + (sectionScores["Math (No Calculator)"]?.correct || 0)) / ((sectionScores["Math (Calculator)"]?.total || 0) + (sectionScores["Math (No Calculator)"]?.total || 0))) * 600);
+        const readingScore = Math.round(200 + (sectionScores["Evidence-Based Reading & Writing"]?.correct / sectionScores["Evidence-Based Reading & Writing"]?.total || 0) * 600);
+        
+        let analysisText = `🇺🇸 **SAT Practice Test Analysis**\n\n`;
+        analysisText += `**Overall Score:** ${scaledScore}/1600\n`;
+        analysisText += `**Reading & Writing:** ${readingScore}/800\n`;
+        analysisText += `**Mathematics:** ${mathScore}/800\n\n`;
+        
+        if (scaledScore >= 1400) {
+          analysisText += `🎉 **Excellent Performance!** You're in the top tier of SAT scores.\n\n`;
+        } else if (scaledScore >= 1200) {
+          analysisText += `✅ **Good Performance!** You're above average and on track for competitive colleges.\n\n`;
+        } else if (scaledScore >= 1000) {
+          analysisText += `📈 **Average Performance.** There's room for improvement to reach your target schools.\n\n`;
+        } else {
+          analysisText += `📚 **Needs Improvement.** Focus on foundational skills to boost your score significantly.\n\n`;
+        }
+        
+        if (mathScore < readingScore - 50) {
+          analysisText += `**Focus Area: Mathematics**\n• Review algebra and geometry fundamentals\n• Practice multi-step problem solving\n• Work on calculator and no-calculator sections\n\n`;
+        } else if (readingScore < mathScore - 50) {
+          analysisText += `**Focus Area: Reading & Writing**\n• Improve reading comprehension strategies\n• Practice grammar and usage rules\n• Work on evidence-based questions\n\n`;
+        }
+        
+        analysisText += `**🎯 Personalized Study Plan:**\n• Daily practice with College Board questions\n• Focus on your weaker section\n• Take full-length practice tests weekly\n• Review mistakes thoroughly\n\nWhat specific area would you like to work on first?`;
+        
+        setMessages([{
+          role: "assistant",
+          content: analysisText,
+          timestamp: new Date().toISOString()
+        }]);
+        return;
+      } catch (error) {
+        console.error('Failed to parse SAT data:', error);
+      }
+    }
+    
     if (selectedSession && messages.length === 0) {
       const weakTopics = Object.entries(selectedSession.topicBreakdown)
         .filter(([_, data]: [string, any]) => (data.correct / data.total) < 0.7)
