@@ -39,15 +39,18 @@ export default function Practice() {
     const countryCode = localStorage.getItem('selectedCountry');
     
     if (!testDataStr || !countryCode) {
+      console.log('Missing test data, redirecting to country selection');
       setLocation('/select-country');
       return;
     }
 
     const testData = JSON.parse(testDataStr);
+    console.log('Practice page loaded with test data:', testData);
     setSelectedTest(testData);
 
     // Generate mock questions based on selected test
     const mockQuestions = generateMockQuestions(testData);
+    console.log('Generated questions for test:', testData.id, 'Questions count:', mockQuestions.length);
     setQuestions(mockQuestions);
     setAnswers(new Array(mockQuestions.length).fill(""));
     setLoading(false);
@@ -74,6 +77,25 @@ export default function Practice() {
           questionText: "If 3x + 7 = 22, what is the value of x?",
           options: ["3", "5", "7", "15"],
           correctAnswer: "5"
+        },
+        {
+          subject: "Reading & Writing",
+          topic: "grammar",
+          questionText: "Which sentence correctly uses parallel structure?",
+          options: [
+            "She likes reading, writing, and to dance",
+            "She likes reading, writing, and dancing",
+            "She likes to read, writing, and dancing",
+            "She likes reading, to write, and dancing"
+          ],
+          correctAnswer: "She likes reading, writing, and dancing"
+        },
+        {
+          subject: "Mathematics",
+          topic: "geometry",
+          questionText: "What is the area of a circle with radius 4?",
+          options: ["8π", "16π", "32π", "4π"],
+          correctAnswer: "16π"
         }
       ],
       PL: [
@@ -90,11 +112,51 @@ export default function Practice() {
           questionText: "Oblicz pole koła o promieniu 5 cm.",
           options: ["25π cm²", "10π cm²", "50π cm²", "15π cm²"],
           correctAnswer: "25π cm²"
+        },
+        {
+          subject: "Polish Language",
+          topic: "grammar",
+          questionText: "Które zdanie zawiera błąd gramatyczny?",
+          options: [
+            "Poszedłem do sklepu",
+            "Kupiłem chleb i mleko", 
+            "Spotkałem się z kolegą",
+            "Poszedłem na zakupy"
+          ],
+          correctAnswer: "Poszedłem na zakupy"
+        },
+        {
+          subject: "Mathematics",
+          topic: "algebra", 
+          questionText: "Rozwiąż równanie: 2x + 5 = 15",
+          options: ["x = 5", "x = 10", "x = 7.5", "x = 2.5"],
+          correctAnswer: "x = 5"
+        }
+      ],
+      UA: [
+        {
+          subject: "Ukrainian Language",
+          topic: "grammar",
+          questionText: "Оберіть правильний варіант написання:",
+          options: ["не хто", "ніхто", "не-хто", "ні хто"],
+          correctAnswer: "ніхто"
+        },
+        {
+          subject: "Mathematics",
+          topic: "algebra",
+          questionText: "Розв'яжіть рівняння: 3x - 7 = 14",
+          options: ["x = 7", "x = 21", "x = 5", "x = 3"],
+          correctAnswer: "x = 7"
         }
       ]
     };
 
     const templates = questionTemplates[testData.countryCode as keyof typeof questionTemplates] || questionTemplates.US;
+    
+    if (!templates || templates.length === 0) {
+      console.error('No question templates found for:', testData);
+      return [];
+    }
     
     return templates.map((template, index) => ({
       id: index + 1,
