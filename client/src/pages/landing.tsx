@@ -51,7 +51,7 @@ export default function Landing() {
                 <GraduationCap className="text-white" size={24} />
               </div>
               <span className="text-2xl font-bold text-sky-600">
-                Omniq - FRESH DEPLOY
+                Omniq
               </span>
             </div>
             <Button 
