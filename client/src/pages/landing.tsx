@@ -47,8 +47,8 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-sky-400 rounded-lg flex items-center justify-center shadow-lg">
-                <GraduationCap className="text-white" size={20} />
+              <div className="w-10 h-10 bg-sky-500 rounded-lg flex items-center justify-center shadow-lg">
+                <GraduationCap className="text-white" size={24} />
               </div>
               <span className="text-2xl font-bold text-sky-600">
                 Omniq
