@@ -83,31 +83,113 @@ export default function SATPractice() {
     try {
       const allQuestions: Question[] = [];
       
-      // Generate questions for each SAT section
+      // Try to generate questions for each SAT section
       for (const section of satSections) {
-        const response = await fetch("/api/questions/generate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            examType: "SAT",
-            section: section.name,
-            difficulty: "Medium",
-            count: 4 // 4 questions per section for demo
-          })
-        });
-        
-        if (response.ok) {
-          const sectionQuestions = await response.json();
-          allQuestions.push(...sectionQuestions);
+        try {
+          const response = await fetch("/api/questions/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              examType: "SAT",
+              section: section.name,
+              difficulty: "Medium",
+              count: 4 // 4 questions per section for demo
+            })
+          });
+          
+          if (response.ok) {
+            const sectionQuestions = await response.json();
+            allQuestions.push(...sectionQuestions);
+          } else {
+            // Fallback to demo questions if API fails
+            console.log(`Failed to generate ${section.name} questions, using demo questions`);
+          }
+        } catch (error) {
+          console.log(`Error generating ${section.name} questions, using demo questions`);
         }
       }
       
-      setQuestions(allQuestions);
+      // If no questions were generated or very few, use demo questions
+      if (allQuestions.length === 0) {
+        const demoQuestions = generateDemoSATQuestions();
+        setQuestions(demoQuestions);
+      } else {
+        setQuestions(allQuestions);
+      }
+      
       setSessionStarted(true);
     } catch (error) {
       console.error("Failed to generate SAT questions:", error);
+      // Fallback to demo questions
+      const demoQuestions = generateDemoSATQuestions();
+      setQuestions(demoQuestions);
+      setSessionStarted(true);
     }
     setIsLoading(false);
+  };
+
+  const generateDemoSATQuestions = (): Question[] => {
+    return [
+      {
+        id: 1,
+        section: "Evidence-Based Reading & Writing",
+        questionText: "The research scientist's hypothesis was _______ by the experimental data, which showed a clear correlation between the variables under investigation.",
+        options: ["A) contradicted", "B) substantiated", "C) overlooked", "D) dismissed"],
+        correctAnswer: "B) substantiated",
+        explanation: "The word 'substantiated' means to provide evidence to support or prove the truth of something. Since the data showed a clear correlation supporting the hypothesis, this is the correct choice.",
+        timeLimit: 120
+      },
+      {
+        id: 2,
+        section: "Evidence-Based Reading & Writing",
+        questionText: "Which choice best combines the following two sentences? 'The museum's new exhibit opened last month. It features artifacts from ancient civilizations.'",
+        options: [
+          "A) The museum's new exhibit opened last month, it features artifacts from ancient civilizations.",
+          "B) The museum's new exhibit, which opened last month, features artifacts from ancient civilizations.",
+          "C) The museum's new exhibit opened last month; featuring artifacts from ancient civilizations.",
+          "D) Opening last month, the museum's new exhibit featured artifacts from ancient civilizations."
+        ],
+        correctAnswer: "B) The museum's new exhibit, which opened last month, features artifacts from ancient civilizations.",
+        explanation: "Option B correctly uses a relative clause to combine the sentences while maintaining proper grammar and clarity.",
+        timeLimit: 120
+      },
+      {
+        id: 3,
+        section: "Math (No Calculator)",
+        questionText: "If 3x + 7 = 22, what is the value of x?",
+        options: ["A) 3", "B) 5", "C) 7", "D) 15"],
+        correctAnswer: "B) 5",
+        explanation: "Solving: 3x + 7 = 22. Subtract 7 from both sides: 3x = 15. Divide by 3: x = 5.",
+        timeLimit: 120
+      },
+      {
+        id: 4,
+        section: "Math (No Calculator)", 
+        questionText: "What is the slope of the line that passes through the points (2, 5) and (6, 13)?",
+        options: ["A) 2", "B) 3", "C) 4", "D) 8"],
+        correctAnswer: "A) 2",
+        explanation: "Slope = (y₂ - y₁)/(x₂ - x₁) = (13 - 5)/(6 - 2) = 8/4 = 2",
+        timeLimit: 120
+      },
+      {
+        id: 5,
+        section: "Math (Calculator)",
+        questionText: "A survey of 200 students found that 120 students like pizza, 80 students like burgers, and 50 students like both. How many students like neither pizza nor burgers?",
+        options: ["A) 30", "B) 40", "C) 50", "D) 60"],
+        correctAnswer: "C) 50",
+        explanation: "Using the inclusion-exclusion principle: Students who like at least one = 120 + 80 - 50 = 150. Students who like neither = 200 - 150 = 50.",
+        timeLimit: 120
+      },
+      {
+        id: 6,
+        section: "Math (Calculator)",
+        questionText: "The function f(x) = 2x² - 8x + 6. What is the vertex of this parabola?",
+        options: ["A) (2, -2)", "B) (2, 2)", "C) (4, -2)", "D) (-2, 2)"],
+        correctAnswer: "A) (2, -2)",
+        explanation: "For f(x) = ax² + bx + c, the x-coordinate of the vertex is -b/(2a) = -(-8)/(2×2) = 2. The y-coordinate is f(2) = 2(4) - 8(2) + 6 = -2.",
+        timeLimit: 120
+      }
+    ];
   };
 
   const handleNext = () => {
