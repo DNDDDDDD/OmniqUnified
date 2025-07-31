@@ -42,8 +42,8 @@ export default function Header() {
                 <a
                   className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
                     isActive(item.href)
-                      ? "bg-blue-600 text-white shadow-lg"
-                      : "text-textSecondary hover:text-primary hover:bg-blue-50"
+                      ? "bg-orange-500 text-white shadow-lg"
+                      : "text-textSecondary hover:text-primary hover:bg-orange-50"
                   }`}
                 >
                   {item.name}
