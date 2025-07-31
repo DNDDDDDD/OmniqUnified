@@ -22,7 +22,6 @@ export default function Header() {
     { name: "NMT Practice", href: "/nmt-practice" },
     { name: "Results", href: "/nmt-results" },
     { name: "AI Tutor", href: "/ai-tutor" },
-    ...(user ? [{ name: "Practice", href: "/practice" }] : []),
   ];
 
   return (
