@@ -74,19 +74,19 @@ export default function Landing() {
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
               <span className="text-gray-900">
-                {t('landing.title')}
+                Average Gets You Nowhere.
               </span>
               <br />
               <span className="text-sky-600">
-                {t('landing.subtitle')}
+                Omniq Gets You Ready.
               </span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              {t('landing.description')}
+              Prepare for the NMT (Ukraine), SAT (USA), or Matura (Poland) with AI-powered practice, personalized tutoring, and intelligent progress tracking — all in one platform. More countries coming soon.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <div className="flex flex-col items-center gap-6 justify-center mb-12">
             <Button 
               onClick={() => window.location.href = '/select-country'}
               className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
@@ -94,6 +94,15 @@ export default function Landing() {
               <Play className="mr-2 w-5 h-5" />
               Start Practice Test
             </Button>
+            
+            <div className="flex items-center gap-3 text-gray-600">
+              <span className="text-lg font-medium">Choose your country to begin:</span>
+              <div className="flex gap-2 text-2xl">
+                <span>🇺🇦</span>
+                <span>🇺🇸</span>
+                <span>🇵🇱</span>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-wrap justify-center gap-3 mb-16">
