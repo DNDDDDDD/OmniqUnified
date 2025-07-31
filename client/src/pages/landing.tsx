@@ -38,7 +38,7 @@ export default function Landing() {
     }
   ];
 
-  const subjects = [t('landing.subjects.ukrainian'), t('landing.subjects.mathematics'), t('landing.subjects.history')];
+
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -126,13 +126,7 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-3 mb-16">
-            {subjects.map((subject) => (
-              <Badge key={subject} variant="outline" className="px-4 py-2 text-sm font-medium border-sky-300 text-sky-700 bg-sky-50">
-                {subject}
-              </Badge>
-            ))}
-          </div>
+
         </div>
 
         {/* Features Grid */}
