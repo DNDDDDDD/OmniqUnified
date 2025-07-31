@@ -99,6 +99,7 @@ Omniq is a comprehensive exam preparation platform that provides AI-powered prac
 - July 31, 2025. Updated design to blue-orange EdTech color scheme without gradients for clean, professional educational platform appearance
 - July 31, 2025. Complete transformation to NMT (Ukrainian National Multidisciplinary Test) preparation platform with full practice test flow: NMT practice tests → results analysis → AI tutor with personalized guidance based on test performance
 - July 31, 2025. Implemented comprehensive Ukrainian localization system with translation framework covering navigation, practice tests, results pages, AI tutor, and landing page content
+- July 31, 2025. Switched to English-first platform with Ukrainian language option via language selector, added AI chat popup for individual questions during practice tests
 
 ## User Preferences
 

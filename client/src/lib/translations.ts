@@ -1,4 +1,177 @@
 export const translations = {
+  en: {
+    // Navigation
+    nav: {
+      home: "Home",
+      practice: "NMT Practice",
+      results: "Results",
+      aiTutor: "AI Tutor",
+      login: "Login",
+      logout: "Logout"
+    },
+    
+    // Landing page
+    landing: {
+      title: "Average Gets You Nowhere.",
+      subtitle: "Omniq Gets You Ready.",
+      description: "Master your NMT (National Multidisciplinary Test) with AI-powered practice tests, personalized tutoring, and intelligent progress tracking. Join thousands who've achieved their target scores and university dreams with Omniq.",
+      startButton: "Start NMT Practice",
+      subjects: {
+        ukrainian: "Ukrainian Language",
+        mathematics: "Mathematics", 
+        history: "History of Ukraine"
+      },
+      features: {
+        completeTests: {
+          title: "Complete NMT Practice Tests",
+          description: "Full-length practice tests covering Ukrainian, Mathematics, and History with instant AI feedback."
+        },
+        progressTracking: {
+          title: "Smart Progress Tracking",
+          description: "Monitor your improvement with detailed analytics and weakness analysis."
+        },
+        aiTutor: {
+          title: "AI Tutor with Test Analysis",
+          description: "Get personalized study guidance based on your practice test results and weak topics."
+        },
+        analytics: {
+          title: "Performance Analytics",
+          description: "Understand your strengths and focus on areas that need improvement."
+        }
+      },
+      socialProof: {
+        title: "Trusted by Exam Success Stories",
+        description: "Join thousands of students who've improved their scores and achieved their dreams with Omniq's personalized approach.",
+        stats: {
+          improvement: "Score Improvement",
+          questionsGenerated: "Questions Generated",
+          support: "AI Tutor Support"
+        }
+      },
+      cta: {
+        title: "Ready to Excel?",
+        description: "Don't settle for average. Start your journey to exam success today.",
+        button: "Start Your NMT Journey"
+      }
+    },
+    
+    // NMT Practice
+    practice: {
+      title: "NMT Practice Test",
+      description: "Complete a full practice test covering all NMT subjects",
+      info: {
+        subjects: "3 Subjects",
+        subjectsDesc: "Ukrainian, Math, History",
+        timePerQuestion: "2 Minutes",
+        timeDesc: "Per question",
+        totalQuestions: "5 Questions",
+        questionsDesc: "Demo test"
+      },
+      startButton: "Start Practice Test",
+      nextButton: "Next Question",
+      finishButton: "Finish Test",
+      chatWithAI: "Chat with AI",
+      aiHelp: "AI Tutor - Question Help",
+      completed: {
+        title: "Test Completed!",
+        description: "You answered {correct} out of {total} questions correctly",
+        aiTutorButton: "💬 Learn with AI Tutor",
+        retakeButton: "Take Another Test"
+      },
+      timeRemaining: "Time Remaining",
+      progress: "Complete",
+      question: "Question {current} of {total}"
+    },
+    
+    // Results
+    results: {
+      title: "NMT Practice Results",
+      description: "Review your practice test results and get personalized AI tutoring",
+      sessionTitle: "NMT Practice Test #{id}",
+      stats: {
+        duration: "min",
+        correct: "correct"
+      },
+      sections: {
+        subjects: "Subjects",
+        strongAreas: "Strong Areas",
+        needsImprovement: "Needs Improvement",
+        aiTutorHelp: "Get personalized help based on these results"
+      },
+      aiTutorButton: "💬 Learn with AI Tutor",
+      showDetails: "Show Details",
+      hideDetails: "Hide Details",
+      topicBreakdown: "Detailed Topic Breakdown",
+      sessionId: "Session ID",
+      cta: {
+        title: "Ready for Another Practice Test?",
+        description: "Keep practicing to improve your NMT scores and track your progress over time.",
+        button: "Take Another Practice Test"
+      },
+      noResults: "No Results Found",
+      greatJob: "Great Job!"
+    },
+    
+    // AI Tutor
+    aiTutor: {
+      title: "AI Tutor",
+      subtitle: "Your personal NMT assistant",
+      placeholder: "Type your message...",
+      sendButton: "Send",
+      defaultMessage: "Hello! I'm your AI tutor for NMT preparation. I can help you with Ukrainian language, Mathematics, and History of Ukraine. Feel free to ask me anything about these subjects, exam strategies, or specific questions you're struggling with!",
+      analysisIntro: "I've analyzed your NMT practice test results! Here's what I found:",
+      overallScore: "Overall Score",
+      subjectBreakdown: "Subject Breakdown",
+      areasNeedingImprovement: "Areas Needing Improvement",
+      strongAreas: "Strong Areas",
+      noWeakAreas: "Great job! No major weak areas identified.",
+      noStrongAreas: "Keep working to identify your strengths!",
+      helpOptions: "Let's focus on improving your weak areas. I can help you with:",
+      helpList: [
+        "Targeted practice questions",
+        "Concept explanations",
+        "Study strategies",
+        "Memory techniques"
+      ],
+      whatToWorkOn: "What would you like to work on first?"
+    },
+    
+    // Common
+    common: {
+      loading: "Loading...",
+      error: "Error",
+      retry: "Retry",
+      close: "Close",
+      save: "Save",
+      cancel: "Cancel",
+      submit: "Submit",
+      back: "Back",
+      next: "Next",
+      finish: "Finish",
+      start: "Start",
+      continue: "Continue",
+      language: "Language"
+    },
+    
+    // Subject and topic translations
+    subjects: {
+      "Ukrainian": "Ukrainian Language",
+      "Mathematics": "Mathematics", 
+      "History": "History of Ukraine"
+    },
+    
+    topics: {
+      "punctuation": "punctuation",
+      "vocabulary": "vocabulary",
+      "grammar": "grammar",
+      "algebra": "algebra", 
+      "geometry": "geometry",
+      "medieval_period": "medieval period",
+      "modern_history": "modern history"
+    }
+  },
+  
+  uk: {
   // Navigation
   nav: {
     home: "Головна",
@@ -167,19 +340,47 @@ export const translations = {
     "medieval_period": "середньовічний період",
     "modern_history": "нова історія"
   }
+  }
 };
 
-export type TranslationKey = keyof typeof translations;
+export type Language = 'en' | 'uk';
+export type TranslationKey = keyof typeof translations.en;
+
+let currentLanguage: Language = 'en';
+
+export const getCurrentLanguage = (): Language => currentLanguage;
+
+export const setLanguage = (lang: Language): void => {
+  currentLanguage = lang;
+  localStorage.setItem('omniq-language', lang);
+};
+
+// Initialize language from localStorage
+if (typeof window !== 'undefined') {
+  const saved = localStorage.getItem('omniq-language') as Language;
+  if (saved && (saved === 'en' || saved === 'uk')) {
+    currentLanguage = saved;
+  }
+}
 
 export const t = (key: string): string => {
   const keys = key.split('.');
-  let value: any = translations;
+  let value: any = translations[currentLanguage];
   
   for (const k of keys) {
     if (value && typeof value === 'object' && k in value) {
       value = value[k];
     } else {
-      return key; // Return the key if translation not found
+      // Fallback to English if translation not found
+      let fallbackValue: any = translations.en;
+      for (const fk of keys) {
+        if (fallbackValue && typeof fallbackValue === 'object' && fk in fallbackValue) {
+          fallbackValue = fallbackValue[fk];
+        } else {
+          return key; // Return the key if translation not found even in fallback
+        }
+      }
+      return typeof fallbackValue === 'string' ? fallbackValue : key;
     }
   }
   

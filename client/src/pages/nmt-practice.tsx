@@ -75,7 +75,7 @@ export default function NMTPractice() {
       const response = await apiRequest("POST", "/api/tutor/chat", { 
         message: userMessage,
         context: `Current question: ${questions[currentQuestionIndex]?.questionText}`,
-        userId: user?.id || null 
+        userId: (user as any)?.id || null 
       });
       return response.json();
     },
@@ -98,17 +98,17 @@ export default function NMTPractice() {
     setChatMessages([
       {
         role: "assistant",
-        content: `Привіт! Я бачу, що ви працюєте над цим питанням з ${t(`subjects.${currentQuestion.subject}`) || currentQuestion.subject}:
+        content: `Hello! I can see you're working on this ${t(`subjects.${currentQuestion.subject}`) || currentQuestion.subject} question:
 
 "${currentQuestion.questionText}"
 
-Чим можу допомогти? Я можу:
-- Пояснити концепції, пов'язані з цим питанням
-- Дати підказки для розв'язання
-- Пояснити правильну відповідь
-- Надати додаткові приклади по темі
+How can I help? I can:
+- Explain concepts related to this question
+- Give you hints for solving it
+- Explain the correct answer
+- Provide additional examples on the topic
 
-Що саме вас цікавить?`,
+What would you like to know?`,
         timestamp: new Date().toISOString()
       }
     ]);
@@ -502,14 +502,14 @@ export default function NMTPractice() {
                     className="border-sky-500 text-sky-600 hover:bg-sky-50"
                   >
                     <MessageCircle className="mr-2 w-4 h-4" />
-                    Чат з ШІ
+                    {t('practice.chatWithAI')}
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-2xl h-[600px] flex flex-col">
                   <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                       <Bot className="w-5 h-5 text-sky-600" />
-                      ШІ Репетитор - Допомога з питанням
+                      {t('practice.aiHelp')}
                     </DialogTitle>
                   </DialogHeader>
                   
@@ -540,7 +540,7 @@ export default function NMTPractice() {
                     <Input
                       value={chatMessage}
                       onChange={(e) => setChatMessage(e.target.value)}
-                      placeholder="Введіть ваше питання..."
+                      placeholder={t('aiTutor.placeholder')}
                       onKeyDown={(e) => e.key === 'Enter' && handleSendChatMessage()}
                       className="flex-1"
                     />

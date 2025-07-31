@@ -4,12 +4,22 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useQuery } from "@tanstack/react-query";
 import { t } from "@/lib/translations";
+import LanguageSelector from "@/components/language-selector";
+
+interface User {
+  id: string;
+  username?: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+}
 
 export default function Header() {
   const [location] = useLocation();
   
-  const { data: user } = useQuery({
-    queryKey: ["/api/user"],
+  const { data: user } = useQuery<User>({
+    queryKey: ["/api/auth/user"],
+    retry: false,
   });
 
   const isActive = (path: string) => {
@@ -79,15 +89,16 @@ export default function Header() {
             </SheetContent>
           </Sheet>
 
-          {/* User Profile or Login */}
+          {/* Language Selector and User Profile or Login */}
           <div className="hidden md:flex items-center space-x-3">
+            <LanguageSelector />
             {user ? (
               <>
                 <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
                   <User className="text-white" size={14} />
                 </div>
                 <span className="text-sm font-medium">
-                  {user.username || "User"}
+                  {user?.firstName || user?.email || "User"}
                 </span>
                 <Button 
                   onClick={() => window.location.href = '/api/logout'}
