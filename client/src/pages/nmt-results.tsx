@@ -31,7 +31,7 @@ interface PracticeSession {
 }
 
 export default function NMTResults() {
-  const { user } = useAuth();
+  const { user } = useAuth(); // Optional - works without auth
   const [selectedSession, setSelectedSession] = useState<PracticeSession | null>(null);
 
   // Mock data for demo - in real app this would come from API

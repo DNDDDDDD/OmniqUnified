@@ -26,14 +26,14 @@ function Router() {
       <Route path="/nmt-practice" component={NMTPractice} />
       <Route path="/nmt-results" component={NMTResults} />
       
-      {/* Authentication-based routing for home/practice */}
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/" component={Home} />
-          <Route path="/practice" component={Practice} />
-        </>
+      {/* Home page - shows Landing for non-auth, Home for auth */}
+      <Route path="/">
+        {isAuthenticated ? <Home /> : <Landing />}
+      </Route>
+      
+      {/* Legacy protected routes if needed */}
+      {isAuthenticated && (
+        <Route path="/practice" component={Practice} />
       )}
       <Route component={NotFound} />
     </Switch>

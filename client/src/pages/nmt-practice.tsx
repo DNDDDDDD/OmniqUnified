@@ -53,7 +53,7 @@ interface PracticeSession {
 }
 
 export default function NMTPractice() {
-  const { user } = useAuth();
+  const { user } = useAuth(); // Optional - works without auth
   const { toast } = useToast();
   
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);

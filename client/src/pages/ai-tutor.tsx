@@ -29,7 +29,7 @@ export default function AiTutor() {
   const sessionData = sessionStorage.getItem('selectedSession');
   const selectedSession = sessionData ? JSON.parse(sessionData) : null;
 
-  // Get user data
+  // Get user data (optional - works without auth)
   const { data: user } = useQuery({
     queryKey: ["/api/auth/user"],
     retry: false,
