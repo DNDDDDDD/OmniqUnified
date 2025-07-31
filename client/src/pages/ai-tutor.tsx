@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { ChatMessage } from "@/lib/types";
+import { t } from "@/lib/translations";
 
 export default function AiTutor() {
   const [message, setMessage] = useState("");
@@ -45,28 +46,25 @@ export default function AiTutor() {
         .filter(([_, data]: [string, any]) => (data.correct / data.total) >= 0.8)
         .map(([topic, _]) => topic.replace('_', ' '));
 
-      const analysisMessage = `I've analyzed your NMT practice test results! Here's what I found:
+      const analysisMessage = `${t('aiTutor.analysisIntro')}
 
-**Overall Score: ${selectedSession.scorePercentage}%**
+**${t('aiTutor.overallScore')}: ${selectedSession.scorePercentage}%**
 
-**Subject Breakdown:**
+**${t('aiTutor.subjectBreakdown')}:**
 ${Object.entries(selectedSession.subjectScores).map(([subject, score]) => 
-  `• ${subject}: ${score}%`
+  `• ${t(`subjects.${subject}`) || subject}: ${score}%`
 ).join('\n')}
 
-**Areas needing improvement:**
-${weakTopics.length > 0 ? weakTopics.map(topic => `• ${topic}`).join('\n') : '• Great job! No major weak areas identified.'}
+**${t('aiTutor.areasNeedingImprovement')}:**
+${weakTopics.length > 0 ? weakTopics.map(topic => `• ${t(`topics.${topic}`) || topic}`).join('\n') : `• ${t('aiTutor.noWeakAreas')}`}
 
-**Strong areas:**
-${strongTopics.length > 0 ? strongTopics.map(topic => `• ${topic}`).join('\n') : '• Keep working to identify your strengths!'}
+**${t('aiTutor.strongAreas')}:**
+${strongTopics.length > 0 ? strongTopics.map(topic => `• ${t(`topics.${topic}`) || topic}`).join('\n') : `• ${t('aiTutor.noStrongAreas')}`}
 
-Let's focus on improving your weak areas. I can help you with:
-- Targeted practice questions
-- Concept explanations  
-- Study strategies
-- Memory techniques
+${t('aiTutor.helpOptions')}
+${t('aiTutor.helpList').map(item => `- ${item}`).join('\n')}
 
-What would you like to work on first?`;
+${t('aiTutor.whatToWorkOn')}`;
 
       setMessages([{
         role: "assistant",
@@ -76,7 +74,7 @@ What would you like to work on first?`;
     } else if (!selectedSession && messages.length === 0) {
       setMessages([{
         role: "assistant",
-        content: "Hello! I'm your AI tutor for NMT preparation. I can help you with Ukrainian language, Mathematics, and History of Ukraine. Feel free to ask me anything about these subjects, exam strategies, or specific questions you're struggling with!",
+        content: t('aiTutor.defaultMessage'),
         timestamp: new Date().toISOString()
       }]);
     }

@@ -3,6 +3,7 @@ import { GraduationCap, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useQuery } from "@tanstack/react-query";
+import { t } from "@/lib/translations";
 
 export default function Header() {
   const [location] = useLocation();
@@ -18,10 +19,10 @@ export default function Header() {
   };
 
   const navigation = [
-    { name: "Home", href: "/" },
-    { name: "NMT Practice", href: "/nmt-practice" },
-    { name: "Results", href: "/nmt-results" },
-    { name: "AI Tutor", href: "/ai-tutor" },
+    { name: t('nav.home'), href: "/" },
+    { name: t('nav.practice'), href: "/nmt-practice" },
+    { name: t('nav.results'), href: "/nmt-results" },
+    { name: t('nav.aiTutor'), href: "/ai-tutor" },
   ];
 
   return (
@@ -93,7 +94,7 @@ export default function Header() {
                   variant="outline"
                   size="sm"
                 >
-                  Logout
+                  {t('nav.logout')}
                 </Button>
               </>
             ) : (
@@ -102,7 +103,7 @@ export default function Header() {
                 className="bg-orange-500 hover:bg-orange-600 text-white"
                 size="sm"
               >
-                Login
+                {t('nav.login')}
               </Button>
             )}
           </div>

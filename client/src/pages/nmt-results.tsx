@@ -15,6 +15,7 @@ import {
   CheckCircle
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { t, interpolate } from "@/lib/translations";
 
 interface PracticeSession {
   id: number;

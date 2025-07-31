@@ -19,6 +19,7 @@ import {
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { t, interpolate } from "@/lib/translations";
 
 interface NMTQuestion {
   id: number;
@@ -275,28 +276,28 @@ export default function NMTPractice() {
           <Card className="shadow-lg">
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-bold text-sky-600 mb-4">
-                NMT Practice Test
+                {t('practice.title')}
               </CardTitle>
               <p className="text-gray-600 text-lg">
-                Complete a full practice test covering all NMT subjects
+                {t('practice.description')}
               </p>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="text-center p-4 bg-sky-50 rounded-lg">
                   <BookOpen className="w-8 h-8 text-sky-600 mx-auto mb-2" />
-                  <h3 className="font-semibold">3 Subjects</h3>
-                  <p className="text-sm text-gray-600">Ukrainian, Math, History</p>
+                  <h3 className="font-semibold">{t('practice.info.subjects')}</h3>
+                  <p className="text-sm text-gray-600">{t('practice.info.subjectsDesc')}</p>
                 </div>
                 <div className="text-center p-4 bg-orange-50 rounded-lg">
                   <Clock className="w-8 h-8 text-orange-600 mx-auto mb-2" />
-                  <h3 className="font-semibold">2 Minutes</h3>
-                  <p className="text-sm text-gray-600">Per question</p>
+                  <h3 className="font-semibold">{t('practice.info.timePerQuestion')}</h3>
+                  <p className="text-sm text-gray-600">{t('practice.info.timeDesc')}</p>
                 </div>
                 <div className="text-center p-4 bg-green-50 rounded-lg">
                   <Target className="w-8 h-8 text-green-600 mx-auto mb-2" />
-                  <h3 className="font-semibold">5 Questions</h3>
-                  <p className="text-sm text-gray-600">Sample test</p>
+                  <h3 className="font-semibold">{t('practice.info.totalQuestions')}</h3>
+                  <p className="text-sm text-gray-600">{t('practice.info.questionsDesc')}</p>
                 </div>
               </div>
               
@@ -305,7 +306,7 @@ export default function NMTPractice() {
                   onClick={startSession}
                   className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-lg text-lg"
                 >
-                  Start Practice Test
+                  {t('practice.startButton')}
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </div>
@@ -324,13 +325,16 @@ export default function NMTPractice() {
           <Card className="shadow-lg">
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-bold text-sky-600 mb-4">
-                Test Completed!
+                {t('practice.completed.title')}
               </CardTitle>
               <div className="text-4xl font-bold text-orange-500 mb-2">
                 {currentSession.scorePercentage}%
               </div>
               <p className="text-gray-600">
-                You scored {currentSession.questionsCorrect} out of {currentSession.questionsAttempted} questions correctly
+                {interpolate(t('practice.completed.description'), {
+                  correct: currentSession.questionsCorrect.toString(),
+                  total: currentSession.questionsAttempted.toString()
+                })}
               </p>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -353,14 +357,14 @@ export default function NMTPractice() {
                   onClick={redirectToResults}
                   className="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-8 py-3 rounded-lg mr-4"
                 >
-                  💬 Learn with AI Tutor
+                  {t('practice.completed.aiTutorButton')}
                 </Button>
                 <Button 
                   onClick={() => window.location.reload()}
                   variant="outline"
                   className="px-8 py-3 rounded-lg"
                 >
-                  Take Another Test
+                  {t('practice.completed.retakeButton')}
                 </Button>
               </div>
             </CardContent>
@@ -397,9 +401,12 @@ export default function NMTPractice() {
           
           <div className="flex justify-between items-center mb-2">
             <span className="text-sm text-gray-600">
-              Question {currentQuestionIndex + 1} of {totalQuestions}
+              {interpolate(t('practice.question'), {
+                current: (currentQuestionIndex + 1).toString(),
+                total: totalQuestions.toString()
+              })}
             </span>
-            <span className="text-sm text-gray-600">{Math.round(progress)}% Complete</span>
+            <span className="text-sm text-gray-600">{Math.round(progress)}% {t('practice.progress')}</span>
           </div>
           <Progress value={progress} className="h-2" />
         </div>
@@ -433,7 +440,7 @@ export default function NMTPractice() {
                 disabled={!userAnswer}
                 className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg"
               >
-                {currentQuestionIndex === totalQuestions - 1 ? "Finish Test" : "Next Question"}
+                {currentQuestionIndex === totalQuestions - 1 ? t('practice.finishButton') : t('practice.nextButton')}
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </div>

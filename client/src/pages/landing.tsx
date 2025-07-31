@@ -11,32 +11,33 @@ import {
   ArrowRight,
   Play
 } from "lucide-react";
+import { t } from "@/lib/translations";
 
 export default function Landing() {
   const features = [
     {
       icon: Brain,
-      title: "Complete NMT Practice Tests",
-      description: "Full-length practice tests covering Ukrainian, Mathematics, and History with instant AI feedback."
+      title: t('landing.features.completeTests.title'),
+      description: t('landing.features.completeTests.description')
     },
     {
       icon: Target,
-      title: "Smart Progress Tracking",
-      description: "Monitor your improvement with detailed analytics and weakness analysis."
+      title: t('landing.features.progressTracking.title'),
+      description: t('landing.features.progressTracking.description')
     },
     {
       icon: BookOpen,
-      title: "AI Tutor with Test Analysis",
-      description: "Get personalized study guidance based on your practice test results and weak topics."
+      title: t('landing.features.aiTutor.title'),
+      description: t('landing.features.aiTutor.description')
     },
     {
       icon: TrendingUp,
-      title: "Performance Analytics",
-      description: "Understand your strengths and focus on areas that need improvement."
+      title: t('landing.features.analytics.title'),
+      description: t('landing.features.analytics.description')
     }
   ];
 
-  const subjects = ["Ukrainian Language", "Mathematics", "History of Ukraine"];
+  const subjects = [t('landing.subjects.ukrainian'), t('landing.subjects.mathematics'), t('landing.subjects.history')];
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -72,17 +73,15 @@ export default function Landing() {
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
               <span className="text-gray-900">
-                Average Gets You Nowhere.
+                {t('landing.title')}
               </span>
               <br />
               <span className="text-sky-600">
-                Omniq Gets You Ready.
+                {t('landing.subtitle')}
               </span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Master your NMT (National Multidisciplinary Test) with AI-powered practice tests, 
-              personalized tutoring, and intelligent progress tracking. Join thousands 
-              who've achieved their target scores and university dreams with Omniq.
+              {t('landing.description')}
             </p>
           </div>
 
@@ -92,7 +91,7 @@ export default function Landing() {
               className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
             >
               <Play className="mr-2 w-5 h-5" />
-              Start NMT Practice Test
+              {t('landing.startButton')}
             </Button>
           </div>
 
@@ -128,23 +127,23 @@ export default function Landing() {
             ))}
           </div>
           <h3 className="text-3xl font-bold mb-4 text-sky-600">
-            Trusted by Exam Success Stories
+            {t('landing.socialProof.title')}
           </h3>
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Join thousands of students who've improved their scores and achieved their dreams with Omniq's personalized approach.
+            {t('landing.socialProof.description')}
           </p>
           <div className="flex justify-center items-center gap-8 text-center">
             <div>
               <div className="text-3xl font-bold text-sky-500">94%</div>
-              <div className="text-sm text-gray-600">Score Improvement</div>
+              <div className="text-sm text-gray-600">{t('landing.socialProof.stats.improvement')}</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-orange-500">50K+</div>
-              <div className="text-sm text-gray-600">Questions Generated</div>
+              <div className="text-sm text-gray-600">{t('landing.socialProof.stats.questionsGenerated')}</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-sky-500">24/7</div>
-              <div className="text-sm text-gray-600">AI Tutor Support</div>
+              <div className="text-sm text-gray-600">{t('landing.socialProof.stats.support')}</div>
             </div>
           </div>
         </div>
@@ -152,16 +151,16 @@ export default function Landing() {
         {/* CTA */}
         <div className="text-center mt-16">
           <h2 className="text-4xl font-bold mb-6 text-sky-600">
-            Ready to Excel?
+            {t('landing.cta.title')}
           </h2>
           <p className="text-xl text-gray-600 mb-8">
-            Don't settle for average. Start your journey to exam success today.
+            {t('landing.cta.description')}
           </p>
           <Button 
             onClick={() => window.location.href = '/nmt-practice'}
             className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
           >
-            Start Your NMT Journey
+            {t('landing.cta.button')}
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
         </div>
