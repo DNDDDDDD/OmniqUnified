@@ -69,6 +69,8 @@ export const translations = {
     startButton: "Почати практичний тест",
     nextButton: "Наступне питання",
     finishButton: "Завершити тест",
+    chatWithAI: "Чат з ШІ",
+    aiHelp: "ШІ Репетитор - Допомога з питанням",
     completed: {
       title: "Тест завершено!",
       description: "Ви відповіли правильно на {correct} з {total} питань",

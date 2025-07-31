@@ -14,8 +14,16 @@ import {
   BookOpen, 
   Brain,
   Target,
-  ArrowRight
+  ArrowRight,
+  MessageCircle,
+  Bot,
+  User,
+  Send
 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Input } from "@/components/ui/input";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -54,7 +62,58 @@ export default function NMTPractice() {
   const [sessionStarted, setSessionStarted] = useState(false);
   const [sessionCompleted, setSessionCompleted] = useState(false);
   const [currentSession, setCurrentSession] = useState<PracticeSession | null>(null);
+  
+  // Chat popup state
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatMessage, setChatMessage] = useState("");
+  const [chatMessages, setChatMessages] = useState<Array<{role: string, content: string, timestamp: string}>>([]);
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(["Ukrainian", "Mathematics", "History"]);
+
+  // Chat functionality
+  const chatMutation = useMutation({
+    mutationFn: async (userMessage: string) => {
+      const response = await apiRequest("POST", "/api/tutor/chat", { 
+        message: userMessage,
+        context: `Current question: ${questions[currentQuestionIndex]?.questionText}`,
+        userId: user?.id || null 
+      });
+      return response.json();
+    },
+    onSuccess: (data) => {
+      setChatMessages(prev => [...prev, 
+        { role: "user", content: chatMessage, timestamp: new Date().toISOString() },
+        { role: "assistant", content: data.response, timestamp: new Date().toISOString() }
+      ]);
+      setChatMessage("");
+    }
+  });
+
+  const handleSendChatMessage = () => {
+    if (!chatMessage.trim()) return;
+    chatMutation.mutate(chatMessage);
+  };
+
+  const openChatForQuestion = () => {
+    const currentQuestion = questions[currentQuestionIndex];
+    setChatMessages([
+      {
+        role: "assistant",
+        content: `Привіт! Я бачу, що ви працюєте над цим питанням з ${t(`subjects.${currentQuestion.subject}`) || currentQuestion.subject}:
+
+"${currentQuestion.questionText}"
+
+Чим можу допомогти? Я можу:
+- Пояснити концепції, пов'язані з цим питанням
+- Дати підказки для розв'язання
+- Пояснити правильну відповідь
+- Надати додаткові приклади по темі
+
+Що саме вас цікавить?`,
+        timestamp: new Date().toISOString()
+      }
+    ]);
+    setChatOpen(true);
+  };
 
   // Sample NMT questions for demo
   const [questions] = useState<NMTQuestion[]>([
@@ -434,7 +493,68 @@ export default function NMTPractice() {
               </div>
             </RadioGroup>
             
-            <div className="mt-6 flex justify-end">
+            <div className="mt-6 flex justify-between items-center">
+              <Dialog open={chatOpen} onOpenChange={setChatOpen}>
+                <DialogTrigger asChild>
+                  <Button 
+                    onClick={openChatForQuestion}
+                    variant="outline"
+                    className="border-sky-500 text-sky-600 hover:bg-sky-50"
+                  >
+                    <MessageCircle className="mr-2 w-4 h-4" />
+                    Чат з ШІ
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-2xl h-[600px] flex flex-col">
+                  <DialogHeader>
+                    <DialogTitle className="flex items-center gap-2">
+                      <Bot className="w-5 h-5 text-sky-600" />
+                      ШІ Репетитор - Допомога з питанням
+                    </DialogTitle>
+                  </DialogHeader>
+                  
+                  <ScrollArea className="flex-1 pr-4">
+                    <div className="space-y-4">
+                      {chatMessages.map((msg, index) => (
+                        <div key={index} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                          <div className={`flex max-w-[80%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'} gap-2`}>
+                            <Avatar className="w-8 h-8">
+                              <AvatarFallback className={msg.role === 'user' ? 'bg-orange-500 text-white' : 'bg-sky-500 text-white'}>
+                                {msg.role === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div className={`p-3 rounded-lg ${
+                              msg.role === 'user' 
+                                ? 'bg-orange-500 text-white rounded-br-none' 
+                                : 'bg-gray-100 text-gray-900 rounded-bl-none'
+                            }`}>
+                              <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </ScrollArea>
+                  
+                  <div className="flex gap-2 pt-4 border-t">
+                    <Input
+                      value={chatMessage}
+                      onChange={(e) => setChatMessage(e.target.value)}
+                      placeholder="Введіть ваше питання..."
+                      onKeyDown={(e) => e.key === 'Enter' && handleSendChatMessage()}
+                      className="flex-1"
+                    />
+                    <Button 
+                      onClick={handleSendChatMessage}
+                      disabled={!chatMessage.trim() || chatMutation.isPending}
+                      className="bg-sky-500 hover:bg-sky-600"
+                    >
+                      <Send className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
+              
               <Button 
                 onClick={handleNext}
                 disabled={!userAnswer}
