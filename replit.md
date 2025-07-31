@@ -101,6 +101,7 @@ Omniq is a comprehensive exam preparation platform that provides AI-powered prac
 - July 31, 2025. Implemented comprehensive Ukrainian localization system with translation framework covering navigation, practice tests, results pages, AI tutor, and landing page content
 - July 31, 2025. Switched to English-first platform with Ukrainian language option via language selector, added AI chat popup for individual questions during practice tests
 - July 31, 2025. Fixed logo consistency - graduation cap icon now appears uniformly across all pages (landing, practice, results, AI tutor), made all main NMT functionalities accessible without authentication
+- July 31, 2025. Implemented comprehensive multi-country test selection system: users now select country (Ukraine/USA/Poland) → test type (NMT/SAT/Matura) → practice flow with localized content and AI tutor integration
 
 ## User Preferences
 

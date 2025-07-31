@@ -55,7 +55,7 @@ export default function Landing() {
               </span>
             </div>
             <Button 
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => window.location.href = '/select-country'}
               className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               Get Started
@@ -88,11 +88,11 @@ export default function Landing() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button 
-              onClick={() => window.location.href = '/nmt-practice'}
+              onClick={() => window.location.href = '/select-country'}
               className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
             >
               <Play className="mr-2 w-5 h-5" />
-              {t('landing.startButton')}
+              Start Practice Test
             </Button>
           </div>
 

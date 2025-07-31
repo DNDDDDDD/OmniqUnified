@@ -30,8 +30,8 @@ export default function Header() {
 
   const navigation = [
     { name: t('nav.home'), href: "/" },
-    { name: t('nav.practice'), href: "/nmt-practice" },
-    { name: t('nav.results'), href: "/nmt-results" },
+    { name: "Start Practice", href: "/select-country" },
+    { name: t('nav.progress'), href: "/progress" },
     { name: t('nav.aiTutor'), href: "/ai-tutor" },
   ];
 

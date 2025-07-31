@@ -1,329 +1,343 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import Header from "@/components/header";
-import QuestionDisplay from "@/components/question-display";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, CheckCircle, XCircle, RotateCcw } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
-import { Question, PracticeSession } from "@/lib/types";
-import { useToast } from "@/hooks/use-toast";
+import { Clock, CheckCircle, X, MessageCircle } from "lucide-react";
+import Header from "@/components/header";
+import { t } from "@/lib/translations";
+
+interface Question {
+  id: number;
+  examType: string;
+  countryCode: string;
+  subject: string;
+  topic: string;
+  difficulty: string;
+  questionText: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+  timeLimit: number;
+}
 
 export default function Practice() {
-  const [location] = useLocation();
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
-  
-  // Parse URL parameters
-  const params = new URLSearchParams(location.split("?")[1] || "");
-  const [selectedExam, setSelectedExam] = useState(params.get("exam") || "IELTS");
-  const [selectedSection, setSelectedSection] = useState(params.get("section") || "Reading");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("Medium");
-  
+  const [, setLocation] = useLocation();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [currentSession, setCurrentSession] = useState<PracticeSession | null>(null);
+  const [selectedAnswer, setSelectedAnswer] = useState<string>("");
+  const [timeRemaining, setTimeRemaining] = useState(120);
+  const [showResult, setShowResult] = useState(false);
+  const [answers, setAnswers] = useState<string[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [showResults, setShowResults] = useState(false);
-  const [sessionResults, setSessionResults] = useState<{
-    correct: number;
-    total: number;
-    timeSpent: number;
-  }>({ correct: 0, total: 0, timeSpent: 0 });
+  const [selectedTest, setSelectedTest] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
-  // Get user data
-  const { data: user } = useQuery({
-    queryKey: ["/api/user"],
-  });
-
-  // Get exam types
-  const { data: examTypes = [] } = useQuery({
-    queryKey: ["/api/exam-types"],
-  });
-
-  // Generate questions mutation
-  const generateQuestionsMutation = useMutation({
-    mutationFn: async (data: {
-      examType: string;
-      section: string; 
-      difficulty: string;
-      count: number;
-    }) => {
-      const response = await apiRequest("POST", "/api/questions/generate", data);
-      return response.json();
-    },
-    onSuccess: (newQuestions) => {
-      setQuestions(newQuestions);
-      setCurrentQuestionIndex(0);
-      setShowResults(false);
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: "Failed to generate questions. Please try again.",
-        variant: "destructive"
-      });
-    }
-  });
-
-  // Start practice session mutation
-  const startSessionMutation = useMutation({
-    mutationFn: async (data: {
-      userId: number;
-      examType: string;
-      section: string;
-    }) => {
-      const response = await apiRequest("POST", "/api/practice/start", data);
-      return response.json();
-    },
-    onSuccess: (session) => {
-      setCurrentSession(session);
-    }
-  });
-
-  // Submit answer mutation
-  const submitAnswerMutation = useMutation({
-    mutationFn: async (data: {
-      userId: number;
-      questionId: number;
-      sessionId?: number;
-      userAnswer: string;
-      isCorrect: boolean;
-      timeSpent: number;
-    }) => {
-      const response = await apiRequest("POST", "/api/practice/answer", data);
-      return response.json();
-    },
-    onSuccess: (result) => {
-      if (result.explanation) {
-        toast({
-          title: result.attempt.isCorrect ? "Correct!" : "Incorrect",
-          description: result.explanation,
-          variant: result.attempt.isCorrect ? "default" : "destructive"
-        });
-      }
-      
-      // Move to next question or show results
-      if (currentQuestionIndex < questions.length - 1) {
-        setCurrentQuestionIndex(prev => prev + 1);
-      } else {
-        finishSession();
-      }
-    }
-  });
-
-  const difficulties = ["Easy", "Medium", "Hard"];
-  const currentExam = examTypes.find(e => e.name === selectedExam);
-  const sections = currentExam?.sections || ["Reading", "Writing", "Listening", "Speaking"];
-
-  const startPractice = async () => {
-    if (!user) return;
+  useEffect(() => {
+    // Get selected test data from localStorage
+    const testDataStr = localStorage.getItem('selectedTestData');
+    const countryCode = localStorage.getItem('selectedCountry');
     
-    // Start session
-    startSessionMutation.mutate({
-      userId: user.id,
-      examType: selectedExam,
-      section: selectedSection
-    });
+    if (!testDataStr || !countryCode) {
+      setLocation('/select-country');
+      return;
+    }
 
-    // Generate questions
-    generateQuestionsMutation.mutate({
-      examType: selectedExam,
-      section: selectedSection,
-      difficulty: selectedDifficulty,
-      count: 5
-    });
-  };
+    const testData = JSON.parse(testDataStr);
+    setSelectedTest(testData);
 
-  const handleAnswer = (answer: string, timeSpent: number) => {
-    if (!user || !questions[currentQuestionIndex]) return;
+    // Generate mock questions based on selected test
+    const mockQuestions = generateMockQuestions(testData);
+    setQuestions(mockQuestions);
+    setAnswers(new Array(mockQuestions.length).fill(""));
+    setLoading(false);
+  }, [setLocation]);
 
-    const currentQuestion = questions[currentQuestionIndex];
-    const isCorrect = answer.toLowerCase().trim() === currentQuestion.correctAnswer.toLowerCase().trim();
+  const generateMockQuestions = (testData: any): Question[] => {
+    const questionTemplates = {
+      US: [
+        {
+          subject: "Reading & Writing",
+          topic: "reading_comprehension",
+          questionText: "Based on the passage, which choice best describes the author's main argument?",
+          options: [
+            "Technology has fundamentally changed human communication",
+            "Social media platforms need better regulation",
+            "Digital literacy is essential for modern education", 
+            "Online communities can replace traditional relationships"
+          ],
+          correctAnswer: "Technology has fundamentally changed human communication"
+        },
+        {
+          subject: "Mathematics",
+          topic: "algebra",
+          questionText: "If 3x + 7 = 22, what is the value of x?",
+          options: ["3", "5", "7", "15"],
+          correctAnswer: "5"
+        }
+      ],
+      PL: [
+        {
+          subject: "Polish Language",
+          topic: "literature",
+          questionText: "Które z wymienionych dzieł należy do literatury romantyzmu?",
+          options: ["Pan Tadeusz", "Lalka", "Wesele", "Chłopi"],
+          correctAnswer: "Pan Tadeusz"
+        },
+        {
+          subject: "Mathematics", 
+          topic: "geometry",
+          questionText: "Oblicz pole koła o promieniu 5 cm.",
+          options: ["25π cm²", "10π cm²", "50π cm²", "15π cm²"],
+          correctAnswer: "25π cm²"
+        }
+      ]
+    };
 
-    submitAnswerMutation.mutate({
-      userId: user.id,
-      questionId: currentQuestion.id,
-      sessionId: currentSession?.id,
-      userAnswer: answer,
-      isCorrect,
-      timeSpent
-    });
-
-    // Update local results tracking
-    setSessionResults(prev => ({
-      correct: prev.correct + (isCorrect ? 1 : 0),
-      total: prev.total + 1,
-      timeSpent: prev.timeSpent + timeSpent
+    const templates = questionTemplates[testData.countryCode as keyof typeof questionTemplates] || questionTemplates.US;
+    
+    return templates.map((template, index) => ({
+      id: index + 1,
+      examType: testData.id.toUpperCase(),
+      countryCode: testData.countryCode,
+      subject: template.subject,
+      topic: template.topic,
+      difficulty: "Medium",
+      questionText: template.questionText,
+      options: template.options,
+      correctAnswer: template.correctAnswer,
+      explanation: `This tests your understanding of ${template.topic} in ${template.subject}.`,
+      timeLimit: 120
     }));
   };
 
-  const finishSession = () => {
-    setShowResults(true);
-    queryClient.invalidateQueries({ queryKey: [`/api/progress/${user?.id}`] });
+  useEffect(() => {
+    if (timeRemaining > 0 && !showResult) {
+      const timer = setTimeout(() => setTimeRemaining(timeRemaining - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [timeRemaining, showResult]);
+
+  const handleAnswerSelect = (answer: string) => {
+    setSelectedAnswer(answer);
+    const newAnswers = [...answers];
+    newAnswers[currentQuestionIndex] = answer;
+    setAnswers(newAnswers);
   };
 
-  const resetPractice = () => {
-    setCurrentQuestionIndex(0);
-    setCurrentSession(null);
-    setQuestions([]);
-    setShowResults(false);
-    setSessionResults({ correct: 0, total: 0, timeSpent: 0 });
+  const handleNext = () => {
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+      setSelectedAnswer(answers[currentQuestionIndex + 1] || "");
+      setTimeRemaining(120);
+      setShowResult(false);
+    }
   };
 
-  // Results view
-  if (showResults) {
-    const accuracy = sessionResults.total > 0 ? Math.round((sessionResults.correct / sessionResults.total) * 100) : 0;
-    const avgTimePerQuestion = sessionResults.total > 0 ? Math.round(sessionResults.timeSpent / sessionResults.total) : 0;
+  const handleSubmitAnswer = () => {
+    setShowResult(true);
+  };
 
+  const handleFinishTest = () => {
+    // Calculate results and navigate to results page
+    const correctAnswers = answers.filter((answer, index) => 
+      answer === questions[index]?.correctAnswer
+    ).length;
+    
+    const results = {
+      examType: selectedTest?.id,
+      countryCode: selectedTest?.countryCode,
+      totalQuestions: questions.length,
+      correctAnswers,
+      scorePercentage: Math.round((correctAnswers / questions.length) * 100),
+      answers,
+      questions
+    };
+    
+    localStorage.setItem('practiceResults', JSON.stringify(results));
+    
+    if (selectedTest?.countryCode === 'UA') {
+      setLocation('/nmt-results');
+    } else {
+      setLocation('/results');
+    }
+  };
+
+  if (loading) {
     return (
-      <div className="min-h-screen bg-background-gray">
-        <Header />
-        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Card className="text-center">
-            <CardHeader>
-              <CardTitle className="text-2xl font-bold text-primary">Practice Complete!</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="space-y-2">
-                  <div className="text-3xl font-bold text-primary">{sessionResults.correct}/{sessionResults.total}</div>
-                  <div className="text-sm text-textSecondary">Questions Correct</div>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-3xl font-bold text-secondary">{accuracy}%</div>
-                  <div className="text-sm text-textSecondary">Accuracy</div>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-3xl font-bold text-accent">{avgTimePerQuestion}s</div>
-                  <div className="text-sm text-textSecondary">Avg Time/Question</div>
-                </div>
-              </div>
-              
-              <div className="flex justify-center space-x-4">
-                <Button onClick={resetPractice} className="bg-primary hover:bg-blue-700">
-                  <RotateCcw size={16} className="mr-2" />
-                  Practice Again
-                </Button>
-                <Button variant="outline" onClick={() => window.location.href = "/"}>
-                  Back to Home
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </main>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-500 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading your practice test...</p>
+        </div>
       </div>
     );
   }
 
-  // Practice session view
-  if (questions.length > 0 && currentQuestionIndex < questions.length) {
+  if (!questions.length) {
     return (
-      <div className="min-h-screen bg-background-gray">
+      <div className="min-h-screen bg-gray-50">
         <Header />
-        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <Badge variant="outline">{selectedExam}</Badge>
-              <Badge variant="outline">{selectedSection}</Badge>
-              <Badge variant="outline">{selectedDifficulty}</Badge>
-            </div>
-            <div className="text-sm text-textSecondary">
-              {sessionResults.correct} correct of {sessionResults.total} answered
-            </div>
+        <div className="max-w-4xl mx-auto px-4 py-8 text-center">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">No questions available</h1>
+          <Button onClick={() => setLocation('/select-country')}>
+            Go back to country selection
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const currentQuestion = questions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+      
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Header */}
+        <div className="flex justify-between items-center mb-6">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">
+              {selectedTest?.name}
+            </h1>
+            <p className="text-gray-600">
+              Question {currentQuestionIndex + 1} of {questions.length}
+            </p>
           </div>
           
-          <QuestionDisplay
-            question={questions[currentQuestionIndex]}
-            onAnswer={handleAnswer}
-            questionNumber={currentQuestionIndex + 1}
-            totalQuestions={questions.length}
-          />
-        </main>
-      </div>
-    );
-  }
-
-  // Setup view
-  return (
-    <div className="min-h-screen bg-background-gray">
-      <Header />
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl font-bold text-center">Start Practice Session</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Exam Type</label>
-                <Select value={selectedExam} onValueChange={setSelectedExam}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {examTypes.map(exam => (
-                      <SelectItem key={exam.id} value={exam.name}>
-                        {exam.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Section</label>
-                <Select value={selectedSection} onValueChange={setSelectedSection}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {sections.map(section => (
-                      <SelectItem key={section} value={section}>
-                        {section}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Difficulty</label>
-                <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {difficulties.map(difficulty => (
-                      <SelectItem key={difficulty} value={difficulty}>
-                        {difficulty}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow">
+              <Clock className="text-orange-500 mr-2" size={20} />
+              <span className="font-semibold">
+                {Math.floor(timeRemaining / 60)}:{(timeRemaining % 60).toString().padStart(2, '0')}
+              </span>
             </div>
+          </div>
+        </div>
 
-            <div className="text-center">
-              <Button
-                onClick={startPractice}
-                disabled={generateQuestionsMutation.isPending || startSessionMutation.isPending}
-                className="bg-primary hover:bg-blue-700 text-white px-8 py-3"
+        {/* Progress */}
+        <div className="mb-6">
+          <Progress value={progress} className="h-2" />
+        </div>
+
+        {/* Question Card */}
+        <Card className="mb-6">
+          <CardHeader>
+            <div className="flex justify-between items-start">
+              <div>
+                <CardTitle className="text-xl">{currentQuestion.questionText}</CardTitle>
+                <div className="flex gap-2 mt-2">
+                  <Badge variant="secondary">{currentQuestion.subject}</Badge>
+                  <Badge variant="outline">{currentQuestion.difficulty}</Badge>
+                </div>
+              </div>
+              <Button 
+                variant="ghost" 
+                size="sm"
+                className="text-sky-600 hover:text-sky-700"
               >
-                {generateQuestionsMutation.isPending || startSessionMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating Questions...
-                  </>
-                ) : (
-                  "Start Practice"
-                )}
+                <MessageCircle size={16} className="mr-1" />
+                Chat with AI
               </Button>
             </div>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {currentQuestion.options.map((option, index) => (
+                <div
+                  key={index}
+                  className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
+                    selectedAnswer === option
+                      ? 'border-sky-500 bg-sky-50'
+                      : 'border-gray-200 hover:border-gray-300'
+                  }`}
+                  onClick={() => handleAnswerSelect(option)}
+                >
+                  <div className="flex items-center">
+                    <div className={`w-6 h-6 rounded-full border-2 mr-3 flex items-center justify-center ${
+                      selectedAnswer === option
+                        ? 'border-sky-500 bg-sky-500'
+                        : 'border-gray-300'
+                    }`}>
+                      {selectedAnswer === option && (
+                        <div className="w-2 h-2 bg-white rounded-full"></div>
+                      )}
+                    </div>
+                    <span className="text-lg">{option}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Result Display */}
+            {showResult && (
+              <div className="mt-6 p-4 rounded-lg bg-gray-50">
+                <div className="flex items-center mb-3">
+                  {selectedAnswer === currentQuestion.correctAnswer ? (
+                    <CheckCircle className="text-green-500 mr-2" size={24} />
+                  ) : (
+                    <X className="text-red-500 mr-2" size={24} />
+                  )}
+                  <span className={`font-semibold ${
+                    selectedAnswer === currentQuestion.correctAnswer 
+                      ? 'text-green-600' 
+                      : 'text-red-600'
+                  }`}>
+                    {selectedAnswer === currentQuestion.correctAnswer ? 'Correct!' : 'Incorrect'}
+                  </span>
+                </div>
+                {selectedAnswer !== currentQuestion.correctAnswer && (
+                  <p className="text-gray-700 mb-2">
+                    Correct answer: <strong>{currentQuestion.correctAnswer}</strong>
+                  </p>
+                )}
+                <p className="text-gray-600">{currentQuestion.explanation}</p>
+              </div>
+            )}
           </CardContent>
         </Card>
+
+        {/* Actions */}
+        <div className="flex justify-between">
+          <Button 
+            variant="outline"
+            onClick={() => setLocation('/select-country')}
+          >
+            Exit Test
+          </Button>
+          
+          <div className="space-x-3">
+            {!showResult ? (
+              <Button 
+                onClick={handleSubmitAnswer}
+                disabled={!selectedAnswer}
+                className="bg-sky-500 hover:bg-sky-600"
+              >
+                Submit Answer
+              </Button>
+            ) : (
+              <>
+                {currentQuestionIndex < questions.length - 1 ? (
+                  <Button 
+                    onClick={handleNext}
+                    className="bg-sky-500 hover:bg-sky-600"
+                  >
+                    Next Question
+                  </Button>
+                ) : (
+                  <Button 
+                    onClick={handleFinishTest}
+                    className="bg-orange-500 hover:bg-orange-600"
+                  >
+                    Finish Test
+                  </Button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
       </main>
     </div>
   );

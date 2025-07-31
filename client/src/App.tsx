@@ -13,6 +13,8 @@ import Questions from "@/pages/questions";
 import AiTutor from "@/pages/ai-tutor";
 import NMTPractice from "@/pages/nmt-practice";
 import NMTResults from "@/pages/nmt-results";
+import Results from "@/pages/results";
+import CountrySelection from "@/pages/country-selection";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -20,11 +22,13 @@ function Router() {
   return (
     <Switch>
       {/* Public pages - accessible without authentication */}
+      <Route path="/select-country" component={CountrySelection} />
       <Route path="/questions" component={Questions} />
       <Route path="/progress" component={Progress} />
       <Route path="/ai-tutor" component={AiTutor} />
       <Route path="/nmt-practice" component={NMTPractice} />
       <Route path="/nmt-results" component={NMTResults} />
+      <Route path="/results" component={Results} />
       
       {/* Home page - shows Landing for non-auth, Home for auth */}
       <Route path="/">
