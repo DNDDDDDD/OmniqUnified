@@ -39,22 +39,22 @@ export default function Landing() {
   const exams = ["IELTS", "TOEFL", "CELPIP", "CAE"];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50">
+    <div className="min-h-screen bg-emerald-50">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-50">
+      <header className="bg-white border-b border-emerald-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
                 <span className="text-white font-bold text-lg">O</span>
               </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
+              <span className="text-2xl font-bold text-emerald-700">
                 Omniq
               </span>
             </div>
             <Button 
               onClick={() => window.location.href = '/api/login'}
-              className="bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-600 hover:to-blue-700 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               Get Started
               <ArrowRight className="ml-2 w-4 h-4" />
@@ -71,11 +71,11 @@ export default function Landing() {
               🚀 Transform Your Exam Preparation
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
-              <span className="bg-gradient-to-r from-emerald-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="text-gray-800">
                 Average Gets You Nowhere.
               </span>
               <br />
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="text-emerald-600">
                 Omniq Gets You Ready.
               </span>
             </h1>
@@ -89,7 +89,7 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button 
               onClick={() => window.location.href = '/api/login'}
-              className="bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-600 hover:to-blue-700 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
             >
               <Play className="mr-2 w-5 h-5" />
               Start Practicing Now
@@ -108,9 +108,9 @@ export default function Landing() {
         {/* Features Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {features.map((feature) => (
-            <Card key={feature.title} className="border-0 shadow-lg bg-white/70 backdrop-blur-sm hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Card key={feature.title} className="border-0 shadow-lg bg-white hover:shadow-xl transition-all duration-300 hover:scale-105">
               <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-gray-900">{feature.title}</h3>
@@ -121,13 +121,13 @@ export default function Landing() {
         </div>
 
         {/* Social Proof */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 shadow-xl border border-emerald-100 text-center">
+        <div className="bg-white rounded-3xl p-12 shadow-xl border border-emerald-100 text-center">
           <div className="flex justify-center mb-6">
             {[...Array(5)].map((_, i) => (
               <Star key={i} className="w-8 h-8 text-yellow-400 fill-current" />
             ))}
           </div>
-          <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
+          <h3 className="text-3xl font-bold mb-4 text-emerald-700">
             Trusted by Exam Success Stories
           </h3>
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
@@ -151,7 +151,7 @@ export default function Landing() {
 
         {/* CTA */}
         <div className="text-center mt-16">
-          <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
+          <h2 className="text-4xl font-bold mb-6 text-emerald-700">
             Ready to Excel?
           </h2>
           <p className="text-xl text-gray-600 mb-8">
@@ -159,7 +159,7 @@ export default function Landing() {
           </p>
           <Button 
             onClick={() => window.location.href = '/api/login'}
-            className="bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-600 hover:to-blue-700 text-white font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
           >
             Begin Your Success Story
             <ArrowRight className="ml-2 w-5 h-5" />
