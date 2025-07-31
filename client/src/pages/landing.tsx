@@ -176,16 +176,16 @@ export default function Landing() {
         {/* CTA */}
         <div className="text-center mt-16">
           <h2 className="text-4xl font-bold mb-6 text-sky-600">
-            {t('landing.cta.title')}
+            Start Your Exam Journey
           </h2>
-          <p className="text-xl text-gray-600 mb-8">
-            {t('landing.cta.description')}
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Join thousands of students who have improved their test scores with Omniq's AI-powered preparation platform.
           </p>
           <Button 
-            onClick={() => window.location.href = '/nmt-practice'}
+            onClick={() => window.location.href = '/select-country'}
             className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
           >
-            {t('landing.cta.button')}
+            Start Practice Test
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
         </div>
