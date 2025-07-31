@@ -50,15 +50,15 @@ export default function Header() {
           <nav className="hidden md:flex space-x-2">
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
-                <a
-                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                <span
+                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
                     isActive(item.href)
                       ? "bg-orange-500 text-white shadow-lg"
                       : "text-textSecondary hover:text-primary hover:bg-sky-50"
                   }`}
                 >
                   {item.name}
-                </a>
+                </span>
               </Link>
             ))}
           </nav>
@@ -74,15 +74,15 @@ export default function Header() {
               <div className="flex flex-col space-y-4 mt-6">
                 {navigation.map((item) => (
                   <Link key={item.name} href={item.href}>
-                    <a
-                      className={`block py-2 px-3 rounded-lg transition-colors ${
+                    <span
+                      className={`block py-2 px-3 rounded-lg transition-colors cursor-pointer ${
                         isActive(item.href)
                           ? "bg-primary text-white font-medium"
                           : "text-textSecondary hover:bg-gray-100"
                       }`}
                     >
                       {item.name}
-                    </a>
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -126,15 +126,15 @@ export default function Header() {
         <div className="flex overflow-x-auto px-4 py-2 space-x-6">
           {navigation.map((item) => (
             <Link key={item.name} href={item.href}>
-              <a
-                className={`whitespace-nowrap pb-1 transition-colors ${
+              <span
+                className={`whitespace-nowrap pb-1 transition-colors cursor-pointer ${
                   isActive(item.href)
                     ? "text-primary font-medium border-b-2 border-primary"
                     : "text-textSecondary"
                 }`}
               >
                 {item.name}
-              </a>
+              </span>
             </Link>
           ))}
         </div>
