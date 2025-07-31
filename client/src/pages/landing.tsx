@@ -45,10 +45,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-sky-400 rounded-lg flex items-center justify-center shadow-lg">
                 <span className="text-white font-bold text-lg">O</span>
               </div>
-              <span className="text-2xl font-bold text-blue-700">
+              <span className="text-2xl font-bold text-sky-600">
                 Omniq
               </span>
             </div>
@@ -67,7 +67,7 @@ export default function Landing() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-16">
           <div className="mb-8">
-            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-blue-100 text-blue-800 border-blue-200">
+            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-sky-100 text-sky-800 border-sky-200">
               🚀 Transform Your Exam Preparation
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
@@ -75,7 +75,7 @@ export default function Landing() {
                 Average Gets You Nowhere.
               </span>
               <br />
-              <span className="text-blue-700">
+              <span className="text-sky-600">
                 Omniq Gets You Ready.
               </span>
             </h1>
@@ -98,7 +98,7 @@ export default function Landing() {
 
           <div className="flex flex-wrap justify-center gap-3 mb-16">
             {exams.map((exam) => (
-              <Badge key={exam} variant="outline" className="px-4 py-2 text-sm font-medium border-blue-300 text-blue-700 bg-blue-50">
+              <Badge key={exam} variant="outline" className="px-4 py-2 text-sm font-medium border-sky-300 text-sky-700 bg-sky-50">
                 {exam}
               </Badge>
             ))}
@@ -127,7 +127,7 @@ export default function Landing() {
               <Star key={i} className="w-8 h-8 text-yellow-400 fill-current" />
             ))}
           </div>
-          <h3 className="text-3xl font-bold mb-4 text-blue-700">
+          <h3 className="text-3xl font-bold mb-4 text-sky-600">
             Trusted by Exam Success Stories
           </h3>
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
@@ -135,7 +135,7 @@ export default function Landing() {
           </p>
           <div className="flex justify-center items-center gap-8 text-center">
             <div>
-              <div className="text-3xl font-bold text-blue-600">94%</div>
+              <div className="text-3xl font-bold text-sky-500">94%</div>
               <div className="text-sm text-gray-600">Score Improvement</div>
             </div>
             <div>
@@ -143,7 +143,7 @@ export default function Landing() {
               <div className="text-sm text-gray-600">Questions Generated</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-blue-600">24/7</div>
+              <div className="text-3xl font-bold text-sky-500">24/7</div>
               <div className="text-sm text-gray-600">AI Tutor Support</div>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function Landing() {
 
         {/* CTA */}
         <div className="text-center mt-16">
-          <h2 className="text-4xl font-bold mb-6 text-blue-700">
+          <h2 className="text-4xl font-bold mb-6 text-sky-600">
             Ready to Excel?
           </h2>
           <p className="text-xl text-gray-600 mb-8">

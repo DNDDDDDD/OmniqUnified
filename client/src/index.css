@@ -13,7 +13,7 @@
   --card-foreground: hsl(220, 13%, 13%);
   --border: hsl(220, 13%, 91%);
   --input: hsl(220, 13%, 91%);
-  --primary: hsl(212, 100%, 47%);
+  --primary: hsl(200, 100%, 60%);
   --primary-foreground: hsl(0, 0%, 100%);
   --secondary: hsl(24, 95%, 53%);
   --secondary-foreground: hsl(0, 0%, 100%);
@@ -21,11 +21,11 @@
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 9%, 98%);
-  --ring: hsl(212, 100%, 47%);
+  --ring: hsl(200, 100%, 60%);
   --radius: 0.5rem;
   
-  /* Omniq Blue-Orange EdTech Colors - Dynamic & Engaging */
-  --omniq-primary: hsl(212, 100%, 47%);    /* Primary Blue - Trust & Focus */
+  /* Omniq Sky Blue-Orange EdTech Colors - Dynamic & Engaging */
+  --omniq-primary: hsl(200, 100%, 60%);    /* Sky Blue - Trust & Openness */
   --omniq-secondary: hsl(24, 95%, 53%);    /* Vibrant Orange - Energy & Action */
   --omniq-accent: hsl(39, 100%, 50%);      /* Golden Yellow - Achievement */
   --omniq-dark: hsl(222, 84%, 5%);         /* Deep Navy - Professional */
@@ -39,10 +39,10 @@
   --warning: hsl(24, 95%, 53%);
   --error: hsl(0, 84%, 60%);
   --learning: hsl(249, 100%, 67%);
-  --progress: hsl(212, 100%, 47%);
+  --progress: hsl(200, 100%, 60%);
   --background-gray: hsl(210, 16%, 98%);
   --achievement: hsl(24, 95%, 53%);
-  --quiz: hsl(212, 100%, 47%);
+  --quiz: hsl(200, 100%, 60%);
   --streak: hsl(24, 95%, 53%);
 }
 
