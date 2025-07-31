@@ -9,7 +9,8 @@ import {
   CheckCircle, 
   Star,
   ArrowRight,
-  Play
+  Play,
+  GraduationCap
 } from "lucide-react";
 import { t } from "@/lib/translations";
 
@@ -47,7 +48,7 @@ export default function Landing() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-sky-400 rounded-lg flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-lg">O</span>
+                <GraduationCap className="text-white" size={20} />
               </div>
               <span className="text-2xl font-bold text-sky-600">
                 Omniq
