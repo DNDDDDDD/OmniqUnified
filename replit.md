@@ -80,8 +80,8 @@ Omniq is a comprehensive exam preparation platform that provides AI-powered prac
 ### Production Build
 - **Frontend**: Vite builds optimized static assets to `dist/public`
 - **Backend**: ESBuild bundles server code to `dist/index.js`
-- **Deployment Preparation**: Run `./build-deploy.sh` to build and prepare files for deployment (copies client files from `dist/public` to `dist` root for proper Replit deployment structure)
-- **Deployment**: `npm start` runs production server serving both API and static files
+- **Deployment Preparation**: Run `./build-deploy.sh` to build and validate files for Autoscale deployment
+- **Deployment**: Requires Autoscale deployment type with `npm start` command (not Static deployment)
 
 ### Environment Configuration
 - **DATABASE_URL**: PostgreSQL connection string for Drizzle ORM
@@ -106,6 +106,7 @@ Omniq is a comprehensive exam preparation platform that provides AI-powered prac
 - July 31, 2025. Enhanced landing page with clickable country selection buttons (Ukraine/USA/Poland) and updated feature descriptions to highlight complete exam practice tests and smart progress tracking
 - July 31, 2025. Completed comprehensive Matura Practice Journey for Poland: full practice test with Polish/Math/English sections, CKE exam standards, Basic/Extended levels, percentage scoring system, detailed results analysis with Polish grading scale (1-5), and AI tutor integration with personalized study recommendations in Polish language
 - July 31, 2025. Finalized complete multi-country exam platform: Ukraine (NMT), USA (SAT), Poland (Matura) with full practice journeys, results analysis, and AI tutor integration. All exam types feature demo questions with fallback system for API quota limits. Platform ready for production deployment.
+- July 31, 2025. Fixed deployment configuration issues: updated build-deploy.sh script for Autoscale deployment, created comprehensive deployment guide explaining that this full-stack Express.js app requires Autoscale (not Static) deployment with proper npm start command and build structure validation.
 
 ## User Preferences
 
