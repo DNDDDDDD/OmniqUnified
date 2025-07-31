@@ -13,36 +13,36 @@
   --card-foreground: hsl(220, 13%, 13%);
   --border: hsl(220, 13%, 91%);
   --input: hsl(220, 13%, 91%);
-  --primary: hsl(158, 64%, 52%);
+  --primary: hsl(212, 100%, 47%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(217, 91%, 60%);
-  --secondary-foreground: hsl(0, 0%, 100%);
-  --accent: hsl(38, 92%, 50%);
+  --secondary: hsl(210, 16%, 93%);
+  --secondary-foreground: hsl(222, 84%, 5%);
+  --accent: hsl(217, 19%, 35%);
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 9%, 98%);
-  --ring: hsl(158, 64%, 52%);
-  --radius: 0.75rem;
+  --ring: hsl(212, 100%, 47%);
+  --radius: 0.5rem;
   
-  /* Omniq Brand Colors - Modern, Clean, Confident */
-  --omniq-primary: hsl(158, 64%, 52%);     /* Emerald Green - Confident growth */
-  --omniq-secondary: hsl(217, 91%, 60%);   /* Vibrant Blue - Tech-savvy */
-  --omniq-accent: hsl(38, 92%, 50%);       /* Golden Yellow - Achievement */
-  --omniq-dark: hsl(220, 13%, 13%);        /* Clean Dark - Professional */
-  --omniq-light: hsl(220, 13%, 95%);       /* Clean Light - Friendly */
-  --omniq-purple: hsl(262, 83%, 58%);      /* Purple - Creative learning */
+  /* Omniq EdTech Colors - Professional, Educational, Trustworthy */
+  --omniq-primary: hsl(212, 100%, 47%);    /* Educational Blue - Trust & Learning */
+  --omniq-secondary: hsl(217, 19%, 35%);   /* Professional Gray-Blue - Stability */
+  --omniq-accent: hsl(39, 100%, 50%);      /* Success Gold - Achievement */
+  --omniq-dark: hsl(222, 84%, 5%);         /* Deep Navy - Professional */
+  --omniq-light: hsl(210, 16%, 93%);       /* Clean Light Gray - Background */
+  --omniq-purple: hsl(249, 100%, 67%);     /* Learning Purple - Creativity */
   
   /* Semantic Colors */
-  --textPrimary: hsl(220, 13%, 13%);
-  --textSecondary: hsl(220, 8%, 46%);
-  --success: hsl(158, 64%, 52%);
-  --warning: hsl(38, 92%, 50%);
+  --textPrimary: hsl(222, 84%, 5%);
+  --textSecondary: hsl(215, 16%, 47%);
+  --success: hsl(142, 76%, 36%);
+  --warning: hsl(39, 100%, 50%);
   --error: hsl(0, 84%, 60%);
-  --learning: hsl(262, 83%, 58%);
-  --progress: hsl(158, 64%, 52%);
-  --background-gray: hsl(220, 13%, 95%);
-  --achievement: hsl(38, 92%, 50%);
-  --quiz: hsl(262, 83%, 58%);
+  --learning: hsl(249, 100%, 67%);
+  --progress: hsl(212, 100%, 47%);
+  --background-gray: hsl(210, 16%, 98%);
+  --achievement: hsl(39, 100%, 50%);
+  --quiz: hsl(249, 100%, 67%);
   --streak: hsl(14, 100%, 57%);
 }
 

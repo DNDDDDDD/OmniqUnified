@@ -39,22 +39,22 @@ export default function Landing() {
   const exams = ["IELTS", "TOEFL", "CELPIP", "CAE"];
 
   return (
-    <div className="min-h-screen bg-emerald-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white border-b border-emerald-200 sticky top-0 z-50">
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg">
                 <span className="text-white font-bold text-lg">O</span>
               </div>
-              <span className="text-2xl font-bold text-emerald-700">
+              <span className="text-2xl font-bold text-blue-700">
                 Omniq
               </span>
             </div>
             <Button 
               onClick={() => window.location.href = '/api/login'}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               Get Started
               <ArrowRight className="ml-2 w-4 h-4" />
@@ -67,15 +67,15 @@ export default function Landing() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-16">
           <div className="mb-8">
-            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-emerald-100 text-emerald-800 border-emerald-200">
+            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-blue-100 text-blue-800 border-blue-200">
               🚀 Transform Your Exam Preparation
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
-              <span className="text-gray-800">
+              <span className="text-gray-900">
                 Average Gets You Nowhere.
               </span>
               <br />
-              <span className="text-emerald-600">
+              <span className="text-blue-700">
                 Omniq Gets You Ready.
               </span>
             </h1>
@@ -89,7 +89,7 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button 
               onClick={() => window.location.href = '/api/login'}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
             >
               <Play className="mr-2 w-5 h-5" />
               Start Practicing Now
@@ -98,7 +98,7 @@ export default function Landing() {
 
           <div className="flex flex-wrap justify-center gap-3 mb-16">
             {exams.map((exam) => (
-              <Badge key={exam} variant="outline" className="px-4 py-2 text-sm font-medium border-emerald-300 text-emerald-700 bg-emerald-50">
+              <Badge key={exam} variant="outline" className="px-4 py-2 text-sm font-medium border-blue-300 text-blue-700 bg-blue-50">
                 {exam}
               </Badge>
             ))}
@@ -110,7 +110,7 @@ export default function Landing() {
           {features.map((feature) => (
             <Card key={feature.title} className="border-0 shadow-lg bg-white hover:shadow-xl transition-all duration-300 hover:scale-105">
               <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-gray-900">{feature.title}</h3>
@@ -121,13 +121,13 @@ export default function Landing() {
         </div>
 
         {/* Social Proof */}
-        <div className="bg-white rounded-3xl p-12 shadow-xl border border-emerald-100 text-center">
+        <div className="bg-white rounded-3xl p-12 shadow-xl border border-gray-200 text-center">
           <div className="flex justify-center mb-6">
             {[...Array(5)].map((_, i) => (
               <Star key={i} className="w-8 h-8 text-yellow-400 fill-current" />
             ))}
           </div>
-          <h3 className="text-3xl font-bold mb-4 text-emerald-700">
+          <h3 className="text-3xl font-bold mb-4 text-blue-700">
             Trusted by Exam Success Stories
           </h3>
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
@@ -135,7 +135,7 @@ export default function Landing() {
           </p>
           <div className="flex justify-center items-center gap-8 text-center">
             <div>
-              <div className="text-3xl font-bold text-emerald-600">94%</div>
+              <div className="text-3xl font-bold text-blue-600">94%</div>
               <div className="text-sm text-gray-600">Score Improvement</div>
             </div>
             <div>
@@ -143,7 +143,7 @@ export default function Landing() {
               <div className="text-sm text-gray-600">Questions Generated</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-purple-600">24/7</div>
+              <div className="text-3xl font-bold text-blue-600">24/7</div>
               <div className="text-sm text-gray-600">AI Tutor Support</div>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function Landing() {
 
         {/* CTA */}
         <div className="text-center mt-16">
-          <h2 className="text-4xl font-bold mb-6 text-emerald-700">
+          <h2 className="text-4xl font-bold mb-6 text-blue-700">
             Ready to Excel?
           </h2>
           <p className="text-xl text-gray-600 mb-8">
@@ -159,7 +159,7 @@ export default function Landing() {
           </p>
           <Button 
             onClick={() => window.location.href = '/api/login'}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
           >
             Begin Your Success Story
             <ArrowRight className="ml-2 w-5 h-5" />
