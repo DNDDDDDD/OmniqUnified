@@ -3,12 +3,14 @@ import Header from "@/components/header";
 import ProgressChart from "@/components/progress-chart";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Calendar, TrendingUp, Target, Award } from "lucide-react";
 
 export default function Progress() {
   // Get user data
   const { data: user } = useQuery({
-    queryKey: ["/api/user"],
+    queryKey: ["/api/auth/user"],
+    retry: false,
   });
 
   // Get user progress
@@ -57,13 +59,23 @@ export default function Progress() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50">
+    <div className="min-h-screen bg-gray-50">
       <Header />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mobile-bottom-safe">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-textPrimary mb-2">Your Progress</h1>
-          <p className="text-textSecondary">Track your exam preparation journey</p>
+          <p className="text-textSecondary">
+            {user ? "Track your exam preparation journey" : "Login to see your personalized progress"}
+          </p>
+          {!user && (
+            <Button 
+              onClick={() => window.location.href = '/api/login'}
+              className="bg-orange-500 hover:bg-orange-600 text-white mt-4"
+            >
+              Login to View Progress
+            </Button>
+          )}
         </div>
 
         {/* Stats Overview */}

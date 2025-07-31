@@ -178,51 +178,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // AI Tutor chat
+  // AI Tutor chat (public endpoint)
   app.post("/api/tutor/chat", async (req, res) => {
     try {
-      const { userId, message, sessionId } = req.body;
+      const { userId, message } = req.body;
       
-      if (!userId || !message) {
-        return res.status(400).json({ message: "Missing userId or message" });
+      if (!message) {
+        return res.status(400).json({ message: "Missing message" });
       }
 
-      // Get existing chat session or create new one
-      let chatSession;
-      if (sessionId) {
-        const sessions = await storage.getUserChatSessions(userId);
-        chatSession = sessions.find(s => s.id === sessionId);
-      } else {
-        chatSession = await storage.createChatSession({
-          userId,
-          messages: []
-        });
-      }
-
-      if (!chatSession) {
-        return res.status(404).json({ message: "Chat session not found" });
-      }
-
-      // Add user message
-      const messages = [
-        ...(chatSession.messages as any[] || []),
-        { role: "user", content: message, timestamp: new Date().toISOString() }
+      // Simple conversation without session storage for anonymous users
+      const conversationHistory = [
+        { role: "user", content: message }
       ];
 
       // Get AI response
-      const aiResponse = await chatWithTutor(messages.map(m => ({ role: m.role, content: m.content })));
+      const aiResponse = await chatWithTutor(conversationHistory);
       
-      // Add AI response
-      messages.push({
-        role: "assistant",
-        content: aiResponse,
-        timestamp: new Date().toISOString()
-      });
-
-      // Update session
-      const updatedSession = await storage.updateChatSession(chatSession.id, messages);
-      
-      res.json({ session: updatedSession, response: aiResponse });
+      res.json({ response: aiResponse });
     } catch (error) {
       console.error("Failed to process chat:", error);
       res.status(500).json({ message: "Failed to process chat message" });

@@ -21,12 +21,19 @@ import { ChatMessage } from "@/lib/types";
 
 export default function AiTutor() {
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    {
+      role: "assistant",
+      content: "Hello! I'm your AI tutor for exam preparation. I can help you with IELTS, TOEFL, CELPIP, and CAE questions. Feel free to ask me anything about English grammar, vocabulary, exam strategies, or specific questions you're struggling with!",
+      timestamp: new Date().toISOString()
+    }
+  ]);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   // Get user data
   const { data: user } = useQuery({
-    queryKey: ["/api/user"],
+    queryKey: ["/api/auth/user"],
+    retry: false,
   });
 
   // Auto-scroll to bottom when new messages arrive
@@ -41,11 +48,11 @@ export default function AiTutor() {
 
   const chatMutation = useMutation({
     mutationFn: async (userMessage: string) => {
-      const response = await apiRequest("/api/tutor/chat", {
-        method: "POST",
-        body: { message: userMessage, userId: user?.id },
+      const response = await apiRequest("POST", "/api/tutor/chat", { 
+        message: userMessage, 
+        userId: user?.id || null 
       });
-      return response;
+      return response.json();
     },
     onSuccess: (data) => {
       setMessages(prev => [...prev, 

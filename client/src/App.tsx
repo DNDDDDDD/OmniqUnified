@@ -17,15 +17,18 @@ function Router() {
 
   return (
     <Switch>
+      {/* Public pages - accessible without authentication */}
+      <Route path="/questions" component={Questions} />
+      <Route path="/progress" component={Progress} />
+      <Route path="/ai-tutor" component={AiTutor} />
+      
+      {/* Authentication-based routing for home/practice */}
       {isLoading || !isAuthenticated ? (
         <Route path="/" component={Landing} />
       ) : (
         <>
           <Route path="/" component={Home} />
           <Route path="/practice" component={Practice} />
-          <Route path="/progress" component={Progress} />
-          <Route path="/questions" component={Questions} />
-          <Route path="/ai-tutor" component={AiTutor} />
         </>
       )}
       <Route component={NotFound} />

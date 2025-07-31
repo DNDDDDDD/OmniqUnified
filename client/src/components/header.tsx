@@ -18,10 +18,11 @@ export default function Header() {
   };
 
   const navigation = [
-    { name: "Practice", href: "/" },
+    { name: "Home", href: "/" },
     { name: "Questions", href: "/questions" },
     { name: "Progress", href: "/progress" },
     { name: "AI Tutor", href: "/ai-tutor" },
+    ...(user ? [{ name: "Practice", href: "/practice" }] : []),
   ];
 
   return (
@@ -78,14 +79,33 @@ export default function Header() {
             </SheetContent>
           </Sheet>
 
-          {/* User Profile */}
+          {/* User Profile or Login */}
           <div className="hidden md:flex items-center space-x-3">
-            <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
-              <User className="text-white" size={14} />
-            </div>
-            <span className="text-sm font-medium">
-              {user?.username || "Guest"}
-            </span>
+            {user ? (
+              <>
+                <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                  <User className="text-white" size={14} />
+                </div>
+                <span className="text-sm font-medium">
+                  {user.username || "User"}
+                </span>
+                <Button 
+                  onClick={() => window.location.href = '/api/logout'}
+                  variant="outline"
+                  size="sm"
+                >
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <Button 
+                onClick={() => window.location.href = '/api/login'}
+                className="bg-orange-500 hover:bg-orange-600 text-white"
+                size="sm"
+              >
+                Login
+              </Button>
+            )}
           </div>
         </div>
       </div>
