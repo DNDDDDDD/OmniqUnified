@@ -50,9 +50,9 @@ export default function Landing() {
               <div className="w-10 h-10 bg-sky-400 rounded-lg flex items-center justify-center shadow-lg">
                 <GraduationCap className="text-white" size={20} />
               </div>
-              <h1 className="text-2xl font-bold text-sky-600">
+              <span className="text-2xl font-bold text-sky-600">
                 Omniq
-              </h1>
+              </span>
             </div>
             <Button 
               onClick={() => window.location.href = '/api/login'}
