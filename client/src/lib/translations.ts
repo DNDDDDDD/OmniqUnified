@@ -3,7 +3,8 @@ export const translations = {
     // Navigation
     nav: {
       home: "Home",
-      practice: "NMT Practice",
+      practice: "Practice",
+      progress: "Progress",
       results: "Results",
       aiTutor: "AI Tutor",
       login: "Login",
@@ -175,7 +176,8 @@ export const translations = {
   // Navigation
   nav: {
     home: "Головна",
-    practice: "НМТ Практика",
+    practice: "Практика",
+    progress: "Прогрес",
     results: "Результати",
     aiTutor: "ШІ Репетитор",
     login: "Увійти",
@@ -347,6 +349,7 @@ export const translations = {
     nav: {
       home: "Strona główna",
       practice: "Praktyka",
+      progress: "Postęp",
       results: "Wyniki",
       aiTutor: "AI Tutor",
       login: "Zaloguj się",
