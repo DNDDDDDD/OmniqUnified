@@ -18,13 +18,13 @@ export default function Landing() {
   const features = [
     {
       icon: Brain,
-      title: t('landing.features.completeTests.title'),
-      description: t('landing.features.completeTests.description')
+      title: "🧠 Complete Exam Practice Tests",
+      description: "Full-length AI-powered tests built to simulate real NMT, SAT, or Matura exams. Choose your country, select a subject, and get started instantly."
     },
     {
-      icon: Target,
-      title: t('landing.features.progressTracking.title'),
-      description: t('landing.features.progressTracking.description')
+      icon: TrendingUp,
+      title: "📈 Smart Progress Tracking",
+      description: "Track your improvement with deep analytics, topic breakdowns, and personalized study plans based on your test results."
     },
     {
       icon: BookOpen,
@@ -32,7 +32,7 @@ export default function Landing() {
       description: t('landing.features.aiTutor.description')
     },
     {
-      icon: TrendingUp,
+      icon: Target,
       title: t('landing.features.analytics.title'),
       description: t('landing.features.analytics.description')
     }
@@ -95,12 +95,42 @@ export default function Landing() {
               Start Practice Test
             </Button>
             
-            <div className="flex items-center gap-3 text-gray-600">
-              <span className="text-lg font-medium">Choose your country to begin:</span>
-              <div className="flex gap-2 text-2xl">
-                <span>🇺🇦</span>
-                <span>🇺🇸</span>
-                <span>🇵🇱</span>
+            <div className="flex flex-col items-center gap-4">
+              <span className="text-lg font-medium text-gray-600">Choose your country to begin:</span>
+              <div className="flex gap-3">
+                <Button
+                  onClick={() => {
+                    localStorage.setItem('selectedCountry', 'UA');
+                    window.location.href = '/select-country';
+                  }}
+                  variant="outline"
+                  className="flex items-center gap-2 px-4 py-2 hover:bg-sky-50 hover:border-sky-300"
+                >
+                  <span className="text-xl">🇺🇦</span>
+                  <span>Ukraine</span>
+                </Button>
+                <Button
+                  onClick={() => {
+                    localStorage.setItem('selectedCountry', 'US');
+                    window.location.href = '/select-country';
+                  }}
+                  variant="outline"
+                  className="flex items-center gap-2 px-4 py-2 hover:bg-sky-50 hover:border-sky-300"
+                >
+                  <span className="text-xl">🇺🇸</span>
+                  <span>USA</span>
+                </Button>
+                <Button
+                  onClick={() => {
+                    localStorage.setItem('selectedCountry', 'PL');
+                    window.location.href = '/select-country';
+                  }}
+                  variant="outline"
+                  className="flex items-center gap-2 px-4 py-2 hover:bg-sky-50 hover:border-sky-300"
+                >
+                  <span className="text-xl">🇵🇱</span>
+                  <span>Poland</span>
+                </Button>
               </div>
             </div>
           </div>
