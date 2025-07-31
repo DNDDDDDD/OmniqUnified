@@ -41,6 +41,7 @@ export default function AiTutor() {
     const urlParams = new URLSearchParams(window.location.search);
     const examType = urlParams.get('examType');
     const score = urlParams.get('score');
+    const level = urlParams.get('level');
     const sections = urlParams.get('sections');
     
     if (examType === 'SAT' && score && sections) {
@@ -82,6 +83,72 @@ export default function AiTutor() {
         return;
       } catch (error) {
         console.error('Failed to parse SAT data:', error);
+      }
+    } else if (examType === 'Matura' && score && sections) {
+      // Matura-specific analysis
+      try {
+        const sectionScores = JSON.parse(decodeURIComponent(sections));
+        const percentage = parseInt(score);
+        
+        const getGrade = (perc: number) => {
+          if (perc >= 90) return "5 (Celujący)";
+          if (perc >= 75) return "4 (Dobry)";
+          if (perc >= 50) return "3 (Dostateczny)";
+          if (perc >= 30) return "2 (Dopuszczający)";
+          return "1 (Niedostateczny)";
+        };
+        
+        let analysisText = `🇵🇱 **Analiza Egzaminu Maturalnego**\n\n`;
+        analysisText += `**Wynik:** ${percentage}% - Ocena: ${getGrade(percentage)}\n`;
+        analysisText += `**Poziom:** ${level || 'Basic'}\n`;
+        analysisText += `**Status:** ${percentage >= 30 ? 'ZDANY ✅' : 'NIEZDANY ❌'}\n\n`;
+        
+        // Subject breakdown
+        analysisText += `**Wyniki przedmiotowe:**\n`;
+        Object.entries(sectionScores).forEach(([subject, data]: [string, any]) => {
+          const subjectPerc = Math.round((data.correct / data.total) * 100);
+          analysisText += `• ${subject}: ${subjectPerc}% (${data.correct}/${data.total})\n`;
+        });
+        
+        // Performance analysis
+        if (percentage >= 75) {
+          analysisText += `\n🎉 **Bardzo dobry wynik!** Jesteś gotowy na studia.\n\n`;
+        } else if (percentage >= 50) {
+          analysisText += `\n✅ **Dobry wynik!** Solidne podstawy, ale można poprawić.\n\n`;
+        } else if (percentage >= 30) {
+          analysisText += `\n📈 **Egzamin zdany.** Skoncentruj się na poprawie słabszych obszarów.\n\n`;
+        } else {
+          analysisText += `\n📚 **Potrzebna poprawa.** Skup się na podstawach we wszystkich przedmiotach.\n\n`;
+        }
+        
+        // Study recommendations
+        const weakSubjects = Object.entries(sectionScores)
+          .filter(([_, data]: [string, any]) => (data.correct / data.total) < 0.6)
+          .map(([subject, _]) => subject);
+          
+        if (weakSubjects.length > 0) {
+          analysisText += `**Obszary do poprawy:**\n`;
+          weakSubjects.forEach(subject => {
+            if (subject === 'Polish Language') {
+              analysisText += `• **Polski:** Ćwicz interpretację tekstów, pisanie rozprawek i znajomość ortografii\n`;
+            } else if (subject === 'Mathematics') {
+              analysisText += `• **Matematyka:** Powtórz algebrę, geometrię i funkcje. Rozwiązuj więcej zadań\n`;
+            } else if (subject === 'English Language') {
+              analysisText += `• **Angielski:** Ćwicz słownictwo, gramatykę i rozumienie ze słuchu\n`;
+            }
+          });
+        }
+        
+        analysisText += `\n**🎯 Plan nauki:**\n• Codzienne powtórki słabszych przedmiotów\n• Rozwiązywanie arkuszy maturalnych\n• Skupienie na analizie błędów\n• Regularne sprawdziany postępów\n\nW jakim obszarze chcesz popracować jako pierwszy?`;
+        
+        setMessages([{
+          role: "assistant",
+          content: analysisText,
+          timestamp: new Date().toISOString()
+        }]);
+        return;
+      } catch (error) {
+        console.error('Failed to parse Matura data:', error);
       }
     }
     

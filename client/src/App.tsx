@@ -15,6 +15,8 @@ import NMTPractice from "@/pages/nmt-practice";
 import NMTResults from "@/pages/nmt-results";
 import SATPractice from "@/pages/sat-practice";
 import SATResults from "@/pages/sat-results";
+import MaturaPractice from "@/pages/matura-practice";
+import MaturaResults from "@/pages/matura-results";
 import Results from "@/pages/results";
 import CountrySelection from "@/pages/country-selection";
 
@@ -32,6 +34,8 @@ function Router() {
       <Route path="/nmt-results" component={NMTResults} />
       <Route path="/sat-practice" component={SATPractice} />
       <Route path="/sat-results" component={SATResults} />
+      <Route path="/matura-practice" component={MaturaPractice} />
+      <Route path="/matura-results" component={MaturaResults} />
       <Route path="/results" component={Results} />
       
       {/* Home page - shows Landing for non-auth, Home for auth */}
