@@ -19,8 +19,8 @@ export default function Header() {
 
   const navigation = [
     { name: "Home", href: "/" },
-    { name: "Questions", href: "/questions" },
-    { name: "Progress", href: "/progress" },
+    { name: "NMT Practice", href: "/nmt-practice" },
+    { name: "Results", href: "/nmt-results" },
     { name: "AI Tutor", href: "/ai-tutor" },
     ...(user ? [{ name: "Practice", href: "/practice" }] : []),
   ];

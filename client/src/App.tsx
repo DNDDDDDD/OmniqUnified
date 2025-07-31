@@ -11,6 +11,8 @@ import Practice from "@/pages/practice";
 import Progress from "@/pages/progress";
 import Questions from "@/pages/questions";
 import AiTutor from "@/pages/ai-tutor";
+import NMTPractice from "@/pages/nmt-practice";
+import NMTResults from "@/pages/nmt-results";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -21,6 +23,8 @@ function Router() {
       <Route path="/questions" component={Questions} />
       <Route path="/progress" component={Progress} />
       <Route path="/ai-tutor" component={AiTutor} />
+      <Route path="/nmt-practice" component={NMTPractice} />
+      <Route path="/nmt-results" component={NMTResults} />
       
       {/* Authentication-based routing for home/practice */}
       {isLoading || !isAuthenticated ? (

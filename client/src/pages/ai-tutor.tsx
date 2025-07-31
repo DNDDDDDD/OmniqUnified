@@ -21,20 +21,66 @@ import { ChatMessage } from "@/lib/types";
 
 export default function AiTutor() {
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: "assistant",
-      content: "Hello! I'm your AI tutor for exam preparation. I can help you with IELTS, TOEFL, CELPIP, and CAE questions. Feel free to ask me anything about English grammar, vocabulary, exam strategies, or specific questions you're struggling with!",
-      timestamp: new Date().toISOString()
-    }
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  
+  // Check for session data from NMT results
+  const sessionData = sessionStorage.getItem('selectedSession');
+  const selectedSession = sessionData ? JSON.parse(sessionData) : null;
 
   // Get user data
   const { data: user } = useQuery({
     queryKey: ["/api/auth/user"],
     retry: false,
   });
+
+  // Initialize with session data if available
+  useEffect(() => {
+    if (selectedSession && messages.length === 0) {
+      const weakTopics = Object.entries(selectedSession.topicBreakdown)
+        .filter(([_, data]: [string, any]) => (data.correct / data.total) < 0.7)
+        .map(([topic, _]) => topic.replace('_', ' '));
+      
+      const strongTopics = Object.entries(selectedSession.topicBreakdown)
+        .filter(([_, data]: [string, any]) => (data.correct / data.total) >= 0.8)
+        .map(([topic, _]) => topic.replace('_', ' '));
+
+      const analysisMessage = `I've analyzed your NMT practice test results! Here's what I found:
+
+**Overall Score: ${selectedSession.scorePercentage}%**
+
+**Subject Breakdown:**
+${Object.entries(selectedSession.subjectScores).map(([subject, score]) => 
+  `• ${subject}: ${score}%`
+).join('\n')}
+
+**Areas needing improvement:**
+${weakTopics.length > 0 ? weakTopics.map(topic => `• ${topic}`).join('\n') : '• Great job! No major weak areas identified.'}
+
+**Strong areas:**
+${strongTopics.length > 0 ? strongTopics.map(topic => `• ${topic}`).join('\n') : '• Keep working to identify your strengths!'}
+
+Let's focus on improving your weak areas. I can help you with:
+- Targeted practice questions
+- Concept explanations  
+- Study strategies
+- Memory techniques
+
+What would you like to work on first?`;
+
+      setMessages([{
+        role: "assistant",
+        content: analysisMessage,
+        timestamp: new Date().toISOString()
+      }]);
+    } else if (!selectedSession && messages.length === 0) {
+      setMessages([{
+        role: "assistant",
+        content: "Hello! I'm your AI tutor for NMT preparation. I can help you with Ukrainian language, Mathematics, and History of Ukraine. Feel free to ask me anything about these subjects, exam strategies, or specific questions you're struggling with!",
+        timestamp: new Date().toISOString()
+      }]);
+    }
+  }, [selectedSession]);
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
