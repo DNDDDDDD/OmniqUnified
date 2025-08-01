@@ -111,7 +111,7 @@ export default function Header() {
             ) : (
               <Button 
                 onClick={() => window.location.href = '/api/login'}
-                className="bg-orange-500 hover:bg-orange-600 text-white"
+                className="bg-blue-300 hover:bg-blue-400 text-gray-800"
                 size="sm"
               >
                 {t('nav.login')}

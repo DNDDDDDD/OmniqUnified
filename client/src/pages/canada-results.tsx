@@ -453,7 +453,7 @@ export default function CanadaResults() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
           <Button
             onClick={startAITutor}
-            className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3"
+            className="bg-blue-300 hover:bg-blue-400 text-gray-800 px-6 py-3"
             size="lg"
           >
             <MessageCircle className="mr-2" size={20} />
