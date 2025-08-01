@@ -55,8 +55,8 @@ export default function ModernLanding() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-        <div className="del-container">
-          <div className="flex justify-between items-center h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-4">
               <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
                 <GraduationCap className="text-white" size={24} />
@@ -79,7 +79,7 @@ export default function ModernLanding() {
       {/* Hero Section */}
       <main>
         <section className="py-24">
-          <div className="del-container text-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-gray-200/50 rounded-full px-6 py-3 mb-8 shadow-sm">
                 <Award className="w-4 h-4 text-blue-600" />
@@ -92,7 +92,7 @@ export default function ModernLanding() {
                 <span className="text-blue-600">Omniq Gets You Ready.</span>
               </h1>
               
-              <p className="body-text text-xl mb-12 max-w-4xl mx-auto">
+              <p className="text-xl text-gray-600 mb-12 max-w-4xl mx-auto">
                 Prepare for standardized tests from multiple countries with AI-powered practice, 
                 personalized tutoring, and intelligent progress tracking — all in one platform.
               </p>
@@ -125,10 +125,10 @@ export default function ModernLanding() {
 
         {/* Features Section */}
         <section className="pb-24">
-          <div className="del-container">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="heading-lg text-gray-900 mb-4">Everything you need to excel</h2>
-              <p className="body-text max-w-2xl mx-auto">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">Everything you need to excel</h2>
+              <p className="text-gray-600 max-w-2xl mx-auto">
                 Our comprehensive platform provides all the tools and resources you need 
                 to achieve your target scores and reach your academic goals.
               </p>
@@ -136,12 +136,12 @@ export default function ModernLanding() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {features.map((feature, index) => (
-                <div key={index} className="subject-card group">
-                  <div className={`w-12 h-12 ${feature.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                <div key={index} className="bg-white p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-200 group">
+                  <div className={`w-12 h-12 ${feature.color} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
                     <feature.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="heading-md text-gray-900 mb-3">{feature.title}</h3>
-                  <p className="body-text text-sm">{feature.description}</p>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{feature.title}</h3>
+                  <p className="text-gray-600 text-sm">{feature.description}</p>
                 </div>
               ))}
             </div>
@@ -150,31 +150,31 @@ export default function ModernLanding() {
 
         {/* Stats Section */}
         <section className="pb-24">
-          <div className="del-container">
-            <div className="modern-card text-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white p-8 rounded-lg border border-gray-200 text-center">
               <div className="flex justify-center mb-6">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-6 h-6 text-yellow-400 fill-current" />
                 ))}
               </div>
-              <h3 className="heading-lg text-gray-900 mb-4">
+              <h3 className="text-3xl font-bold text-gray-900 mb-4">
                 Trusted by Exam Success Stories
               </h3>
-              <p className="body-text mb-12 max-w-3xl mx-auto">
+              <p className="text-gray-600 mb-12 max-w-3xl mx-auto">
                 Join thousands of students who've improved their scores and achieved 
                 their dreams with Omniq's personalized approach.
               </p>
               <div className="grid grid-cols-3 gap-8">
                 <div>
-                  <div className="heading-lg text-blue-600 mb-2">94%</div>
+                  <div className="text-3xl font-bold text-blue-600 mb-2">94%</div>
                   <div className="text-sm text-gray-600">Score Improvement</div>
                 </div>
                 <div>
-                  <div className="heading-lg text-green-600 mb-2">50K+</div>
+                  <div className="text-3xl font-bold text-orange-500 mb-2">50K+</div>
                   <div className="text-sm text-gray-600">Questions Generated</div>
                 </div>
                 <div>
-                  <div className="heading-lg text-purple-600 mb-2">24/7</div>
+                  <div className="text-3xl font-bold text-blue-600 mb-2">24/7</div>
                   <div className="text-sm text-gray-600">AI Tutor Support</div>
                 </div>
               </div>
@@ -184,10 +184,10 @@ export default function ModernLanding() {
 
         {/* CTA Section */}
         <section className="pb-24">
-          <div className="del-container">
-            <div className="glass-card text-center">
-              <h2 className="heading-lg text-gray-900 mb-4">Ready to Excel?</h2>
-              <p className="body-text mb-8 max-w-2xl mx-auto">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white p-8 rounded-lg border border-gray-200 text-center">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">Ready to Excel?</h2>
+              <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
                 Don't settle for average. Start your journey to exam success today 
                 with personalized AI-powered preparation.
               </p>
