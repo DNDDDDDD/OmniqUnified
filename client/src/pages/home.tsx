@@ -37,12 +37,11 @@ export default function Home() {
     queryKey: ["/api/exam-types"],
   });
   
-  const examTypes = user 
-    ? allExamTypes.filter((exam: any) => exam.countryCode === "CA")
-    : allExamTypes;
+  // Always show only Canadian exams for all users
+  const examTypes = allExamTypes.filter((exam: any) => exam.countryCode === "CA");
     
-  // Default to first available exam type based on user status
-  const defaultExam = examTypes.length > 0 ? examTypes[0].name : (user ? "Canadian Diploma" : "NMT");
+  // Default to first available Canadian exam
+  const defaultExam = examTypes.length > 0 ? examTypes[0].name : "ALBERTA_DIPLOMA";
   const [selectedExam, setSelectedExam] = useState<string>(defaultExam);
 
   // Get user progress
@@ -58,8 +57,9 @@ export default function Home() {
     ? JSON.parse(localStorage.getItem('selectedTestData')!) 
     : null;
 
-  // Generate quick actions based on selected exam
-  const quickActions = selectedTestData ? selectedTestData.subjects.map((subject: string, index: number) => {
+  // Generate quick actions based on selected Canadian exam
+  const currentExam = examTypes.find(e => e.name === selectedExam);
+  const quickActions = currentExam ? currentExam.sections.map((subject: string, index: number) => {
     const icons = [BookOpen, Target, PenTool, Mic, Headphones];
     const colors = [
       "bg-blue-100 text-blue-600",
@@ -79,20 +79,20 @@ export default function Home() {
     };
   }) : [
     {
-      title: "Mathematics",
+      title: "Math 30-1",
       description: "Problem Solving",
       icon: Target,
       duration: "30 min",
       color: "bg-green-100 text-green-600",
-      section: "Mathematics"
+      section: "Math 30-1"
     },
     {
-      title: "Language",
+      title: "English 30-1",
       description: "Reading & Writing",
       icon: BookOpen,
       duration: "45 min",
       color: "bg-blue-100 text-blue-600",
-      section: "Language"
+      section: "English 30-1"
     }
   ];
 
@@ -128,7 +128,7 @@ export default function Home() {
                 <h2 className="text-4xl font-bold mb-1">Average Gets You Nowhere.</h2>
                 <h2 className="text-4xl font-bold mb-4 text-emerald-200">Omniq Gets You Ready.</h2>
                 <p className="text-blue-100 mb-4 text-lg">
-                  {user ? "Master your Canadian Diploma preparation with AI-powered practice" : `Master your ${examTypes.find(e => e.name === selectedExam)?.displayName || selectedExam} preparation with AI-powered practice`}
+                  Master your {examTypes.find(e => e.name === selectedExam)?.displayName || "Canadian Diploma"} preparation with AI-powered practice
                 </p>
                 <div className="flex items-center space-x-6 text-sm">
                   <div className="flex items-center space-x-2 bg-white bg-opacity-20 px-3 py-1 rounded-full">
@@ -150,45 +150,39 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Exam Selector - Only show for non-authenticated users */}
-        {!user && (
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold mb-4">Choose Your Exam</h3>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {examTypes.map((exam) => (
-                <Card
-                  key={exam.id}
-                  className={`cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 ${
-                    selectedExam === exam.name
-                      ? "border-2 border-emerald-500 shadow-lg bg-gradient-to-br from-emerald-50 to-blue-50"
-                      : "border border-gray-200 hover:border-emerald-200"
-                  }`}
-                  onClick={() => setSelectedExam(exam.name)}
-                >
-                  <CardContent className="p-6 text-center">
-                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
-                      selectedExam === exam.name 
-                        ? "bg-gradient-to-r from-emerald-500 to-blue-600 shadow-lg" 
-                        : "bg-gradient-to-br from-gray-100 to-gray-200"
-                    }`}>
-                      <BookOpen className={selectedExam === exam.name ? "text-white" : "text-textSecondary"} size={24} />
-                    </div>
-                    <h4 className={`font-bold mb-2 ${
-                      selectedExam === exam.name ? "text-emerald-600" : "text-textPrimary"
-                    }`}>
-                      {exam.displayName || exam.name}
-                    </h4>
-                    <p className="text-sm text-textSecondary">
-                      {exam.name === "NMT" ? "Ukraine" : 
-                       exam.name === "SAT" ? "USA" :
-                       exam.name === "MATURA" ? "Poland" : "Canada"}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+        {/* Canadian Exam Selector - Always visible */}
+        <div className="mb-8">
+          <h3 className="text-lg font-semibold mb-4">Choose Your Canadian Exam</h3>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {examTypes.map((exam) => (
+              <Card
+                key={exam.id}
+                className={`cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 ${
+                  selectedExam === exam.name
+                    ? "border-2 border-emerald-500 shadow-lg bg-gradient-to-br from-emerald-50 to-blue-50"
+                    : "border border-gray-200 hover:border-emerald-200"
+                }`}
+                onClick={() => setSelectedExam(exam.name)}
+              >
+                <CardContent className="p-6 text-center">
+                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
+                    selectedExam === exam.name 
+                      ? "bg-gradient-to-r from-emerald-500 to-blue-600 shadow-lg" 
+                      : "bg-gradient-to-br from-gray-100 to-gray-200"
+                  }`}>
+                    <BookOpen className={selectedExam === exam.name ? "text-white" : "text-textSecondary"} size={24} />
+                  </div>
+                  <h4 className={`font-bold mb-2 ${
+                    selectedExam === exam.name ? "text-emerald-600" : "text-textPrimary"
+                  }`}>
+                    {exam.displayName || exam.name}
+                  </h4>
+                  <p className="text-sm text-textSecondary">Canada</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
-        )}
+        </div>
 
         {/* Quick Actions */}
         <div className="mb-8">

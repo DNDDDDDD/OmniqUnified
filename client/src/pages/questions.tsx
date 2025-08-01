@@ -26,14 +26,13 @@ export default function Questions() {
     queryKey: ["/api/exam-types"],
   });
   
-  const examTypes = user 
-    ? allExamTypes.filter((exam: any) => exam.countryCode === "CA")
-    : allExamTypes;
+  // Always show only Canadian exams for all users
+  const examTypes = allExamTypes.filter((exam: any) => exam.countryCode === "CA");
     
-  // Default to first available Canadian exam for logged-in users
-  const defaultExam = examTypes.length > 0 ? examTypes[0].name : (user ? "Canadian Diploma" : "NMT");
+  // Default to first available Canadian exam
+  const defaultExam = examTypes.length > 0 ? examTypes[0].name : "ALBERTA_DIPLOMA";
   const [selectedExam, setSelectedExam] = useState(defaultExam);
-  const [selectedSection, setSelectedSection] = useState(user ? "Math" : "Ukrainian");
+  const [selectedSection, setSelectedSection] = useState("Math 30-1");
   const [selectedDifficulty, setSelectedDifficulty] = useState("Medium");
   const [selectedTopic, setSelectedTopic] = useState("");
   const [questionCount, setQuestionCount] = useState(5);
