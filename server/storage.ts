@@ -1,6 +1,6 @@
 import { 
-  users, examTypes, questions, practiceSessions, questionAttempts, userProgress, chatSessions,
-  type User, type InsertUser, type UpsertUser, type ExamType, type InsertExamType,
+  users, questions, practiceSessions, questionAttempts, userProgress, chatSessions,
+  type User, type InsertUser, type UpsertUser,
   type Question, type InsertQuestion, type PracticeSession, type InsertPracticeSession,
   type QuestionAttempt, type InsertQuestionAttempt, type UserProgress, type InsertUserProgress,
   type ChatSession, type InsertChatSession
@@ -16,9 +16,8 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   updateUser(id: string, updates: Partial<User>): Promise<User | undefined>;
 
-  // Exam Types
-  getExamTypes(): Promise<ExamType[]>;
-  createExamType(examType: InsertExamType): Promise<ExamType>;
+  // Exam Types (simplified)
+  getExamTypes(): Promise<any[]>;
 
   // Questions
   getQuestionsByExamAndSection(examType: string, section: string, difficulty?: string, limit?: number): Promise<Question[]>;
@@ -37,7 +36,9 @@ export interface IStorage {
 
   // User Progress
   getUserProgress(userId: string): Promise<UserProgress[]>;
-  updateUserProgress(userId: string, examType: string, section: string, updates: Partial<UserProgress>): Promise<UserProgress>;
+  getUserProgressBySubject(userId: string, examType: string, subject: string): Promise<UserProgress | undefined>;
+  createUserProgress(progress: InsertUserProgress): Promise<UserProgress>;
+  updateUserProgress(id: number, updates: Partial<UserProgress>): Promise<UserProgress | undefined>;
 
   // Chat Sessions
   createChatSession(session: InsertChatSession): Promise<ChatSession>;
@@ -87,22 +88,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Exam Types - using in-memory for simplicity
-  private defaultExamTypes: ExamType[] = [
-    { id: 1, name: "IELTS", sections: ["Reading", "Writing", "Listening", "Speaking"] },
-    { id: 2, name: "TOEFL", sections: ["Reading", "Writing", "Listening", "Speaking"] },
-    { id: 3, name: "CELPIP", sections: ["Reading", "Writing", "Listening", "Speaking"] },
-    { id: 4, name: "CAE", sections: ["Reading", "Writing", "Listening", "Speaking", "Grammar"] }
+  private defaultExamTypes: any[] = [
+    { id: 1, name: "NMT", sections: ["Ukrainian", "Mathematics", "History"] },
+    { id: 2, name: "SAT", sections: ["Reading & Writing", "Math"] },
+    { id: 3, name: "MATURA", sections: ["Polish", "Mathematics", "English"] },
+    { id: 4, name: "ALBERTA_DIPLOMA", sections: ["Math 30-1", "English 30-1", "Biology 30"] },
+    { id: 5, name: "ONTARIO_OSSLT", sections: ["Reading", "Writing"] },
+    { id: 6, name: "BC_LITERACY", sections: ["Reading", "Writing", "Numeracy"] }
   ];
 
-  async getExamTypes(): Promise<ExamType[]> {
+  async getExamTypes(): Promise<any[]> {
     return this.defaultExamTypes;
-  }
-
-  async createExamType(insertExamType: InsertExamType): Promise<ExamType> {
-    const id = this.defaultExamTypes.length + 1;
-    const examType: ExamType = { id, ...insertExamType };
-    this.defaultExamTypes.push(examType);
-    return examType;
   }
 
   // Questions - simplified in-memory implementation for now
@@ -120,7 +116,22 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createQuestion(insertQuestion: InsertQuestion): Promise<Question> {
-    const question: Question = { id: this.currentQuestionId++, ...insertQuestion };
+    const question: Question = { 
+      id: this.currentQuestionId++, 
+      examType: insertQuestion.examType || "NMT",
+      countryCode: insertQuestion.countryCode || "UA",
+      province: insertQuestion.province || null,
+      subject: insertQuestion.subject,
+      section: insertQuestion.section || null,
+      topic: insertQuestion.topic,
+      difficulty: insertQuestion.difficulty,
+      questionText: insertQuestion.questionText,
+      options: insertQuestion.options || null,
+      correctAnswer: insertQuestion.correctAnswer,
+      explanation: insertQuestion.explanation,
+      passage: insertQuestion.passage || null,
+      timeLimit: insertQuestion.timeLimit || 120
+    };
     this.questions.push(question);
     return question;
   }
@@ -160,7 +171,16 @@ export class DatabaseStorage implements IStorage {
   private currentAttemptId = 1;
 
   async createQuestionAttempt(attempt: InsertQuestionAttempt): Promise<QuestionAttempt> {
-    const newAttempt: QuestionAttempt = { id: this.currentAttemptId++, ...attempt };
+    const newAttempt: QuestionAttempt = { 
+      id: this.currentAttemptId++,
+      userId: attempt.userId,
+      questionId: attempt.questionId,
+      sessionId: attempt.sessionId || null,
+      userAnswer: attempt.userAnswer || null,
+      isCorrect: attempt.isCorrect,
+      timeSpent: attempt.timeSpent || 0,
+      createdAt: attempt.createdAt || new Date()
+    };
     this.attempts.push(newAttempt);
     return newAttempt;
   }
@@ -177,31 +197,36 @@ export class DatabaseStorage implements IStorage {
     return this.progress.filter(p => p.userId === userId);
   }
 
-  async updateUserProgress(userId: string, examType: string, section: string, updates: Partial<UserProgress>): Promise<UserProgress> {
-    const existing = this.progress.find(p => 
-      p.userId === userId && p.examType === examType && p.section === section
+  async getUserProgressBySubject(userId: string, examType: string, subject: string): Promise<UserProgress | undefined> {
+    return this.progress.find(p => 
+      p.userId === userId && p.examType === examType && p.subject === subject
     );
+  }
 
+  async createUserProgress(progressData: InsertUserProgress): Promise<UserProgress> {
+    const newProgress: UserProgress = {
+      id: this.currentProgressId++,
+      userId: progressData.userId,
+      examType: progressData.examType || "NMT",
+      subject: progressData.subject,
+      accuracy: progressData.accuracy || 0,
+      totalQuestions: progressData.totalQuestions || 0,
+      correctAnswers: progressData.correctAnswers || 0,
+      weakTopics: progressData.weakTopics || [],
+      strongTopics: progressData.strongTopics || [],
+      lastPracticed: progressData.lastPracticed ? new Date(progressData.lastPracticed) : null
+    };
+    this.progress.push(newProgress);
+    return newProgress;
+  }
+
+  async updateUserProgress(id: number, updates: Partial<UserProgress>): Promise<UserProgress | undefined> {
+    const existing = this.progress.find(p => p.id === id);
     if (existing) {
       Object.assign(existing, updates);
       return existing;
-    } else {
-      const newProgress: UserProgress = {
-        id: this.currentProgressId++,
-        userId,
-        examType,
-        section,
-        accuracy: 0,
-        totalQuestions: 0,
-        correctAnswers: 0,
-        weakTopics: [],
-        strongTopics: [],
-        lastPracticed: null,
-        ...updates
-      };
-      this.progress.push(newProgress);
-      return newProgress;
     }
+    return undefined;
   }
 
   // Chat Sessions - simplified implementation
@@ -209,7 +234,15 @@ export class DatabaseStorage implements IStorage {
   private currentChatId = 1;
 
   async createChatSession(session: InsertChatSession): Promise<ChatSession> {
-    const newSession: ChatSession = { id: this.currentChatId++, ...session };
+    const newSession: ChatSession = { 
+      id: this.currentChatId++,
+      userId: session.userId,
+      sessionId: session.sessionId || null,
+      messages: session.messages,
+      focusTopics: session.focusTopics || null,
+      createdAt: session.createdAt || new Date(),
+      updatedAt: session.updatedAt || new Date()
+    };
     this.chatSessions.push(newSession);
     return newSession;
   }

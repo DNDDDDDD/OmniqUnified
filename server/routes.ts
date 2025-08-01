@@ -100,10 +100,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Start practice session
-  app.post("/api/practice/start", async (req, res) => {
+  app.post("/api/practice/start", async (req: any, res) => {
     try {
-      const sessionData = insertPracticeSessionSchema.parse(req.body);
-      const session = await storage.createPracticeSession(sessionData);
+      // Get user ID if authenticated
+      let userId = null;
+      if (req.user && req.user.claims) {
+        userId = req.user.claims.sub;
+      }
+      
+      // If no authenticated user, return 401
+      if (!userId) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+      
+      const sessionData = {
+        ...req.body,
+        userId
+      };
+      
+      const validatedData = insertPracticeSessionSchema.parse(sessionData);
+      const session = await storage.createPracticeSession(validatedData);
       res.json(session);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -179,10 +195,92 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // AI Tutor chat (public endpoint)
-  app.post("/api/tutor/chat", async (req, res) => {
+  // Update practice session (for logged-in users)
+  app.patch("/api/practice/sessions/:sessionId", async (req: any, res) => {
     try {
-      const { userId, message } = req.body;
+      const sessionId = parseInt(req.params.sessionId);
+      const updateData = req.body;
+      
+      // Verify session exists
+      const session = await storage.getPracticeSession(sessionId);
+      if (!session) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+      
+      // Update session with final results
+      const updatedSession = await storage.updatePracticeSession(sessionId, updateData);
+      
+      // Update user progress if session is completed
+      if (updateData.completed && session.userId) {
+        await updateUserProgress(session.userId, updatedSession);
+      }
+      
+      res.json(updatedSession);
+    } catch (error) {
+      console.error("Failed to update session:", error);
+      res.status(500).json({ message: "Failed to update session" });
+    }
+  });
+
+  // Helper function to update user progress
+  async function updateUserProgress(userId: string, session: any) {
+    try {
+      // Get existing progress for each subject
+      for (const subject of session.subjects || []) {
+        const existingProgress = await storage.getUserProgressBySubject(userId, session.examType, subject);
+        
+        const subjectScore = session.subjectScores?.[subject] || 0;
+        const questionsInSubject = Math.ceil(session.questionsAttempted / session.subjects.length);
+        const correctInSubject = Math.ceil((subjectScore / 100) * questionsInSubject);
+        
+        if (existingProgress) {
+          // Update existing progress
+          const newTotal = (existingProgress.totalQuestions || 0) + questionsInSubject;
+          const newCorrect = (existingProgress.correctAnswers || 0) + correctInSubject;
+          const newAccuracy = Math.round((newCorrect / newTotal) * 100);
+          
+          await storage.updateUserProgress(existingProgress.id, {
+            accuracy: newAccuracy,
+            totalQuestions: newTotal,
+            correctAnswers: newCorrect,
+            lastPracticed: new Date()
+          });
+        } else {
+          // Create new progress entry
+          await storage.createUserProgress({
+            userId,
+            examType: session.examType,
+            subject,
+            accuracy: subjectScore,
+            totalQuestions: questionsInSubject,
+            correctAnswers: correctInSubject,
+            weakTopics: [],
+            strongTopics: []
+          });
+        }
+      }
+      
+      // Update user streak and overall accuracy
+      const user = await storage.getUser(userId);
+      if (user) {
+        const overallAccuracy = session.scorePercentage;
+        const newStreak = overallAccuracy >= 70 ? (user.streak || 0) + 1 : 0;
+        
+        await storage.updateUser(userId, {
+          streak: newStreak,
+          overallAccuracy,
+          updatedAt: new Date()
+        });
+      }
+    } catch (error) {
+      console.error("Failed to update user progress:", error);
+    }
+  }
+
+  // AI Tutor chat (public endpoint)
+  app.post("/api/ai/chat", async (req, res) => {
+    try {
+      const { message, context } = req.body;
       
       if (!message) {
         return res.status(400).json({ message: "Missing message" });
@@ -194,9 +292,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
 
       // Get AI response
-      const aiResponse = await chatWithTutor(conversationHistory);
+      const aiResponse = await chatWithTutor(conversationHistory, context);
       
-      res.json({ response: aiResponse });
+      res.json({ message: aiResponse });
     } catch (error) {
       console.error("Failed to process chat:", error);
       res.status(500).json({ message: "Failed to process chat message" });
