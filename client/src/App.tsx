@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
-import Landing from "@/pages/landing";
+import Landing from "@/pages/landing-modern";
 import Practice from "@/pages/practice";
 import Progress from "@/pages/progress";
 import Questions from "@/pages/questions";

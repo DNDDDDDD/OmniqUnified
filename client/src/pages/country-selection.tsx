@@ -135,15 +135,15 @@ export default function CountrySelection() {
   };
 
   return (
-    <div className="min-h-screen bg-yellow-50">
+    <div className="min-h-screen modern-gradient-bg">
       <Header />
       
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+      <main className="del-container py-12">
+        <div className="text-center mb-12">
+          <h1 className="heading-xl text-gradient mb-6">
             Choose Your Country & Test
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="body-text text-xl max-w-3xl mx-auto">
             Select your country to see available standardized tests and start your preparation journey
           </p>
         </div>
@@ -157,23 +157,23 @@ export default function CountrySelection() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {countries.map((country) => (
-              <Card 
+              <div 
                 key={country.code}
-                className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
+                className={`subject-card ${
                   selectedCountry === country.code 
-                    ? 'ring-2 ring-green-400 bg-green-50' 
-                    : 'hover:shadow-md'
+                    ? 'border-blue-500 bg-blue-50/50' 
+                    : ''
                 }`}
                 onClick={() => handleCountrySelect(country.code)}
               >
-                <CardContent className="p-6 text-center">
-                  <div className="text-4xl mb-3">{country.flag}</div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{country.name}</h3>
+                <div className="text-center">
+                  <div className="text-5xl mb-4">{country.flag}</div>
+                  <h3 className="heading-md text-gray-900 mb-3">{country.name}</h3>
                   {selectedCountry === country.code && (
-                    <CheckCircle className="text-green-500 mx-auto" size={24} />
+                    <CheckCircle className="text-blue-500 mx-auto" size={24} />
                   )}
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
         </div>
