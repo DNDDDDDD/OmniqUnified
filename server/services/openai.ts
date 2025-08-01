@@ -153,12 +153,25 @@ export async function analyzeWeaknesses(attempts: Array<{questionId: number, isC
 
   const prompt = `Analyze these topics where a student made mistakes: ${topics.join(", ")}
   
-  Identify the main weakness patterns and provide 3-5 specific study recommendations.
+  Identify the main weakness patterns and provide 5-7 detailed, actionable study recommendations with specific skills to improve.
+  Each recommendation should include:
+  - Specific skill area to focus on
+  - Concrete practice methods
+  - Measurable improvement targets
+  - Study timeline suggestions
   
   Return as JSON:
   {
     "weakTopics": ["topic1", "topic2"],
-    "recommendations": ["recommendation1", "recommendation2"]
+    "recommendations": [
+      {
+        "skill": "specific skill name",
+        "description": "detailed explanation of what to practice",
+        "methods": ["method1", "method2", "method3"],
+        "target": "measurable goal",
+        "timeline": "suggested timeframe"
+      }
+    ]
   }`;
 
   try {
@@ -181,10 +194,29 @@ export async function analyzeWeaknesses(attempts: Array<{questionId: number, isC
     const result = JSON.parse(response.choices[0].message.content || "{}");
     return {
       weakTopics: result.weakTopics || [],
-      recommendations: result.recommendations || []
+      recommendations: result.recommendations || [
+        {
+          skill: "Problem-solving strategies",
+          description: "Develop systematic approaches to breaking down complex problems",
+          methods: ["Practice with sample questions", "Study solution patterns", "Time management exercises"],
+          target: "Improve accuracy by 15% in 2 weeks",
+          timeline: "Practice 30 minutes daily"
+        }
+      ]
     };
   } catch (error) {
     console.error("Failed to analyze weaknesses:", error);
-    return { weakTopics: [], recommendations: ["Continue practicing regularly", "Focus on areas you find challenging"] };
+    return { 
+      weakTopics: [], 
+      recommendations: [
+        {
+          skill: "General study skills",
+          description: "Build consistent study habits and effective learning strategies",
+          methods: ["Create daily study schedule", "Use active recall techniques", "Practice regularly"],
+          target: "Establish 90% study consistency over 2 weeks",
+          timeline: "Start with 20 minutes daily, increase gradually"
+        }
+      ]
+    };
   }
 }

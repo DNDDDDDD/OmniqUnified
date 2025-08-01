@@ -141,14 +141,40 @@ export default function WeaknessAnalysis({ userId }: WeaknessAnalysisProps) {
 
           {analysis?.recommendations && analysis.recommendations.length > 0 && (
             <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <h6 className="font-semibold text-primary mb-2">AI Recommendations</h6>
-              <ul className="space-y-1">
-                {analysis.recommendations.map((rec: string, index: number) => (
-                  <li key={index} className="text-sm text-textSecondary">
-                    • {rec}
-                  </li>
+              <h6 className="font-semibold text-primary mb-4">Detailed Study Recommendations</h6>
+              <div className="space-y-4">
+                {analysis.recommendations.map((rec: any, index: number) => (
+                  <div key={index} className="bg-white p-4 rounded-lg border border-blue-100">
+                    <div className="flex items-start justify-between mb-2">
+                      <h6 className="font-semibold text-gray-900">{rec.skill || rec}</h6>
+                      <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
+                        {rec.timeline || "Practice daily"}
+                      </span>
+                    </div>
+                    {rec.description && (
+                      <p className="text-sm text-gray-600 mb-3">{rec.description}</p>
+                    )}
+                    {rec.methods && (
+                      <div className="mb-3">
+                        <p className="text-xs font-medium text-gray-700 mb-1">Practice Methods:</p>
+                        <ul className="text-xs text-gray-600 space-y-1">
+                          {rec.methods.map((method: string, i: number) => (
+                            <li key={i} className="flex items-center">
+                              <span className="w-1 h-1 bg-blue-400 rounded-full mr-2"></span>
+                              {method}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {rec.target && (
+                      <div className="bg-green-50 border border-green-200 rounded px-3 py-2">
+                        <p className="text-xs font-medium text-green-800">Target: {rec.target}</p>
+                      </div>
+                    )}
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           )}
         </div>

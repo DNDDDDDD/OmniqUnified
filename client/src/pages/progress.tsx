@@ -192,9 +192,27 @@ export default function Progress() {
                         <h5 className="font-semibold text-textPrimary">
                           Focus on {item.subject} Skills
                         </h5>
-                        <p className="text-sm text-textSecondary">
-                          Your {item.subject} accuracy has dropped to {item.accuracy}% in {item.examType}. Practice with targeted exercises and review fundamentals.
+                        <p className="text-sm text-textSecondary mb-2">
+                          Your {item.subject} accuracy is {item.accuracy}% in {item.examType}. Here's how to improve:
                         </p>
+                        <div className="text-xs text-gray-600 space-y-1">
+                          <div className="flex items-center">
+                            <span className="w-1 h-1 bg-orange-400 rounded-full mr-2"></span>
+                            Practice {item.subject.toLowerCase()} fundamentals for 20 minutes daily
+                          </div>
+                          <div className="flex items-center">
+                            <span className="w-1 h-1 bg-orange-400 rounded-full mr-2"></span>
+                            Complete 5-10 practice questions per session
+                          </div>
+                          <div className="flex items-center">
+                            <span className="w-1 h-1 bg-orange-400 rounded-full mr-2"></span>
+                            Review mistakes and understand solution patterns
+                          </div>
+                          <div className="flex items-center">
+                            <span className="w-1 h-1 bg-orange-400 rounded-full mr-2"></span>
+                            Target: Reach 75%+ accuracy within 2 weeks
+                          </div>
+                        </div>
                         <div className="flex space-x-2 mt-2">
                           <Button 
                             size="sm" 
