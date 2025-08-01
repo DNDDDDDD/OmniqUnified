@@ -36,14 +36,14 @@ export default function Header() {
   ];
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <header className="bg-white shadow-lg border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-sky-400 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-sky-400 rounded-lg flex items-center justify-center shadow-lg">
               <GraduationCap className="text-white" size={20} />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900">Omniq</h1>
+            <h1 className="text-2xl font-bold text-sky-600">Omniq</h1>
           </div>
           
           {/* Desktop Navigation */}
@@ -54,7 +54,7 @@ export default function Header() {
                   className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
                     isActive(item.href)
                       ? "bg-orange-500 text-white shadow-lg"
-                      : "text-gray-600 hover:text-orange-500 hover:bg-orange-50"
+                      : "text-textSecondary hover:text-primary hover:bg-sky-50"
                   }`}
                 >
                   {item.name}
@@ -111,7 +111,7 @@ export default function Header() {
             ) : (
               <Button 
                 onClick={() => window.location.href = '/api/login'}
-                className="bg-blue-300 hover:bg-blue-400 text-gray-800"
+                className="bg-orange-500 hover:bg-orange-600 text-white"
                 size="sm"
               >
                 {t('nav.login')}

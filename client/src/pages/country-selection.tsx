@@ -138,9 +138,9 @@ export default function CountrySelection() {
     <div className="min-h-screen bg-gray-50">
       <Header />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Choose Your Country & Test
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -151,29 +151,29 @@ export default function CountrySelection() {
         {/* Step 1: Country Selection */}
         <div className="mb-12">
           <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-            <span className="bg-sky-400 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+            <span className="bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
             Select Your Country
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {countries.map((country) => (
-              <div 
+              <Card 
                 key={country.code}
-                className={`bg-white p-6 rounded-lg border-2 cursor-pointer hover:shadow-lg transition-all duration-200 ${
+                className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
                   selectedCountry === country.code 
-                    ? 'border-orange-500 bg-orange-50' 
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'ring-2 ring-sky-500 bg-sky-50' 
+                    : 'hover:shadow-md'
                 }`}
                 onClick={() => handleCountrySelect(country.code)}
               >
-                <div className="text-center">
-                  <div className="text-5xl mb-4">{country.flag}</div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{country.name}</h3>
+                <CardContent className="p-6 text-center">
+                  <div className="text-4xl mb-3">{country.flag}</div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{country.name}</h3>
                   {selectedCountry === country.code && (
-                    <CheckCircle className="text-orange-500 mx-auto" size={24} />
+                    <CheckCircle className="text-sky-500 mx-auto" size={24} />
                   )}
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
@@ -182,7 +182,7 @@ export default function CountrySelection() {
         {selectedCountry && (
           <div className="mb-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-              <span className="bg-sky-400 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+              <span className="bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
               Choose Your Test
             </h2>
             
@@ -192,7 +192,7 @@ export default function CountrySelection() {
                   key={test.id}
                   className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
                     selectedTest === test.id 
-                      ? 'ring-2 ring-orange-500 bg-orange-50' 
+                      ? 'ring-2 ring-sky-500 bg-sky-50' 
                       : 'hover:shadow-md'
                   }`}
                   onClick={() => handleTestSelect(test.id)}
@@ -206,7 +206,7 @@ export default function CountrySelection() {
                         )}
                       </div>
                       {selectedTest === test.id && (
-                        <CheckCircle className="text-orange-500" size={20} />
+                        <CheckCircle className="text-sky-500" size={20} />
                       )}
                     </div>
                     <CardDescription className="text-gray-600">

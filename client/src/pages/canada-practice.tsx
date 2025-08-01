@@ -414,7 +414,7 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
     const testInfo = canadianProvinces[selectedTest?.id as keyof typeof canadianProvinces];
     
     return (
-      <div className="min-h-screen bg-yellow-50">
+      <div className="min-h-screen bg-gray-50">
         <Header />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Card className="shadow-lg">
@@ -437,8 +437,8 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
                   <h3 className="font-semibold">Subjects Covered</h3>
                   <p className="text-sm text-gray-600">{testInfo?.subjects.join(", ")}</p>
                 </div>
-                <div className="text-center p-4 bg-blue-50 rounded-lg">
-                  <Clock className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-center p-4 bg-orange-50 rounded-lg">
+                  <Clock className="w-8 h-8 text-orange-600 mx-auto mb-2" />
                   <h3 className="font-semibold">Exam Format</h3>
                   <p className="text-sm text-gray-600">{testInfo?.format}</p>
                 </div>
@@ -460,7 +460,7 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
               <div className="text-center">
                 <Button 
                   onClick={startSession}
-                  className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-8 py-3 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+                  className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
                   size="lg"
                 >
                   Start Practice Test
@@ -476,7 +476,7 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
 
   if (sessionCompleted) {
     return (
-      <div className="min-h-screen bg-yellow-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Card className="max-w-md mx-auto text-center p-8">
           <CardHeader>
             <div className="text-6xl mb-4">🎉</div>
@@ -488,7 +488,7 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
             <p className="text-gray-600 mb-6">
               Analyzing your results and preparing personalized feedback...
             </p>
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400 mx-auto"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto"></div>
           </CardContent>
         </Card>
       </div>
@@ -498,7 +498,7 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
   const currentQuestion = questions[currentQuestionIndex];
 
   return (
-    <div className="min-h-screen bg-yellow-50">
+    <div className="min-h-screen bg-gray-50">
       <Header />
       
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -586,7 +586,7 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
           <Button
             onClick={handleNext}
             disabled={!selectedAnswer}
-            className="bg-blue-300 hover:bg-blue-400 text-gray-800"
+            className="bg-orange-500 hover:bg-orange-600 text-white"
           >
             {currentQuestionIndex === totalQuestions - 1 ? "Finish Test" : "Next Question"}
             <ArrowRight className="ml-2" size={16} />
