@@ -151,7 +151,7 @@ export default function CountrySelection() {
         {/* Step 1: Country Selection */}
         <div className="mb-12">
           <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-            <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+            <span className="bg-blue-400 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
             Select Your Country
           </h2>
           
@@ -182,7 +182,7 @@ export default function CountrySelection() {
         {selectedCountry && (
           <div className="mb-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+              <span className="bg-blue-400 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
               Choose Your Test
             </h2>
             
