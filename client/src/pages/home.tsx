@@ -127,7 +127,9 @@ export default function Home() {
               <div>
                 <h2 className="text-4xl font-bold mb-1">Average Gets You Nowhere.</h2>
                 <h2 className="text-4xl font-bold mb-4 text-emerald-200">Omniq Gets You Ready.</h2>
-                <p className="text-blue-100 mb-4 text-lg">Master your {selectedExam} preparation with AI-powered practice</p>
+                <p className="text-blue-100 mb-4 text-lg">
+                  {user ? "Master your Canadian Diploma preparation with AI-powered practice" : `Master your ${selectedExam} preparation with AI-powered practice`}
+                </p>
                 <div className="flex items-center space-x-6 text-sm">
                   <div className="flex items-center space-x-2 bg-white bg-opacity-20 px-3 py-1 rounded-full">
                     <Flame className="text-orange-300" size={16} />
@@ -148,43 +150,45 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Exam Selector */}
-        <div className="mb-8">
-          <h3 className="text-lg font-semibold mb-4">Choose Your Exam</h3>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {examTypes.map((exam) => (
-              <Card
-                key={exam.id}
-                className={`cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 ${
-                  selectedExam === exam.name
-                    ? "border-2 border-emerald-500 shadow-lg bg-gradient-to-br from-emerald-50 to-blue-50"
-                    : "border border-gray-200 hover:border-emerald-200"
-                }`}
-                onClick={() => setSelectedExam(exam.name)}
-              >
-                <CardContent className="p-6 text-center">
-                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
-                    selectedExam === exam.name 
-                      ? "bg-gradient-to-r from-emerald-500 to-blue-600 shadow-lg" 
-                      : "bg-gradient-to-br from-gray-100 to-gray-200"
-                  }`}>
-                    <BookOpen className={selectedExam === exam.name ? "text-white" : "text-textSecondary"} size={24} />
-                  </div>
-                  <h4 className={`font-bold mb-2 ${
-                    selectedExam === exam.name ? "text-emerald-600" : "text-textPrimary"
-                  }`}>
-                    {exam.name}
-                  </h4>
-                  <p className="text-sm text-textSecondary">
-                    {exam.name === "NMT" ? "Ukraine" : 
-                     exam.name === "SAT" ? "USA" :
-                     exam.name === "MATURA" ? "Poland" : "Canada"}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+        {/* Exam Selector - Only show for non-authenticated users */}
+        {!user && (
+          <div className="mb-8">
+            <h3 className="text-lg font-semibold mb-4">Choose Your Exam</h3>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {examTypes.map((exam) => (
+                <Card
+                  key={exam.id}
+                  className={`cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 ${
+                    selectedExam === exam.name
+                      ? "border-2 border-emerald-500 shadow-lg bg-gradient-to-br from-emerald-50 to-blue-50"
+                      : "border border-gray-200 hover:border-emerald-200"
+                  }`}
+                  onClick={() => setSelectedExam(exam.name)}
+                >
+                  <CardContent className="p-6 text-center">
+                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
+                      selectedExam === exam.name 
+                        ? "bg-gradient-to-r from-emerald-500 to-blue-600 shadow-lg" 
+                        : "bg-gradient-to-br from-gray-100 to-gray-200"
+                    }`}>
+                      <BookOpen className={selectedExam === exam.name ? "text-white" : "text-textSecondary"} size={24} />
+                    </div>
+                    <h4 className={`font-bold mb-2 ${
+                      selectedExam === exam.name ? "text-emerald-600" : "text-textPrimary"
+                    }`}>
+                      {exam.name}
+                    </h4>
+                    <p className="text-sm text-textSecondary">
+                      {exam.name === "NMT" ? "Ukraine" : 
+                       exam.name === "SAT" ? "USA" :
+                       exam.name === "MATURA" ? "Poland" : "Canada"}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Quick Actions */}
         <div className="mb-8">
