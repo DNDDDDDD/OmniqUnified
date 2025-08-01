@@ -135,15 +135,15 @@ export default function CountrySelection() {
   };
 
   return (
-    <div className="min-h-screen modern-gradient-bg">
+    <div className="min-h-screen bg-gray-50">
       <Header />
       
-      <main className="del-container py-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
-          <h1 className="heading-xl text-gradient mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
             Choose Your Country & Test
           </h1>
-          <p className="body-text text-xl max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Select your country to see available standardized tests and start your preparation journey
           </p>
         </div>
@@ -151,7 +151,7 @@ export default function CountrySelection() {
         {/* Step 1: Country Selection */}
         <div className="mb-12">
           <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-            <span className="bg-green-400 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+            <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
             Select Your Country
           </h2>
           
@@ -159,18 +159,18 @@ export default function CountrySelection() {
             {countries.map((country) => (
               <div 
                 key={country.code}
-                className={`subject-card ${
+                className={`bg-white p-6 rounded-lg border-2 cursor-pointer hover:shadow-lg transition-all duration-200 ${
                   selectedCountry === country.code 
-                    ? 'border-blue-500 bg-blue-50/50' 
-                    : ''
+                    ? 'border-orange-500 bg-orange-50' 
+                    : 'border-gray-200 hover:border-gray-300'
                 }`}
                 onClick={() => handleCountrySelect(country.code)}
               >
                 <div className="text-center">
                   <div className="text-5xl mb-4">{country.flag}</div>
-                  <h3 className="heading-md text-gray-900 mb-3">{country.name}</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{country.name}</h3>
                   {selectedCountry === country.code && (
-                    <CheckCircle className="text-blue-500 mx-auto" size={24} />
+                    <CheckCircle className="text-orange-500 mx-auto" size={24} />
                   )}
                 </div>
               </div>
@@ -182,7 +182,7 @@ export default function CountrySelection() {
         {selectedCountry && (
           <div className="mb-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-              <span className="bg-green-400 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
               Choose Your Test
             </h2>
             
@@ -192,7 +192,7 @@ export default function CountrySelection() {
                   key={test.id}
                   className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
                     selectedTest === test.id 
-                      ? 'ring-2 ring-green-400 bg-green-50' 
+                      ? 'ring-2 ring-orange-500 bg-orange-50' 
                       : 'hover:shadow-md'
                   }`}
                   onClick={() => handleTestSelect(test.id)}
@@ -206,7 +206,7 @@ export default function CountrySelection() {
                         )}
                       </div>
                       {selectedTest === test.id && (
-                        <CheckCircle className="text-green-500" size={20} />
+                        <CheckCircle className="text-orange-500" size={20} />
                       )}
                     </div>
                     <CardDescription className="text-gray-600">
@@ -236,7 +236,7 @@ export default function CountrySelection() {
           <div className="text-center">
             <Button 
               onClick={handleStartPractice}
-              className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-8 py-3 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
               size="lg"
             >
               Start Practice Test

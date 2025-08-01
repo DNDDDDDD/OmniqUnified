@@ -36,14 +36,14 @@ export default function Header() {
   ];
 
   return (
-    <header className="backdrop-blur-lg bg-white/80 border-b border-gray-200/50 sticky top-0 z-50">
-      <div className="del-container">
-        <div className="flex justify-between items-center h-20">
-          <div className="flex items-center space-x-4">
-            <div className="modern-card w-12 h-12 flex items-center justify-center">
-              <GraduationCap className="text-blue-600" size={24} />
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+              <GraduationCap className="text-white" size={20} />
             </div>
-            <h1 className="heading-md text-gradient">Omniq</h1>
+            <h1 className="text-2xl font-bold text-gray-900">Omniq</h1>
           </div>
           
           {/* Desktop Navigation */}
@@ -51,10 +51,10 @@ export default function Header() {
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
                 <span
-                  className={`px-4 py-3 rounded-2xl font-medium transition-all duration-300 cursor-pointer ${
+                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
                     isActive(item.href)
-                      ? "bg-blue-500 text-white shadow-lg"
-                      : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                      ? "bg-orange-500 text-white shadow-lg"
+                      : "text-gray-600 hover:text-orange-500 hover:bg-orange-50"
                   }`}
                 >
                   {item.name}

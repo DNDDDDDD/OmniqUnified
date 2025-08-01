@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(54, 91%, 95%);
+  --background: hsl(0, 0%, 100%);
   --foreground: hsl(222, 84%, 5%);
   --muted: hsl(220, 13%, 95%);
   --muted-foreground: hsl(220, 8%, 46%);
@@ -13,23 +13,22 @@
   --card-foreground: hsl(220, 13%, 13%);
   --border: hsl(220, 13%, 91%);
   --input: hsl(220, 13%, 91%);
-  --primary: hsl(142, 76%, 65%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(214, 95%, 86%);
-  --secondary-foreground: hsl(222, 84%, 5%);
-  --accent: hsl(142, 76%, 65%);
+  --primary: hsl(221, 83%, 53%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(23, 92%, 50%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(23, 92%, 50%);
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 9%, 98%);
   --ring: hsl(142, 76%, 65%);
   --radius: 1rem;
   
-  /* Omniq Soft Wellness Palette - Eye-Friendly Design */
-  --omniq-green: hsl(142, 76%, 65%);       /* Soft Green #4ADE80 - Primary/Learning */
-  --omniq-cream: hsl(54, 91%, 95%);        /* Creamy White #FEFCE8 - Background/Comfort */
-  --omniq-light-blue: hsl(214, 95%, 86%);  /* Light Blue #BFDBFE - Buttons/Actions */
-  --omniq-sage: hsl(142, 30%, 75%);        /* Sage Green - Secondary accents */
-  --omniq-mint: hsl(142, 50%, 90%);        /* Mint - Hover states */
+  /* Omniq Blue-Orange Theme */
+  --omniq-blue: hsl(221, 83%, 53%);        /* Blue - Primary */
+  --omniq-orange: hsl(23, 92%, 50%);       /* Orange - Secondary/Actions */
+  --omniq-blue-light: hsl(221, 83%, 85%);  /* Light Blue - Hover states */
+  --omniq-orange-light: hsl(23, 92%, 85%); /* Light Orange - Backgrounds */
   --omniq-dark: hsl(222, 84%, 5%);         /* Dark Text */
   --omniq-gray: hsl(220, 8%, 46%);         /* Secondary Text */
   
@@ -39,12 +38,12 @@
   --success: hsl(142, 76%, 65%);
   --warning: hsl(48, 96%, 53%);
   --error: hsl(0, 84%, 60%);
-  --learning: hsl(142, 76%, 65%);
-  --progress: hsl(142, 76%, 65%);
-  --background-gray: hsl(54, 91%, 95%);
-  --achievement: hsl(142, 76%, 65%);
-  --quiz: hsl(214, 95%, 86%);
-  --streak: hsl(142, 76%, 65%);
+  --learning: hsl(221, 83%, 53%);
+  --progress: hsl(23, 92%, 50%);
+  --background-gray: hsl(0, 0%, 98%);
+  --achievement: hsl(23, 92%, 50%);
+  --quiz: hsl(221, 83%, 53%);
+  --streak: hsl(23, 92%, 50%);
 }
 
 .dark {

@@ -52,22 +52,22 @@ export default function ModernLanding() {
   ];
 
   return (
-    <div className="min-h-screen modern-gradient-bg">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="backdrop-blur-lg bg-white/80 border-b border-gray-200/50 sticky top-0 z-50">
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="del-container">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center space-x-4">
-              <div className="modern-card w-12 h-12 flex items-center justify-center">
-                <GraduationCap className="text-blue-600" size={24} />
+              <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                <GraduationCap className="text-white" size={24} />
               </div>
-              <span className="heading-md text-gradient">
+              <span className="text-2xl font-bold text-gray-900">
                 Omniq
               </span>
             </div>
             <button 
               onClick={() => window.location.href = '/country-selection'}
-              className="modern-button"
+              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg"
             >
               Get Started
               <ArrowRight className="ml-2 w-4 h-4" />
@@ -86,10 +86,10 @@ export default function ModernLanding() {
                 <span className="text-sm font-medium text-gray-700">Transform Your Exam Preparation</span>
               </div>
               
-              <h1 className="heading-xl mb-8 max-w-5xl mx-auto">
+              <h1 className="text-5xl md:text-6xl font-bold mb-8 max-w-5xl mx-auto">
                 <span className="text-gray-900">Average Gets You Nowhere.</span>
                 <br />
-                <span className="text-gradient">Omniq Gets You Ready.</span>
+                <span className="text-blue-600">Omniq Gets You Ready.</span>
               </h1>
               
               <p className="body-text text-xl mb-12 max-w-4xl mx-auto">
@@ -101,7 +101,7 @@ export default function ModernLanding() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
               <button 
                 onClick={() => window.location.href = '/country-selection'}
-                className="modern-button text-lg px-10 py-4 inline-flex items-center gap-3"
+                className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-lg px-10 py-4 rounded-lg inline-flex items-center gap-3"
               >
                 <Play className="w-5 h-5" />
                 Start Practice Test
@@ -193,7 +193,7 @@ export default function ModernLanding() {
               </p>
               <button 
                 onClick={() => window.location.href = '/country-selection'}
-                className="success-button text-lg px-10 py-4 inline-flex items-center gap-3"
+                className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-lg px-10 py-4 rounded-lg inline-flex items-center gap-3"
               >
                 Start Your Journey
                 <ArrowRight className="w-5 h-5" />
