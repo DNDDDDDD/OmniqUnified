@@ -58,7 +58,7 @@ export default function ModernLanding() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-blue-400 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
                 <GraduationCap className="text-white" size={24} />
               </div>
               <span className="text-2xl font-bold text-gray-900">
@@ -82,14 +82,14 @@ export default function ModernLanding() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-gray-200/50 rounded-full px-6 py-3 mb-8 shadow-sm">
-                <Award className="w-4 h-4 text-blue-400" />
+                <Award className="w-4 h-4 text-blue-600" />
                 <span className="text-sm font-medium text-gray-700">Transform Your Exam Preparation</span>
               </div>
               
               <h1 className="text-5xl md:text-6xl font-bold mb-8 max-w-5xl mx-auto">
                 <span className="text-gray-900">Average Gets You Nowhere.</span>
                 <br />
-                <span className="text-blue-400">Omniq Gets You Ready.</span>
+                <span className="text-blue-600">Omniq Gets You Ready.</span>
               </h1>
               
               <p className="text-xl text-gray-600 mb-12 max-w-4xl mx-auto">
@@ -166,7 +166,7 @@ export default function ModernLanding() {
               </p>
               <div className="grid grid-cols-3 gap-8">
                 <div>
-                  <div className="text-3xl font-bold text-blue-400 mb-2">94%</div>
+                  <div className="text-3xl font-bold text-blue-600 mb-2">94%</div>
                   <div className="text-sm text-gray-600">Score Improvement</div>
                 </div>
                 <div>
@@ -174,7 +174,7 @@ export default function ModernLanding() {
                   <div className="text-sm text-gray-600">Questions Generated</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-blue-400 mb-2">24/7</div>
+                  <div className="text-3xl font-bold text-blue-600 mb-2">24/7</div>
                   <div className="text-sm text-gray-600">AI Tutor Support</div>
                 </div>
               </div>
