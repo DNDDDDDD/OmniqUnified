@@ -87,14 +87,14 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  // Exam Types - using in-memory for simplicity
+  // Exam Types - current supported exams
   private defaultExamTypes: any[] = [
-    { id: 1, name: "NMT", sections: ["Ukrainian", "Mathematics", "History"] },
-    { id: 2, name: "SAT", sections: ["Reading & Writing", "Math"] },
-    { id: 3, name: "MATURA", sections: ["Polish", "Mathematics", "English"] },
-    { id: 4, name: "ALBERTA_DIPLOMA", sections: ["Math 30-1", "English 30-1", "Biology 30"] },
-    { id: 5, name: "ONTARIO_OSSLT", sections: ["Reading", "Writing"] },
-    { id: 6, name: "BC_LITERACY", sections: ["Reading", "Writing", "Numeracy"] }
+    { id: 1, name: "NMT", sections: ["Ukrainian", "Mathematics", "History"], country: "Ukraine" },
+    { id: 2, name: "SAT", sections: ["Reading & Writing", "Math"], country: "USA" },
+    { id: 3, name: "MATURA", sections: ["Polish", "Mathematics", "English"], country: "Poland" },
+    { id: 4, name: "ALBERTA_DIPLOMA", sections: ["Math 30-1", "English 30-1", "Biology 30"], country: "Canada" },
+    { id: 5, name: "ONTARIO_OSSLT", sections: ["Reading", "Writing"], country: "Canada" },
+    { id: 6, name: "BC_LITERACY", sections: ["Reading", "Writing", "Numeracy"], country: "Canada" }
   ];
 
   async getExamTypes(): Promise<any[]> {
@@ -144,10 +144,30 @@ export class DatabaseStorage implements IStorage {
   private sessions: PracticeSession[] = [];
   private currentSessionId = 1;
 
-  async createPracticeSession(session: InsertPracticeSession): Promise<PracticeSession> {
-    const newSession: PracticeSession = { id: this.currentSessionId++, ...session };
-    this.sessions.push(newSession);
-    return newSession;
+  async createPracticeSession(insertSession: InsertPracticeSession): Promise<PracticeSession> {
+    const session: PracticeSession = { 
+      id: this.currentSessionId++,
+      userId: insertSession.userId,
+      examType: insertSession.examType || "NMT",
+      countryCode: insertSession.countryCode || "UA",
+      province: insertSession.province || null,
+      testLevel: insertSession.testLevel || null,
+      subjects: insertSession.subjects,
+      sections: insertSession.sections || null,
+      questionsAttempted: insertSession.questionsAttempted || 0,
+      questionsCorrect: insertSession.questionsCorrect || 0,
+      totalTime: insertSession.totalTime || 0,
+      scorePercentage: insertSession.scorePercentage || 0,
+      scaledScore: insertSession.scaledScore || null,
+      provincialGrade: insertSession.provincialGrade || null,
+      subjectScores: insertSession.subjectScores || null,
+      sectionScores: insertSession.sectionScores || null,
+      topicBreakdown: insertSession.topicBreakdown || null,
+      completed: insertSession.completed || false,
+      createdAt: new Date()
+    };
+    this.sessions.push(session);
+    return session;
   }
 
   async updatePracticeSession(id: number, updates: Partial<PracticeSession>): Promise<PracticeSession | undefined> {

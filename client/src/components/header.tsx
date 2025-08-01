@@ -32,7 +32,7 @@ export default function Header() {
     { name: t('nav.home'), href: "/" },
     { name: "Start Practice", href: "/select-country" },
     { name: t('nav.progress'), href: "/progress" },
-    { name: t('nav.aiTutor'), href: "/ai-tutor" },
+    { name: t('nav.aiTutor'), href: "/ai-tutor" }
   ];
 
   return (

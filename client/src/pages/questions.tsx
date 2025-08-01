@@ -15,8 +15,8 @@ import { useToast } from "@/hooks/use-toast";
 export default function Questions() {
   const { toast } = useToast();
   
-  const [selectedExam, setSelectedExam] = useState("IELTS");
-  const [selectedSection, setSelectedSection] = useState("Reading");
+  const [selectedExam, setSelectedExam] = useState("NMT");
+  const [selectedSection, setSelectedSection] = useState("Ukrainian");
   const [selectedDifficulty, setSelectedDifficulty] = useState("Medium");
   const [selectedTopic, setSelectedTopic] = useState("");
   const [questionCount, setQuestionCount] = useState(5);
@@ -70,14 +70,22 @@ export default function Questions() {
 
   const difficulties = ["Easy", "Medium", "Hard"];
   const currentExam = examTypes.find(e => e.name === selectedExam);
-  const sections = currentExam?.sections || ["Reading", "Writing", "Listening", "Speaking"];
+  const sections = currentExam?.sections || ["Ukrainian", "Mathematics", "History"];
 
   const commonTopics = {
-    Reading: ["Academic Texts", "News Articles", "Literature", "Science", "History"],
-    Writing: ["Essays", "Reports", "Letters", "Graphs & Charts", "Opinions"],
-    Listening: ["Conversations", "Lectures", "News", "Interviews", "Instructions"],
-    Speaking: ["Personal Topics", "Abstract Ideas", "Current Events", "Descriptions", "Opinions"],
-    Grammar: ["Tenses", "Conditionals", "Passive Voice", "Modal Verbs", "Articles"]
+    Ukrainian: ["Grammar", "Punctuation", "Vocabulary", "Literature", "Essay Writing"],
+    Mathematics: ["Algebra", "Geometry", "Trigonometry", "Statistics", "Calculus"],
+    History: ["Medieval Period", "Modern History", "World Wars", "Ukrainian History"],
+    "Reading & Writing": ["Reading Comprehension", "Essay Writing", "Grammar", "Critical Analysis"],
+    Math: ["Algebra", "Geometry", "Statistics", "Problem Solving"],
+    Polish: ["Grammar", "Literature", "Essay Writing", "Reading Comprehension"],
+    English: ["Grammar", "Vocabulary", "Reading Comprehension", "Writing Skills"],
+    Reading: ["Reading Comprehension", "Critical Analysis", "Information Synthesis"],
+    Writing: ["Essay Writing", "Business Communication", "Creative Writing"],
+    Numeracy: ["Basic Math", "Problem Solving", "Data Analysis"],
+    Biology: ["Cell Biology", "Genetics", "Ecology", "Human Biology"],
+    "Math 30-1": ["Functions", "Calculus", "Statistics", "Trigonometry"],
+    "English 30-1": ["Literature Analysis", "Essay Writing", "Critical Thinking"]
   };
 
   const handleGenerateQuestions = () => {

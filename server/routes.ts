@@ -292,7 +292,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
 
       // Get AI response
-      const aiResponse = await chatWithTutor(conversationHistory, context);
+      const aiResponse = await chatWithTutor(conversationHistory);
       
       res.json({ message: aiResponse });
     } catch (error) {
