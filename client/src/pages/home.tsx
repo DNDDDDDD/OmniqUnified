@@ -184,93 +184,28 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Quick Actions */}
+        {/* Quick Practice */}
         <div className="mb-8">
-          <h3 className="text-2xl font-bold mb-6 text-textPrimary">Quick Practice</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {quickActions.map((action) => (
-              <Link
-                key={action.section}
-                href={`/select-country`}
-              >
-                <Card className="learning-card hover:shadow-xl transition-all duration-300 cursor-pointer group">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-4 mb-4">
-                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ${
-                        action.section === "Reading" ? "bg-gradient-to-r from-blue-500 to-indigo-500" :
-                        action.section === "Listening" ? "bg-gradient-to-r from-green-500 to-emerald-500" :
-                        action.section === "Writing" ? "bg-gradient-to-r from-purple-500 to-pink-500" :
-                        "bg-gradient-to-r from-orange-500 to-red-500"
-                      }`}>
-                        <action.icon size={24} className="text-white" />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-textPrimary">{action.title}</h4>
-                        <p className="text-sm text-textSecondary">{action.description}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-textSecondary font-medium">{action.duration}</span>
-                      <Badge className="bg-gradient-to-r from-green-400 to-emerald-500 text-white border-none">
-                        Ready
-                      </Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Progress Overview */}
-        <div className="mb-8">
-          <ProgressChart progress={progress} />
-        </div>
-
-        {/* AI Recommendations */}
-        <div className="mb-8">
-          <h3 className="text-lg font-semibold mb-4">AI Recommendations</h3>
-          <div className="space-y-4">
-            {recommendations.map((rec) => (
-              <Card key={rec.id}>
-                <CardContent className="p-5">
-                  <div className="flex items-start space-x-4">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      rec.type === "warning" ? "bg-accent bg-opacity-10" : "bg-secondary bg-opacity-10"
-                    }`}>
-                      <rec.icon className={rec.type === "warning" ? "text-accent" : "text-secondary"} size={20} />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-semibold mb-2">{rec.title}</h4>
-                      <p className="text-textSecondary text-sm mb-3">{rec.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {rec.actions.map((action, idx) => (
-                          <Button
-                            key={idx}
-                            size="sm"
-                            variant={idx === 0 ? "default" : "outline"}
-                            className={idx === 0 ? 
-                              (rec.type === "warning" ? "bg-accent hover:bg-orange-600" : "bg-secondary hover:bg-green-700") :
-                              (rec.type === "warning" ? "text-accent border-accent hover:bg-orange-50" : "text-secondary border-secondary hover:bg-green-50")
-                            }
-                          >
-                            {action}
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-                    <Button variant="ghost" size="icon" className="flex-shrink-0">
-                      <X size={16} />
-                    </Button>
+          <h3 className="text-lg font-semibold mb-4">Quick Practice</h3>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {quickActions.map((action, index) => (
+              <Card key={index} className="hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer group">
+                <CardContent className="p-4 text-center">
+                  <div className={`w-12 h-12 ${action.color} rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform`}>
+                    <action.icon size={20} />
                   </div>
+                  <h4 className="font-semibold text-sm mb-1">{action.title}</h4>
+                  <p className="text-xs text-textSecondary mb-2">{action.description}</p>
+                  <Badge variant="secondary" className="text-xs">
+                    {action.duration}
+                  </Badge>
                 </CardContent>
               </Card>
             ))}
           </div>
         </div>
 
-        {/* Weakness Analysis */}
-        {user && <WeaknessAnalysis userId={user.id} />}
+
       </main>
 
       {/* Floating AI Tutor Button */}
