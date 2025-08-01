@@ -137,7 +137,7 @@ export default function Progress() {
                         </div>
                         <div>
                           <h4 className="font-semibold text-textPrimary">
-                            {session.examType} - {session.section}
+                            {session.examType} {session.subjects ? `- ${session.subjects.join(', ')}` : ''}
                           </h4>
                           <p className="text-sm text-textSecondary">
                             {session.questionsCorrect}/{session.questionsAttempted} correct • {date}
@@ -170,44 +170,106 @@ export default function Progress() {
         </Card>
 
         {/* Study Recommendations */}
-        {progress.length > 0 && (
+        {user && progress.length > 0 && (
           <Card className="mt-8">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <TrendingUp size={20} />
-                <span>Study Recommendations</span>
+                <span>AI Recommendations</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {progress
-                  .filter(p => p.accuracy < 75)
+                  .filter((p: any) => p.accuracy < 75)
                   .slice(0, 3)
-                  .map((item) => (
+                  .map((item: any) => (
                     <div
-                      key={`${item.examType}-${item.section}`}
-                      className="flex items-center justify-between p-4 bg-yellow-50 border border-yellow-200 rounded-lg"
+                      key={`${item.examType}-${item.subject}`}
+                      className="flex items-center justify-between p-4 bg-orange-50 border border-orange-200 rounded-lg"
                     >
                       <div>
                         <h5 className="font-semibold text-textPrimary">
-                          Improve {item.section} skills
+                          Focus on {item.subject} Skills
                         </h5>
                         <p className="text-sm text-textSecondary">
-                          Current accuracy: {item.accuracy}% in {item.examType}
+                          Your {item.subject} accuracy has dropped to {item.accuracy}% in {item.examType}. Practice with targeted exercises and review fundamentals.
                         </p>
+                        <div className="flex space-x-2 mt-2">
+                          <Button 
+                            size="sm" 
+                            className="bg-orange-500 hover:bg-orange-600 text-white"
+                            onClick={() => window.location.href = '/select-country'}
+                          >
+                            Start Practice
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-orange-300 text-orange-600"
+                            onClick={() => window.location.href = '/ai-tutor'}
+                          >
+                            Get AI Help
+                          </Button>
+                        </div>
                       </div>
-                      <Badge variant="outline" className="text-warning border-warning">
+                      <Badge variant="outline" className="text-orange-600 border-orange-300">
                         Focus Area
                       </Badge>
                     </div>
                   ))}
                 
-                {progress.filter(p => p.accuracy < 75).length === 0 && (
-                  <div className="text-center py-4 text-textSecondary">
-                    <Award size={32} className="mx-auto mb-2 opacity-50" />
-                    <p>Great job! All your skills are above 75% accuracy.</p>
+                {progress.filter((p: any) => p.accuracy < 75).length === 0 && (
+                  <div className="text-center py-8 text-textSecondary">
+                    <Award size={48} className="mx-auto mb-4 text-green-500" />
+                    <h3 className="text-lg font-semibold text-textPrimary mb-2">Excellent Progress! 🎉</h3>
+                    <p>All your skills are above 75% accuracy. Keep up the great work!</p>
+                    <Button 
+                      className="bg-green-500 hover:bg-green-600 text-white mt-4"
+                      onClick={() => window.location.href = '/select-country'}
+                    >
+                      Continue Practicing
+                    </Button>
                   </div>
                 )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Get Started Section for Users Without Progress */}
+        {user && progress.length === 0 && (
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle className="flex items-center space-x-2">
+                <Target size={20} />
+                <span>Start Your Journey</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-center py-8">
+              <div className="mb-6">
+                <div className="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Target className="text-sky-600" size={32} />
+                </div>
+                <h3 className="text-xl font-semibold text-textPrimary mb-2">Ready to Begin?</h3>
+                <p className="text-textSecondary max-w-md mx-auto">
+                  Choose your exam type and start practicing. Track your progress, identify weak areas, and get AI-powered recommendations.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Button 
+                  className="bg-sky-500 hover:bg-sky-600 text-white"
+                  onClick={() => window.location.href = '/select-country'}
+                >
+                  Start Practice Test
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-sky-300 text-sky-600"
+                  onClick={() => window.location.href = '/ai-tutor'}
+                >
+                  Chat with AI Tutor
+                </Button>
               </div>
             </CardContent>
           </Card>
