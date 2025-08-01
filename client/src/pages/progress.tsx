@@ -8,19 +8,19 @@ import { Calendar, TrendingUp, Target, Award } from "lucide-react";
 
 export default function Progress() {
   // Get user data
-  const { data: user } = useQuery({
+  const { data: user } = useQuery<any>({
     queryKey: ["/api/auth/user"],
     retry: false,
   });
 
   // Get user progress
-  const { data: progress = [] } = useQuery({
+  const { data: progress = [] } = useQuery<any[]>({
     queryKey: [`/api/progress/${user?.id}`],
     enabled: !!user?.id
   });
 
   // Get user sessions
-  const { data: sessions = [] } = useQuery({
+  const { data: sessions = [] } = useQuery<any[]>({
     queryKey: [`/api/sessions/${user?.id}`],
     enabled: !!user?.id
   });

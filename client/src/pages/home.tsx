@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 
 export default function Home() {
-  const [selectedExam, setSelectedExam] = useState<string>("IELTS");
+  const [selectedExam, setSelectedExam] = useState<string>("NMT");
   const [aiTutorOpen, setAiTutorOpen] = useState(false);
   
   // Get user data
@@ -45,36 +45,36 @@ export default function Home() {
 
   const quickActions = [
     {
-      title: "Reading",
-      description: "Passages & Questions",
+      title: "Ukrainian",
+      description: "Language & Literature",
       icon: BookOpen,
-      duration: "15 min",
+      duration: "30 min",
       color: "bg-blue-100 text-primary",
-      section: "Reading"
+      section: "Ukrainian"
     },
     {
-      title: "Listening", 
-      description: "Audio Comprehension",
-      icon: Headphones,
-      duration: "20 min",
-      color: "bg-green-100 text-secondary",
-      section: "Listening"
-    },
-    {
-      title: "Writing",
-      description: "Essays & Tasks", 
-      icon: PenTool,
+      title: "Mathematics", 
+      description: "Problem Solving",
+      icon: Target,
       duration: "45 min",
-      color: "bg-orange-100 text-accent",
-      section: "Writing"
+      color: "bg-green-100 text-secondary",
+      section: "Mathematics"
     },
     {
-      title: "Speaking",
-      description: "Practice & Record",
+      title: "History",
+      description: "Historical Analysis", 
+      icon: PenTool,
+      duration: "35 min",
+      color: "bg-orange-100 text-accent",
+      section: "History"
+    },
+    {
+      title: "Reading & Writing",
+      description: "SAT Skills",
       icon: Mic,
-      duration: "12 min", 
+      duration: "60 min", 
       color: "bg-purple-100 text-purple-600",
-      section: "Speaking"
+      section: "Reading & Writing"
     }
   ];
 
@@ -158,9 +158,9 @@ export default function Home() {
                     {exam.name}
                   </h4>
                   <p className="text-sm text-textSecondary">
-                    {exam.name === "IELTS" ? "Most Popular" : 
-                     exam.name === "TOEFL" ? "Academic" :
-                     exam.name === "CELPIP" ? "Canadian" : "Advanced"}
+                    {exam.name === "NMT" ? "Ukraine" : 
+                     exam.name === "SAT" ? "USA" :
+                     exam.name === "MATURA" ? "Poland" : "Canada"}
                   </p>
                 </CardContent>
               </Card>

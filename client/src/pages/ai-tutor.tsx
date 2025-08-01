@@ -305,7 +305,7 @@ ${t('aiTutor.whatToWorkOn')}`;
     "How can I improve my reading speed?",
     "What are common grammar mistakes to avoid?",
     "How should I prepare for the speaking section?",
-    "Can you explain the difference between IELTS and TOEFL?",
+    "Can you explain the difference between NMT and SAT?",
     "What's the best way to expand my vocabulary?",
     "How can I manage time during the exam?"
   ];
