@@ -43,38 +43,48 @@ export default function Home() {
     enabled: !!user?.id
   });
 
-  const quickActions = [
-    {
-      title: "Ukrainian",
-      description: "Language & Literature",
-      icon: BookOpen,
+  // Get current exam from localStorage or default to first available
+  const selectedCountry = localStorage.getItem('selectedCountry') || 'UA';
+  const selectedTest = localStorage.getItem('selectedTest') || 'nmt';
+  const selectedTestData = localStorage.getItem('selectedTestData') 
+    ? JSON.parse(localStorage.getItem('selectedTestData')!) 
+    : null;
+
+  // Generate quick actions based on selected exam
+  const quickActions = selectedTestData ? selectedTestData.subjects.map((subject: string, index: number) => {
+    const icons = [BookOpen, Target, PenTool, Mic, Headphones];
+    const colors = [
+      "bg-blue-100 text-blue-600",
+      "bg-green-100 text-green-600", 
+      "bg-orange-100 text-orange-600",
+      "bg-purple-100 text-purple-600",
+      "bg-red-100 text-red-600"
+    ];
+    
+    return {
+      title: subject,
+      description: "Quick Practice",
+      icon: icons[index % icons.length],
       duration: "30 min",
-      color: "bg-blue-100 text-primary",
-      section: "Ukrainian"
-    },
+      color: colors[index % colors.length],
+      section: subject
+    };
+  }) : [
     {
-      title: "Mathematics", 
+      title: "Mathematics",
       description: "Problem Solving",
       icon: Target,
-      duration: "45 min",
-      color: "bg-green-100 text-secondary",
+      duration: "30 min",
+      color: "bg-green-100 text-green-600",
       section: "Mathematics"
     },
     {
-      title: "History",
-      description: "Historical Analysis", 
-      icon: PenTool,
-      duration: "35 min",
-      color: "bg-orange-100 text-accent",
-      section: "History"
-    },
-    {
-      title: "Reading & Writing",
-      description: "SAT Skills",
-      icon: Mic,
-      duration: "60 min", 
-      color: "bg-purple-100 text-purple-600",
-      section: "Reading & Writing"
+      title: "Language",
+      description: "Reading & Writing",
+      icon: BookOpen,
+      duration: "45 min",
+      color: "bg-blue-100 text-blue-600",
+      section: "Language"
     }
   ];
 
@@ -175,7 +185,7 @@ export default function Home() {
             {quickActions.map((action) => (
               <Link
                 key={action.section}
-                href={`/practice?exam=${selectedExam}&section=${action.section}`}
+                href={`/select-country`}
               >
                 <Card className="learning-card hover:shadow-xl transition-all duration-300 cursor-pointer group">
                   <CardContent className="p-6">

@@ -60,7 +60,7 @@ export async function generateQuestions(request: QuestionGenerationRequest): Pro
       messages: [
         {
           role: "system",
-          content: `You are an expert English proficiency exam question generator specializing in ${examType}, IELTS, TOEFL, CELPIP, and CAE exams. Create authentic, well-structured questions that match real exam formats.`
+          content: `You are an expert exam question generator specializing in ${examType} and standardized tests including NMT, SAT, Matura, and Canadian provincial exams. Create authentic, well-structured questions that match real exam formats.`
         },
         {
           role: "user",
@@ -125,7 +125,7 @@ export async function chatWithTutor(messages: Array<{role: string, content: stri
       messages: [
         {
           role: "system",
-          content: "You are an expert English proficiency exam tutor specializing in IELTS, TOEFL, CELPIP, and CAE. You help students with grammar, vocabulary, exam strategies, and practice questions. Be encouraging, clear, and provide specific examples. Keep responses concise but helpful."
+          content: "You are an expert exam tutor specializing in NMT, SAT, Matura, and Canadian provincial exams. You help students with subject-specific content, exam strategies, and practice questions. Be encouraging, clear, and provide specific examples. Keep responses concise but helpful."
         },
         ...messages.map(msg => ({
           role: msg.role as "user" | "assistant",

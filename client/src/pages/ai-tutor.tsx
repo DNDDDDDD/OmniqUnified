@@ -301,13 +301,25 @@ ${t('aiTutor.whatToWorkOn')}`;
     }
   };
 
-  const quickMessages = [
-    "How can I improve my reading speed?",
-    "What are common grammar mistakes to avoid?",
-    "How should I prepare for the speaking section?",
-    "Can you explain the difference between NMT and SAT?",
-    "What's the best way to expand my vocabulary?",
-    "How can I manage time during the exam?"
+  // Get current exam context for quick messages
+  const selectedTestData = localStorage.getItem('selectedTestData') 
+    ? JSON.parse(localStorage.getItem('selectedTestData')!) 
+    : null;
+  
+  const quickMessages = selectedTestData ? [
+    `How can I improve my ${selectedTestData.subjects[0]} skills?`,
+    `What study strategies work best for ${selectedTestData.name}?`,
+    `How should I manage time during ${selectedTestData.name}?`,
+    `What are the key topics in ${selectedTestData.subjects[1] || selectedTestData.subjects[0]}?`,
+    `Can you give me practice tips for this exam?`,
+    `How can I reduce exam anxiety?`
+  ] : [
+    "How can I improve my math problem-solving skills?",
+    "What study strategies work best for standardized tests?", 
+    "How should I manage time during exams?",
+    "What are effective note-taking techniques?",
+    "Can you give me practice tips for multiple choice questions?",
+    "How can I reduce exam anxiety?"
   ];
 
   return (
