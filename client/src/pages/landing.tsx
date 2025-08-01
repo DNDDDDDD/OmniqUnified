@@ -41,22 +41,22 @@ export default function Landing() {
 
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-yellow-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <header className="bg-yellow-50 border-b border-green-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-green-400 rounded-lg flex items-center justify-center shadow-lg">
                 <GraduationCap className="text-white" size={24} />
               </div>
-              <span className="text-2xl font-bold text-blue-500">
+              <span className="text-2xl font-bold text-green-500">
                 Omniq
               </span>
             </div>
             <Button 
               onClick={() => window.location.href = '/select-country'}
-              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               Get Started
               <ArrowRight className="ml-2 w-4 h-4" />
@@ -66,18 +66,19 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="bg-yellow-50 min-h-screen">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-16">
           <div className="mb-8">
-            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-purple-100 text-purple-700 border-purple-200">
-              🚀 Transform Your Exam Preparation
+            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-green-100 text-green-700 border-green-200">
+              🌱 Transform Your Exam Preparation
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
               <span className="text-gray-900">
                 Average Gets You Nowhere.
               </span>
               <br />
-              <span className="text-blue-500">
+              <span className="text-green-500">
                 Omniq Gets You Ready.
               </span>
             </h1>
@@ -89,7 +90,7 @@ export default function Landing() {
           <div className="flex flex-col items-center gap-6 justify-center mb-12">
             <Button 
               onClick={() => window.location.href = '/select-country'}
-              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+              className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
             >
               <Play className="mr-2 w-5 h-5" />
               Start Practice Test
@@ -106,7 +107,7 @@ export default function Landing() {
           {features.map((feature) => (
             <Card key={feature.title} className="border-0 shadow-lg bg-white hover:shadow-xl transition-all duration-300 hover:scale-105">
               <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-green-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-gray-900">{feature.title}</h3>
@@ -123,7 +124,7 @@ export default function Landing() {
               <Star key={i} className="w-8 h-8 text-yellow-400 fill-current" />
             ))}
           </div>
-          <h3 className="text-3xl font-bold mb-4 text-blue-500">
+          <h3 className="text-3xl font-bold mb-4 text-green-500">
             {t('landing.socialProof.title')}
           </h3>
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
@@ -131,15 +132,15 @@ export default function Landing() {
           </p>
           <div className="flex justify-center items-center gap-8 text-center">
             <div>
-              <div className="text-3xl font-bold text-blue-500">94%</div>
+              <div className="text-3xl font-bold text-green-500">94%</div>
               <div className="text-sm text-gray-600">{t('landing.socialProof.stats.improvement')}</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-orange-500">50K+</div>
+              <div className="text-3xl font-bold text-green-400">50K+</div>
               <div className="text-sm text-gray-600">{t('landing.socialProof.stats.questionsGenerated')}</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-purple-600">24/7</div>
+              <div className="text-3xl font-bold text-blue-400">24/7</div>
               <div className="text-sm text-gray-600">{t('landing.socialProof.stats.support')}</div>
             </div>
           </div>
@@ -147,7 +148,7 @@ export default function Landing() {
 
         {/* CTA */}
         <div className="text-center mt-16">
-          <h2 className="text-4xl font-bold mb-6 text-blue-500">
+          <h2 className="text-4xl font-bold mb-6 text-green-500">
             Start Your Exam Journey
           </h2>
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
@@ -155,11 +156,12 @@ export default function Landing() {
           </p>
           <Button 
             onClick={() => window.location.href = '/select-country'}
-            className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+            className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-12 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
           >
             Start Practice Test
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
+        </div>
         </div>
       </main>
     </div>
