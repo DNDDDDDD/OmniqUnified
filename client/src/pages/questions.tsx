@@ -15,18 +15,30 @@ import { useToast } from "@/hooks/use-toast";
 export default function Questions() {
   const { toast } = useToast();
   
-  const [selectedExam, setSelectedExam] = useState("NMT");
-  const [selectedSection, setSelectedSection] = useState("Ukrainian");
+  // Get user data first to set proper default exam
+  const { data: user } = useQuery({
+    queryKey: ["/api/auth/user"],
+    retry: false,
+  });
+
+  // Get exam types - filter to only Canadian exams for logged-in users
+  const { data: allExamTypes = [] } = useQuery<ExamType[]>({
+    queryKey: ["/api/exam-types"],
+  });
+  
+  const examTypes = user 
+    ? allExamTypes.filter((exam: any) => exam.countryCode === "CA")
+    : allExamTypes;
+    
+  // Default to first available Canadian exam for logged-in users
+  const defaultExam = examTypes.length > 0 ? examTypes[0].name : (user ? "Canadian Diploma" : "NMT");
+  const [selectedExam, setSelectedExam] = useState(defaultExam);
+  const [selectedSection, setSelectedSection] = useState(user ? "Math" : "Ukrainian");
   const [selectedDifficulty, setSelectedDifficulty] = useState("Medium");
   const [selectedTopic, setSelectedTopic] = useState("");
   const [questionCount, setQuestionCount] = useState(5);
   const [generatedQuestions, setGeneratedQuestions] = useState<Question[]>([]);
   const [expandedQuestion, setExpandedQuestion] = useState<number | null>(null);
-
-  // Get exam types
-  const { data: examTypes = [] } = useQuery<ExamType[]>({
-    queryKey: ["/api/exam-types"],
-  });
 
   // Get existing questions
   const { data: existingQuestions = [], isLoading: loadingExisting } = useQuery<Question[]>({

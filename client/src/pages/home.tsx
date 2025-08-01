@@ -24,18 +24,26 @@ import {
 } from "lucide-react";
 
 export default function Home() {
-  const [selectedExam, setSelectedExam] = useState<string>("NMT");
   const [aiTutorOpen, setAiTutorOpen] = useState(false);
   
   // Get user data
   const { data: user } = useQuery({
-    queryKey: ["/api/user"],
+    queryKey: ["/api/auth/user"],
+    retry: false,
   });
 
-  // Get exam types
-  const { data: examTypes = [] } = useQuery({
+  // Get exam types - filter to only Canadian exams for logged-in users
+  const { data: allExamTypes = [] } = useQuery({
     queryKey: ["/api/exam-types"],
   });
+  
+  const examTypes = user 
+    ? allExamTypes.filter((exam: any) => exam.countryCode === "CA")
+    : allExamTypes;
+    
+  // Default to first available exam type based on user status
+  const defaultExam = examTypes.length > 0 ? examTypes[0].name : (user ? "Canadian Diploma" : "NMT");
+  const [selectedExam, setSelectedExam] = useState<string>(defaultExam);
 
   // Get user progress
   const { data: progress = [] } = useQuery({
