@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -100,6 +101,20 @@ export default function CountrySelection() {
   const [selectedCountry, setSelectedCountry] = useState<string>("");
   const [selectedTest, setSelectedTest] = useState<string>("");
 
+  // Get user data to check if logged in
+  const { data: user } = useQuery<any>({
+    queryKey: ["/api/auth/user"],
+    retry: false,
+  });
+
+  // Filter countries - show only Canada for logged-in users
+  const availableCountries = user ? countries.filter(c => c.code === "CA") : countries;
+  
+  // Auto-select Canada for logged-in users
+  if (user && !selectedCountry && availableCountries.length === 1) {
+    setSelectedCountry("CA");
+  }
+
   const availableTests = tests.filter(test => test.countryCode === selectedCountry);
 
   const handleCountrySelect = (countryCode: string) => {
@@ -141,48 +156,53 @@ export default function CountrySelection() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Choose Your Country & Test
+            {user ? "Choose Your Canadian Provincial Test" : "Choose Your Country & Test"}
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Select your country to see available standardized tests and start your preparation journey
+            {user 
+              ? "Select from Alberta Diploma Exams, Ontario OSSLT, or BC Literacy/Numeracy assessments to start your practice journey"
+              : "Select your country to see available standardized tests and start your preparation journey"
+            }
           </p>
         </div>
 
         {/* Step 1: Country Selection */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-            <span className="bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
-            Select Your Country
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {countries.map((country) => (
-              <Card 
-                key={country.code}
-                className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                  selectedCountry === country.code 
-                    ? 'ring-2 ring-sky-500 bg-sky-50' 
-                    : 'hover:shadow-md'
-                }`}
-                onClick={() => handleCountrySelect(country.code)}
-              >
-                <CardContent className="p-6 text-center">
-                  <div className="text-4xl mb-3">{country.flag}</div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{country.name}</h3>
-                  {selectedCountry === country.code && (
-                    <CheckCircle className="text-sky-500 mx-auto" size={24} />
-                  )}
-                </CardContent>
-              </Card>
-            ))}
+        {!user && (
+          <div className="mb-12">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
+              <span className="bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+              Select Your Country
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {availableCountries.map((country) => (
+                <Card 
+                  key={country.code}
+                  className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
+                    selectedCountry === country.code 
+                      ? 'ring-2 ring-sky-500 bg-sky-50' 
+                      : 'hover:shadow-md'
+                  }`}
+                  onClick={() => handleCountrySelect(country.code)}
+                >
+                  <CardContent className="p-6 text-center">
+                    <div className="text-4xl mb-3">{country.flag}</div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{country.name}</h3>
+                    {selectedCountry === country.code && (
+                      <CheckCircle className="text-sky-500 mx-auto" size={24} />
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Step 2: Test Selection */}
         {selectedCountry && (
           <div className="mb-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-              <span className="bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+              <span className="bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">{user ? "1" : "2"}</span>
               Choose Your Test
             </h2>
             
