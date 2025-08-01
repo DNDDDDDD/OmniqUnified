@@ -13,8 +13,8 @@
   --card-foreground: hsl(220, 13%, 13%);
   --border: hsl(220, 13%, 91%);
   --input: hsl(220, 13%, 91%);
-  --primary: hsl(221, 83%, 53%);
-  --primary-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(199, 89%, 48%);
+  --primary-foreground: hsl(0, 0%, 100%);
   --secondary: hsl(23, 92%, 50%);
   --secondary-foreground: hsl(0, 0%, 100%);
   --accent: hsl(23, 92%, 50%);
@@ -25,9 +25,9 @@
   --radius: 1rem;
   
   /* Omniq Blue-Orange Theme */
-  --omniq-blue: hsl(221, 83%, 53%);        /* Blue - Primary */
+  --omniq-blue: hsl(199, 89%, 48%);        /* Sky Blue - Primary */
   --omniq-orange: hsl(23, 92%, 50%);       /* Orange - Secondary/Actions */
-  --omniq-blue-light: hsl(221, 83%, 85%);  /* Light Blue - Hover states */
+  --omniq-blue-light: hsl(199, 89%, 85%);  /* Light Blue - Hover states */
   --omniq-orange-light: hsl(23, 92%, 85%); /* Light Orange - Backgrounds */
   --omniq-dark: hsl(222, 84%, 5%);         /* Dark Text */
   --omniq-gray: hsl(220, 8%, 46%);         /* Secondary Text */
@@ -38,11 +38,11 @@
   --success: hsl(142, 76%, 65%);
   --warning: hsl(48, 96%, 53%);
   --error: hsl(0, 84%, 60%);
-  --learning: hsl(221, 83%, 53%);
+  --learning: hsl(199, 89%, 48%);
   --progress: hsl(23, 92%, 50%);
   --background-gray: hsl(0, 0%, 98%);
   --achievement: hsl(23, 92%, 50%);
-  --quiz: hsl(221, 83%, 53%);
+  --quiz: hsl(199, 89%, 48%);
   --streak: hsl(23, 92%, 50%);
 }
 
