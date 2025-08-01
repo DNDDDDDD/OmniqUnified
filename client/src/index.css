@@ -3,46 +3,48 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(220, 13%, 98%);
+  --background: hsl(216, 25%, 98%);
   --foreground: hsl(222, 84%, 5%);
   --muted: hsl(220, 13%, 95%);
-  --muted-foreground: hsl(220, 8%, 46%);
+  --muted-foreground: hsl(215, 15%, 45%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(220, 13%, 13%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(220, 13%, 13%);
   --border: hsl(220, 13%, 91%);
   --input: hsl(220, 13%, 91%);
-  --primary: hsl(214, 95%, 60%);
+  --primary: hsl(233, 88%, 58%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(162, 81%, 40%);
+  --secondary: hsl(142, 69%, 58%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --accent: hsl(43, 96%, 56%);
-  --accent-foreground: hsl(222, 84%, 5%);
+  --accent: hsl(350, 89%, 67%);
+  --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 9%, 98%);
-  --ring: hsl(214, 95%, 60%);
+  --ring: hsl(233, 88%, 58%);
   --radius: 0.5rem;
   
-  /* Omniq Gen Z Color Palette - Confidence, Motivation & Energy */
-  --omniq-primary: hsl(214, 95%, 60%);     /* Bright Blue #3B82F6 - Trust & Clarity */
-  --omniq-secondary: hsl(162, 81%, 40%);   /* Emerald Green #10B981 - Success & Achievement */
-  --omniq-accent: hsl(43, 96%, 56%);       /* Warm Yellow #FBBF24 - Energy & Gamification */
-  --omniq-dark: hsl(222, 84%, 5%);         /* Dark Slate #111827 - Strong Headers */
-  --omniq-light: hsl(220, 13%, 98%);       /* Soft White #F9FAFB - Clean Background */
+  /* Omniq Refined Color Palette - Tech-Forward & Sophisticated */
+  --omniq-primary: hsl(233, 88%, 58%);     /* Deep Blue #2563EB - Tech & Primary Actions */
+  --omniq-secondary: hsl(142, 69%, 58%);   /* Lime Green #4ADE80 - AI Energy & Success */
+  --omniq-accent: hsl(350, 89%, 67%);      /* Coral #FB7185 - Gamification & Motivation */
+  --omniq-gold: hsl(48, 96%, 53%);         /* Soft Gold #FACC15 - Secondary CTA */
+  --omniq-dark: hsl(222, 84%, 5%);         /* Dark Slate #111827 - Primary Text */
+  --omniq-light: hsl(216, 25%, 98%);       /* Light Background #F9FAFC */
+  --omniq-slate: hsl(215, 15%, 45%);       /* Cool Slate #64748B - Secondary Text */
   
   /* Semantic Colors */
   --textPrimary: hsl(222, 84%, 5%);
-  --textSecondary: hsl(215, 16%, 47%);
-  --success: hsl(162, 81%, 40%);
-  --warning: hsl(43, 96%, 56%);
+  --textSecondary: hsl(215, 15%, 45%);
+  --success: hsl(142, 69%, 58%);
+  --warning: hsl(48, 96%, 53%);
   --error: hsl(0, 84%, 60%);
-  --learning: hsl(214, 95%, 60%);
-  --progress: hsl(162, 81%, 40%);
-  --background-gray: hsl(220, 13%, 98%);
-  --achievement: hsl(162, 81%, 40%);
-  --quiz: hsl(214, 95%, 60%);
-  --streak: hsl(43, 96%, 56%);
+  --learning: hsl(233, 88%, 58%);
+  --progress: hsl(142, 69%, 58%);
+  --background-gray: hsl(216, 25%, 98%);
+  --achievement: hsl(142, 69%, 58%);
+  --quiz: hsl(233, 88%, 58%);
+  --streak: hsl(350, 89%, 67%);
 }
 
 .dark {

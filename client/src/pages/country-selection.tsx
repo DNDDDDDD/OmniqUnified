@@ -143,7 +143,7 @@ export default function CountrySelection() {
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Choose Your Country & Test
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-slate-500 max-w-3xl mx-auto">
             Select your country to see available standardized tests and start your preparation journey
           </p>
         </div>
@@ -151,7 +151,7 @@ export default function CountrySelection() {
         {/* Step 1: Country Selection */}
         <div className="mb-12">
           <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-            <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+            <span className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
             Select Your Country
           </h2>
           
@@ -161,7 +161,7 @@ export default function CountrySelection() {
                 key={country.code}
                 className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
                   selectedCountry === country.code 
-                    ? 'ring-2 ring-sky-500 bg-sky-50' 
+                    ? 'ring-2 ring-blue-600 bg-blue-50' 
                     : 'hover:shadow-md'
                 }`}
                 onClick={() => handleCountrySelect(country.code)}
@@ -170,7 +170,7 @@ export default function CountrySelection() {
                   <div className="text-4xl mb-3">{country.flag}</div>
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">{country.name}</h3>
                   {selectedCountry === country.code && (
-                    <CheckCircle className="text-sky-500 mx-auto" size={24} />
+                    <CheckCircle className="text-blue-600 mx-auto" size={24} />
                   )}
                 </CardContent>
               </Card>
@@ -182,7 +182,7 @@ export default function CountrySelection() {
         {selectedCountry && (
           <div className="mb-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+              <span className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
               Choose Your Test
             </h2>
             
@@ -192,7 +192,7 @@ export default function CountrySelection() {
                   key={test.id}
                   className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
                     selectedTest === test.id 
-                      ? 'ring-2 ring-blue-500 bg-blue-50' 
+                      ? 'ring-2 ring-blue-600 bg-blue-50' 
                       : 'hover:shadow-md'
                   }`}
                   onClick={() => handleTestSelect(test.id)}
@@ -206,20 +206,20 @@ export default function CountrySelection() {
                         )}
                       </div>
                       {selectedTest === test.id && (
-                        <CheckCircle className="text-blue-500" size={20} />
+                        <CheckCircle className="text-blue-600" size={20} />
                       )}
                     </div>
-                    <CardDescription className="text-gray-600">
+                    <CardDescription className="text-slate-500">
                       {test.description}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3">
-                      <div className="flex items-center text-sm text-gray-600">
+                      <div className="flex items-center text-sm text-slate-500">
                         <BookOpen className="mr-2" size={16} />
                         <span>Subjects: {test.subjects.join(", ")}</span>
                       </div>
-                      <div className="flex items-center text-sm text-gray-600">
+                      <div className="flex items-center text-sm text-slate-500">
                         <Clock className="mr-2" size={16} />
                         <span>Duration: {test.duration}</span>
                       </div>

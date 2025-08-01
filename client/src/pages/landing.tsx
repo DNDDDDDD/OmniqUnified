@@ -47,7 +47,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg">
                 <GraduationCap className="text-white" size={24} />
               </div>
               <span className="text-2xl font-bold text-blue-600">
@@ -56,7 +56,7 @@ export default function Landing() {
             </div>
             <Button 
               onClick={() => window.location.href = '/select-country'}
-              className="bg-yellow-400 hover:bg-yellow-500 text-slate-800 font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="bg-rose-400 hover:bg-rose-500 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               Get Started
               <ArrowRight className="ml-2 w-4 h-4" />
@@ -69,7 +69,7 @@ export default function Landing() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-16">
           <div className="mb-8">
-            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-blue-100 text-blue-800 border-blue-200">
+            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-green-100 text-green-700 border-green-200">
               🚀 Transform Your Exam Preparation
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
@@ -81,7 +81,7 @@ export default function Landing() {
                 Omniq Gets You Ready.
               </span>
             </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-slate-500 mb-8 max-w-3xl mx-auto leading-relaxed">
               Prepare for the NMT (Ukraine), SAT (USA), Matura (Poland), or Canadian Provincial Exams (Alberta, Ontario, BC) with AI-powered practice, personalized tutoring, and intelligent progress tracking — all in one platform.
             </p>
           </div>
@@ -89,7 +89,7 @@ export default function Landing() {
           <div className="flex flex-col items-center gap-6 justify-center mb-12">
             <Button 
               onClick={() => window.location.href = '/select-country'}
-              className="bg-yellow-400 hover:bg-yellow-500 text-slate-800 font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+              className="bg-rose-400 hover:bg-rose-500 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
             >
               <Play className="mr-2 w-5 h-5" />
               Start Practice Test
@@ -106,11 +106,11 @@ export default function Landing() {
           {features.map((feature) => (
             <Card key={feature.title} className="border-0 shadow-lg bg-white hover:shadow-xl transition-all duration-300 hover:scale-105">
               <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-green-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-gray-900">{feature.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                <p className="text-slate-500 leading-relaxed">{feature.description}</p>
               </CardContent>
             </Card>
           ))}
@@ -126,21 +126,21 @@ export default function Landing() {
           <h3 className="text-3xl font-bold mb-4 text-blue-600">
             {t('landing.socialProof.title')}
           </h3>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+          <p className="text-xl text-slate-500 mb-8 max-w-3xl mx-auto">
             {t('landing.socialProof.description')}
           </p>
           <div className="flex justify-center items-center gap-8 text-center">
             <div>
-              <div className="text-3xl font-bold text-blue-500">94%</div>
-              <div className="text-sm text-gray-600">{t('landing.socialProof.stats.improvement')}</div>
+              <div className="text-3xl font-bold text-blue-600">94%</div>
+              <div className="text-sm text-slate-500">{t('landing.socialProof.stats.improvement')}</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-emerald-500">50K+</div>
-              <div className="text-sm text-gray-600">{t('landing.socialProof.stats.questionsGenerated')}</div>
+              <div className="text-3xl font-bold text-green-400">50K+</div>
+              <div className="text-sm text-slate-500">{t('landing.socialProof.stats.questionsGenerated')}</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-yellow-500">24/7</div>
-              <div className="text-sm text-gray-600">{t('landing.socialProof.stats.support')}</div>
+              <div className="text-3xl font-bold text-rose-400">24/7</div>
+              <div className="text-sm text-slate-500">{t('landing.socialProof.stats.support')}</div>
             </div>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function Landing() {
           <h2 className="text-4xl font-bold mb-6 text-blue-600">
             Start Your Exam Journey
           </h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-slate-500 mb-8 max-w-2xl mx-auto">
             Join thousands of students who have improved their test scores with Omniq's AI-powered preparation platform.
           </p>
           <Button 
