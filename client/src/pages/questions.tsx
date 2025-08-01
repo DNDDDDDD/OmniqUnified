@@ -242,7 +242,7 @@ export default function Questions() {
                     <SelectContent>
                       {examTypes.map(exam => (
                         <SelectItem key={exam.id} value={exam.name}>
-                          {exam.name}
+                          {exam.displayName || exam.name}
                         </SelectItem>
                       ))}
                     </SelectContent>

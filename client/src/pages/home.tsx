@@ -128,7 +128,7 @@ export default function Home() {
                 <h2 className="text-4xl font-bold mb-1">Average Gets You Nowhere.</h2>
                 <h2 className="text-4xl font-bold mb-4 text-emerald-200">Omniq Gets You Ready.</h2>
                 <p className="text-blue-100 mb-4 text-lg">
-                  {user ? "Master your Canadian Diploma preparation with AI-powered practice" : `Master your ${selectedExam} preparation with AI-powered practice`}
+                  {user ? "Master your Canadian Diploma preparation with AI-powered practice" : `Master your ${examTypes.find(e => e.name === selectedExam)?.displayName || selectedExam} preparation with AI-powered practice`}
                 </p>
                 <div className="flex items-center space-x-6 text-sm">
                   <div className="flex items-center space-x-2 bg-white bg-opacity-20 px-3 py-1 rounded-full">
@@ -176,7 +176,7 @@ export default function Home() {
                     <h4 className={`font-bold mb-2 ${
                       selectedExam === exam.name ? "text-emerald-600" : "text-textPrimary"
                     }`}>
-                      {exam.name}
+                      {exam.displayName || exam.name}
                     </h4>
                     <p className="text-sm text-textSecondary">
                       {exam.name === "NMT" ? "Ukraine" : 

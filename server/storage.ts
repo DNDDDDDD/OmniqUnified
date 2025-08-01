@@ -89,12 +89,12 @@ export class DatabaseStorage implements IStorage {
 
   // Exam Types - current supported exams
   private defaultExamTypes: any[] = [
-    { id: 1, name: "NMT", sections: ["Ukrainian", "Mathematics", "History"], country: "Ukraine" },
-    { id: 2, name: "SAT", sections: ["Reading & Writing", "Math"], country: "USA" },
-    { id: 3, name: "MATURA", sections: ["Polish", "Mathematics", "English"], country: "Poland" },
-    { id: 4, name: "ALBERTA_DIPLOMA", sections: ["Math 30-1", "English 30-1", "Biology 30"], country: "Canada" },
-    { id: 5, name: "ONTARIO_OSSLT", sections: ["Reading", "Writing"], country: "Canada" },
-    { id: 6, name: "BC_LITERACY", sections: ["Reading", "Writing", "Numeracy"], country: "Canada" }
+    { id: 1, name: "NMT", displayName: "NMT", sections: ["Ukrainian", "Mathematics", "History"], country: "Ukraine", countryCode: "UA" },
+    { id: 2, name: "SAT", displayName: "SAT", sections: ["Reading & Writing", "Math"], country: "USA", countryCode: "US" },
+    { id: 3, name: "MATURA", displayName: "Matura", sections: ["Polish", "Mathematics", "English"], country: "Poland", countryCode: "PL" },
+    { id: 4, name: "ALBERTA_DIPLOMA", displayName: "Alberta Diploma", sections: ["Math 30-1", "English 30-1", "Biology 30"], country: "Canada", countryCode: "CA" },
+    { id: 5, name: "ONTARIO_OSSLT", displayName: "Ontario OSSLT", sections: ["Reading", "Writing"], country: "Canada", countryCode: "CA" },
+    { id: 6, name: "BC_LITERACY", displayName: "BC Assessment", sections: ["Reading", "Writing", "Numeracy"], country: "Canada", countryCode: "CA" }
   ];
 
   async getExamTypes(): Promise<any[]> {
