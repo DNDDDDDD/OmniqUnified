@@ -47,7 +47,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center shadow-lg">
                 <GraduationCap className="text-white" size={24} />
               </div>
               <span className="text-2xl font-bold text-blue-600">
@@ -56,7 +56,7 @@ export default function Landing() {
             </div>
             <Button 
               onClick={() => window.location.href = '/select-country'}
-              className="bg-rose-400 hover:bg-rose-500 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               Get Started
               <ArrowRight className="ml-2 w-4 h-4" />
@@ -69,7 +69,7 @@ export default function Landing() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-16">
           <div className="mb-8">
-            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-green-100 text-green-700 border-green-200">
+            <Badge variant="secondary" className="mb-4 px-4 py-2 text-sm font-medium bg-blue-100 text-blue-800 border-blue-200">
               🚀 Transform Your Exam Preparation
             </Badge>
             <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
@@ -89,7 +89,7 @@ export default function Landing() {
           <div className="flex flex-col items-center gap-6 justify-center mb-12">
             <Button 
               onClick={() => window.location.href = '/select-country'}
-              className="bg-rose-400 hover:bg-rose-500 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
             >
               <Play className="mr-2 w-5 h-5" />
               Start Practice Test
