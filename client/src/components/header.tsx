@@ -40,10 +40,10 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-sky-400 rounded-lg flex items-center justify-center shadow-lg">
+            <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center shadow-lg">
               <GraduationCap className="text-white" size={20} />
             </div>
-            <h1 className="text-2xl font-bold text-sky-600">Omniq</h1>
+            <h1 className="text-2xl font-bold text-blue-600">Omniq</h1>
           </div>
           
           {/* Desktop Navigation */}
@@ -53,8 +53,8 @@ export default function Header() {
                 <span
                   className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
                     isActive(item.href)
-                      ? "bg-orange-500 text-white shadow-lg"
-                      : "text-textSecondary hover:text-primary hover:bg-sky-50"
+                      ? "bg-yellow-400 text-slate-800 shadow-lg"
+                      : "text-textSecondary hover:text-primary hover:bg-blue-50"
                   }`}
                 >
                   {item.name}
