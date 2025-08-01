@@ -329,7 +329,7 @@ What would you like to know?`,
 
   if (!sessionStarted) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-yellow-50">
         <Header />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Card className="shadow-lg">
@@ -348,8 +348,8 @@ What would you like to know?`,
                   <h3 className="font-semibold">{t('practice.info.subjects')}</h3>
                   <p className="text-sm text-gray-600">{t('practice.info.subjectsDesc')}</p>
                 </div>
-                <div className="text-center p-4 bg-orange-50 rounded-lg">
-                  <Clock className="w-8 h-8 text-orange-600 mx-auto mb-2" />
+                <div className="text-center p-4 bg-blue-50 rounded-lg">
+                  <Clock className="w-8 h-8 text-blue-600 mx-auto mb-2" />
                   <h3 className="font-semibold">{t('practice.info.timePerQuestion')}</h3>
                   <p className="text-sm text-gray-600">{t('practice.info.timeDesc')}</p>
                 </div>
@@ -363,7 +363,7 @@ What would you like to know?`,
               <div className="text-center">
                 <Button 
                   onClick={startSession}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-lg text-lg"
+                  className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-8 py-4 rounded-lg text-lg"
                 >
                   {t('practice.startButton')}
                   <ArrowRight className="ml-2 w-5 h-5" />
@@ -378,7 +378,7 @@ What would you like to know?`,
 
   if (sessionCompleted && currentSession) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-yellow-50">
         <Header />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Card className="shadow-lg">
@@ -386,7 +386,7 @@ What would you like to know?`,
               <CardTitle className="text-3xl font-bold text-sky-600 mb-4">
                 {t('practice.completed.title')}
               </CardTitle>
-              <div className="text-4xl font-bold text-orange-500 mb-2">
+              <div className="text-4xl font-bold text-green-500 mb-2">
                 {currentSession.scorePercentage}%
               </div>
               <p className="text-gray-600">
@@ -437,7 +437,7 @@ What would you like to know?`,
   const userAnswer = answers[currentQuestion.id];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-yellow-50">
       <Header />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
@@ -519,13 +519,13 @@ What would you like to know?`,
                         <div key={index} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                           <div className={`flex max-w-[80%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'} gap-2`}>
                             <Avatar className="w-8 h-8">
-                              <AvatarFallback className={msg.role === 'user' ? 'bg-orange-500 text-white' : 'bg-sky-500 text-white'}>
+                              <AvatarFallback className={msg.role === 'user' ? 'bg-green-400 text-white' : 'bg-sky-500 text-white'}>
                                 {msg.role === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                               </AvatarFallback>
                             </Avatar>
                             <div className={`p-3 rounded-lg ${
                               msg.role === 'user' 
-                                ? 'bg-orange-500 text-white rounded-br-none' 
+                                ? 'bg-green-400 text-white rounded-br-none' 
                                 : 'bg-gray-100 text-gray-900 rounded-bl-none'
                             }`}>
                               <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
@@ -558,7 +558,7 @@ What would you like to know?`,
               <Button 
                 onClick={handleNext}
                 disabled={!userAnswer}
-                className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-lg"
+                className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-6 py-2 rounded-lg"
               >
                 {currentQuestionIndex === totalQuestions - 1 ? t('practice.finishButton') : t('practice.nextButton')}
                 <ArrowRight className="ml-2 w-4 h-4" />

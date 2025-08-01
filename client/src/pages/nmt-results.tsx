@@ -96,7 +96,7 @@ export default function NMTResults() {
 
   const getScoreColor = (score: number) => {
     if (score >= 80) return "text-green-600 bg-green-50 border-green-200";
-    if (score >= 60) return "text-orange-600 bg-orange-50 border-orange-200";
+    if (score >= 60) return "text-blue-600 bg-blue-50 border-blue-200";
     return "text-red-600 bg-red-50 border-red-200";
   };
 
@@ -113,7 +113,7 @@ export default function NMTResults() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-yellow-50">
       <Header />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Header */}
@@ -205,7 +205,7 @@ export default function NMTResults() {
                     <div className="space-y-1">
                       {getWeakTopics(session).length > 0 ? (
                         getWeakTopics(session).map((topic) => (
-                          <Badge key={topic} variant="outline" className="text-xs bg-orange-50 text-orange-700 border-orange-200 capitalize">
+                          <Badge key={topic} variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200 capitalize">
                             {topic.replace('_', ' ')}
                           </Badge>
                         ))
@@ -280,7 +280,7 @@ export default function NMTResults() {
               </p>
               <Button 
                 onClick={() => window.location.href = '/nmt-practice'}
-                className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg"
+                className="bg-blue-300 hover:bg-blue-400 text-gray-800 font-semibold px-8 py-3 rounded-lg"
               >
                 Take Another Practice Test
               </Button>
