@@ -113,7 +113,13 @@ export default function Progress() {
               <div className="text-center py-8 text-textSecondary">
                 <Target size={48} className="mx-auto mb-4 opacity-50" />
                 <p className="text-lg font-medium mb-2">No practice sessions yet</p>
-                <p>Start practicing to see your progress here!</p>
+                <p className="mb-4">Complete a Canadian provincial exam practice test to see your detailed progress and personalized recommendations here!</p>
+                <Button 
+                  onClick={() => window.location.href = '/'}
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  Start Your First Practice Test
+                </Button>
               </div>
             ) : (
               <div className="space-y-4">
