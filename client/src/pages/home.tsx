@@ -159,21 +159,21 @@ export default function Home() {
                 key={exam.id}
                 className={`cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 ${
                   selectedExam === exam.name
-                    ? "border-2 border-blue-500 shadow-lg bg-blue-50"
-                    : "border border-gray-200 hover:border-blue-200"
+                    ? "border-2 border-orange-500 shadow-lg bg-orange-50"
+                    : "border border-gray-200 hover:border-orange-200"
                 }`}
                 onClick={() => setSelectedExam(exam.name)}
               >
                 <CardContent className="p-6 text-center">
                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
                     selectedExam === exam.name 
-                      ? "bg-blue-600 shadow-lg" 
+                      ? "bg-orange-500 shadow-lg" 
                       : "bg-gray-200"
                   }`}>
                     <BookOpen className={selectedExam === exam.name ? "text-white" : "text-textSecondary"} size={24} />
                   </div>
                   <h4 className={`font-bold mb-2 ${
-                    selectedExam === exam.name ? "text-blue-600" : "text-textPrimary"
+                    selectedExam === exam.name ? "text-orange-600" : "text-textPrimary"
                   }`}>
                     {exam.displayName || exam.name}
                   </h4>
@@ -204,6 +204,9 @@ export default function Home() {
             ))}
           </div>
         </div>
+
+        {/* Weakness Analysis */}
+        {user && <WeaknessAnalysis userId={user.id} />}
 
 
       </main>

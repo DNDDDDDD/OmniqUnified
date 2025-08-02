@@ -104,7 +104,7 @@ export default function WeaknessAnalysis({ userId }: WeaknessAnalysisProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg font-semibold">Weakness Analysis</CardTitle>
+        <CardTitle className="text-lg font-semibold text-blue-600">Weakness Analysis</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -141,7 +141,7 @@ export default function WeaknessAnalysis({ userId }: WeaknessAnalysisProps) {
 
           {analysis?.recommendations && analysis.recommendations.length > 0 && (
             <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <h6 className="font-semibold text-primary mb-4">Detailed Study Recommendations</h6>
+              <h6 className="font-semibold text-blue-600 mb-4">Detailed Study Recommendations</h6>
               <div className="space-y-4">
                 {analysis.recommendations.map((rec: any, index: number) => (
                   <div key={index} className="bg-white p-4 rounded-lg border border-blue-100">
