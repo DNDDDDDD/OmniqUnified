@@ -154,6 +154,12 @@ export default function CanadaPractice() {
   const totalQuestions = questions.length;
   const progress = ((currentQuestionIndex + 1) / totalQuestions) * 100;
 
+  // Get user data for progress tracking
+  const { data: user } = useQuery<any>({
+    queryKey: ["/api/auth/user"],
+    retry: false,
+  });
+
   // Get selected test data
   useEffect(() => {
     const testDataStr = localStorage.getItem('selectedTestData');
@@ -307,6 +313,24 @@ export default function CanadaPractice() {
         console.log("Session update failed - continuing without saving");
         // Continue anyway - results are stored in localStorage
       }
+    } else {
+      // Save progress to localStorage for demo purposes
+      const progressData = {
+        date: new Date().toISOString(),
+        testType: selectedTest?.id || 'canada-exam',
+        province: testInfo?.province || 'Canada',
+        questionsAttempted: totalQuestions,
+        questionsCorrect: correctCount,
+        scorePercentage,
+        subjectScores,
+        topicBreakdown
+      };
+      
+      const existingProgress = JSON.parse(localStorage.getItem('userProgress') || '[]');
+      existingProgress.push(progressData);
+      localStorage.setItem('userProgress', JSON.stringify(existingProgress));
+      
+      console.log("Progress saved to localStorage (not authenticated)");
     }
 
     // Redirect to results
@@ -459,6 +483,33 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
                   <Target className="w-8 h-8 text-green-600 mx-auto mb-2" />
                   <h3 className="font-semibold">Practice Questions</h3>
                   <p className="text-sm text-gray-600">{totalQuestions} Questions</p>
+                </div>
+              </div>
+
+              {/* Authentication Status */}
+              <div className={`p-4 rounded-lg ${user ? 'bg-green-50 border border-green-200' : 'bg-orange-50 border border-orange-200'}`}>
+                <div className="flex items-center space-x-3">
+                  <User className={user ? 'text-green-600' : 'text-orange-600'} size={20} />
+                  <div>
+                    {user ? (
+                      <p className="text-green-800">
+                        <span className="font-semibold">Logged in</span> - Your progress will be saved and tracked
+                      </p>
+                    ) : (
+                      <div>
+                        <p className="text-orange-800 mb-2">
+                          <span className="font-semibold">Not logged in</span> - Progress won't be saved to database
+                        </p>
+                        <Button 
+                          onClick={() => window.location.href = '/api/login'}
+                          size="sm"
+                          className="bg-sky-400 hover:bg-sky-500 text-white"
+                        >
+                          Login to Save Progress
+                        </Button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
