@@ -210,13 +210,17 @@ export default function CanadaPractice() {
           completed: false
         };
         
+        console.log("Creating session for authenticated user:", user.id);
         const response = await apiRequest('/api/practice/start', 'POST', sessionData);
         setSession(response);
-        console.log("Session created for user:", response);
+        console.log("✅ Session created successfully:", response);
       } catch (error) {
-        console.log("Starting practice without user session");
+        console.error("❌ Session creation failed:", error);
+        console.log("Starting practice without user session - progress won't be saved");
         // Continue without session - this is expected for unauthenticated users
       }
+    } else {
+      console.log("📝 No authenticated user - starting practice without session tracking");
     }
   };
 
@@ -295,25 +299,37 @@ export default function CanadaPractice() {
     // Update session if exists and user is authenticated
     if (session?.id && user && 'id' in user) {
       try {
-        await apiRequest(`/api/practice/sessions/${session.id}`, 'PATCH', {
+        console.log("🔄 Updating session:", session.id, "for user:", user.id);
+        
+        const updateData = {
           questionsAttempted: totalQuestions,
           questionsCorrect: correctCount,
           scorePercentage,
           subjectScores,
           topicBreakdown,
           completed: true
-        });
+        };
         
-        console.log("Session updated successfully - progress will be tracked");
+        console.log("📊 Session update data:", updateData);
         
-        // Invalidate progress data to refresh it
-        queryClient.invalidateQueries({ queryKey: [`/api/progress/${user.id}`] });
-        queryClient.invalidateQueries({ queryKey: [`/api/sessions/${user.id}`] });
+        const response = await apiRequest(`/api/practice/sessions/${session.id}`, 'PATCH', updateData);
+        
+        console.log("✅ Session updated successfully:", response);
+        console.log("🎯 Progress will be tracked for user:", user.id);
+        
+        // Invalidate progress data to refresh it immediately
+        await queryClient.invalidateQueries({ queryKey: [`/api/progress/${user.id}`] });
+        await queryClient.invalidateQueries({ queryKey: [`/api/sessions/${user.id}`] });
+        
+        console.log("🔄 Progress cache invalidated - fresh data will be loaded");
       } catch (error) {
-        console.log("Session update failed - continuing without saving");
+        console.error("❌ Session update failed:", error);
+        console.log("⚠️ Progress won't be saved to database");
         // Continue anyway - results are stored in localStorage
       }
     } else {
+      console.log("📝 No session or user - saving to localStorage only");
+      
       // Save progress to localStorage for demo purposes
       const progressData = {
         date: new Date().toISOString(),
@@ -330,7 +346,7 @@ export default function CanadaPractice() {
       existingProgress.push(progressData);
       localStorage.setItem('userProgress', JSON.stringify(existingProgress));
       
-      console.log("Progress saved to localStorage (not authenticated)");
+      console.log("💾 Progress saved to localStorage (not authenticated)");
     }
 
     // Redirect to results
@@ -501,7 +517,7 @@ Guide them to build stronger arguments or interpretations using BC context. Expl
                           <span className="font-semibold">Not logged in</span> - Progress won't be saved to database
                         </p>
                         <Button 
-                          onClick={() => window.location.href = '/api/login'}
+                          onClick={() => window.open('/api/login', '_blank')}
                           size="sm"
                           className="bg-sky-400 hover:bg-sky-500 text-white"
                         >

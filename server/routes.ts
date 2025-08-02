@@ -108,8 +108,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId = req.user.claims.sub;
       }
       
+      console.log("Starting practice session - User:", userId ? "authenticated" : "not authenticated");
+      console.log("Request body:", req.body);
+      
       // If no authenticated user, return 401
       if (!userId) {
+        console.log("❌ Authentication required for session creation");
         return res.status(401).json({ message: "Authentication required" });
       }
       
@@ -118,14 +122,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId
       };
       
+      console.log("📝 Creating session with data:", sessionData);
+      
       const validatedData = insertPracticeSessionSchema.parse(sessionData);
       const session = await storage.createPracticeSession(validatedData);
+      
+      console.log("✅ Session created successfully:", session);
       res.json(session);
     } catch (error) {
       if (error instanceof z.ZodError) {
+        console.error("❌ Validation error:", error.errors);
         return res.status(400).json({ message: "Invalid session data", errors: error.errors });
       }
-      console.error("Failed to start practice session:", error);
+      console.error("❌ Failed to start practice session:", error);
       res.status(500).json({ message: "Failed to start practice session" });
     }
   });
@@ -201,23 +210,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sessionId = parseInt(req.params.sessionId);
       const updateData = req.body;
       
+      console.log("📝 Updating session ID:", sessionId);
+      console.log("📊 Update data:", updateData);
+      
       // Verify session exists
       const session = await storage.getPracticeSession(sessionId);
       if (!session) {
+        console.log("❌ Session not found:", sessionId);
         return res.status(404).json({ message: "Session not found" });
       }
       
+      console.log("✅ Found session:", session);
+      
       // Update session with final results
       const updatedSession = await storage.updatePracticeSession(sessionId, updateData);
+      console.log("📝 Session updated:", updatedSession);
       
       // Update user progress if session is completed
       if (updateData.completed && session.userId) {
+        console.log("🎯 Updating user progress for:", session.userId);
         await updateUserProgress(session.userId, updatedSession);
       }
       
       res.json(updatedSession);
     } catch (error) {
-      console.error("Failed to update session:", error);
+      console.error("❌ Failed to update session:", error);
       res.status(500).json({ message: "Failed to update session" });
     }
   });
