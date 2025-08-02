@@ -188,22 +188,29 @@ export default function CanadaPractice() {
     setSessionStarted(true);
     setTimeLeft(questions[0].timeLimit);
     
-    // Create session in database (if user is authenticated)
-    const sessionData = {
-      examType: selectedTest?.id?.toUpperCase().replace('-', '_') || 'CANADA_EXAM',
-      countryCode: 'CA',
-      subjects: selectedTest?.subjects || ['General'],
-      questionsAttempted: 0,
-      questionsCorrect: 0,
-      completed: false
-    };
+    const testInfo = canadianProvinces[selectedTest?.id as keyof typeof canadianProvinces];
     
-    try {
-      const response = await apiRequest('/api/practice/start', 'POST', sessionData);
-      setSession(response);
-    } catch (error) {
-      console.log("Starting practice without user session");
-      // Continue without session - this is expected for unauthenticated users
+    // Create session in database (if user is authenticated)
+    if (user && 'id' in user) {
+      try {
+        const sessionData = {
+          userId: user.id,
+          examType: selectedTest?.id?.toUpperCase().replace('-', '_') || 'CANADA_EXAM',
+          countryCode: 'CA',
+          province: testInfo?.province || 'Canada',
+          subjects: testInfo?.subjects.slice(0, 3) || ['General'],
+          questionsAttempted: 0,
+          questionsCorrect: 0,
+          completed: false
+        };
+        
+        const response = await apiRequest('/api/practice/start', 'POST', sessionData);
+        setSession(response);
+        console.log("Session created for user:", response);
+      } catch (error) {
+        console.log("Starting practice without user session");
+        // Continue without session - this is expected for unauthenticated users
+      }
     }
   };
 
@@ -279,8 +286,8 @@ export default function CanadaPractice() {
 
     localStorage.setItem('canadaResults', JSON.stringify(results));
 
-    // Update session if exists
-    if (session?.id) {
+    // Update session if exists and user is authenticated
+    if (session?.id && user && 'id' in user) {
       try {
         await apiRequest(`/api/practice/sessions/${session.id}`, 'PATCH', {
           questionsAttempted: totalQuestions,
@@ -290,6 +297,12 @@ export default function CanadaPractice() {
           topicBreakdown,
           completed: true
         });
+        
+        console.log("Session updated successfully - progress will be tracked");
+        
+        // Invalidate progress data to refresh it
+        queryClient.invalidateQueries({ queryKey: [`/api/progress/${user.id}`] });
+        queryClient.invalidateQueries({ queryKey: [`/api/sessions/${user.id}`] });
       } catch (error) {
         console.log("Session update failed - continuing without saving");
         // Continue anyway - results are stored in localStorage

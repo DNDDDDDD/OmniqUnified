@@ -220,3 +220,76 @@ export async function analyzeWeaknesses(attempts: Array<{questionId: number, isC
     };
   }
 }
+
+export async function generateCanadianStudyPlan(
+  userProgress: any[], 
+  examType: string, 
+  province: string = 'Canada'
+): Promise<any[]> {
+  try {
+    const weakAreas = userProgress.filter(p => p.accuracy < 75);
+    
+    if (weakAreas.length === 0) {
+      return [{
+        skill: "Maintain Excellence",
+        description: "Continue practicing to maintain your strong performance across all areas",
+        methods: ["Review challenging questions weekly", "Take timed practice tests", "Focus on speed and accuracy"],
+        target: "Maintain 80%+ accuracy across all subjects",
+        timeline: "Practice 15-20 minutes daily"
+      }];
+    }
+
+    const prompt = `Create a personalized study plan for a ${province} student preparing for ${examType} provincial exam.
+
+Current performance:
+${weakAreas.map(area => `- ${area.subject}: ${area.accuracy}% accuracy (needs improvement)`).join('\n')}
+
+Provide 3-5 specific study recommendations tailored to Canadian curriculum standards. Each should include:
+1. Subject-specific skill focus
+2. Daily practice activities (15-30 minutes)
+3. Canadian educational resources and methods
+4. Realistic improvement timeline
+5. Measurable targets
+
+Use Canadian spelling (favour, analyse, centre) and reference provincial curriculum expectations.
+
+Return as JSON array:
+[
+  {
+    "skill": "Subject/skill area",
+    "description": "What to focus on and why it matters for provincial success", 
+    "methods": ["Specific daily activity 1", "Canadian resource 2", "Practice technique 3"],
+    "target": "Measurable goal (e.g., reach 80% accuracy)",
+    "timeline": "Realistic timeframe (e.g., 2-3 weeks)"
+  }
+]`;
+
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
+      messages: [
+        {
+          role: "system",
+          content: `You are a Canadian education specialist focusing on ${province} provincial curriculum standards. Provide practical study advice aligned with Canadian educational expectations and spelling conventions.`
+        },
+        {
+          role: "user", 
+          content: prompt
+        }
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.6
+    });
+
+    const result = JSON.parse(response.choices[0].message.content || "[]");
+    return result.recommendations || result || [];
+  } catch (error) {
+    console.error("Error generating Canadian study plan:", error);
+    return [{
+      skill: "General Study Skills",
+      description: "Build strong foundation across all subject areas",
+      methods: ["Practice 20 minutes daily", "Review provincial curriculum expectations", "Focus on weak topics first"],
+      target: "Improve overall accuracy by 15%",
+      timeline: "4 weeks with consistent practice"
+    }];
+  }
+}

@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { generateQuestions, explainAnswer, chatWithTutor, analyzeWeaknesses } from "./services/openai";
+import { generateQuestions, explainAnswer, chatWithTutor, analyzeWeaknesses, generateCanadianStudyPlan } from "./services/openai";
 import { insertQuestionSchema, insertPracticeSessionSchema, insertQuestionAttemptSchema } from "@shared/schema";
 import { z } from "zod";
 
@@ -272,6 +272,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           updatedAt: new Date()
         });
       }
+      
+      console.log(`Progress updated for user ${userId}: ${session.subjects?.length || 0} subjects, ${session.scorePercentage}% overall`);
     } catch (error) {
       console.error("Failed to update user progress:", error);
     }
@@ -348,6 +350,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Failed to fetch user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Get personalized study recommendations
+  app.get("/api/study-plan/:userId", async (req, res) => {
+    try {
+      const userId = req.params.userId;
+      const progress = await storage.getUserProgress(userId);
+      
+      if (progress.length === 0) {
+        return res.json([]);
+      }
+      
+      // Determine exam type and province from user's recent progress
+      const recentProgress = progress[0];
+      const examType = recentProgress.examType || 'CANADA_EXAM';
+      const province = 'Canada'; // Could be extracted from session data if available
+      
+      // Generate AI-powered study recommendations
+      const recommendations = await generateCanadianStudyPlan(progress, examType, province);
+      
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Failed to generate study plan:", error);
+      res.status(500).json({ message: "Failed to generate study plan" });
     }
   });
 
