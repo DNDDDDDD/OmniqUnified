@@ -330,6 +330,9 @@ export default function CanadaPractice() {
     } else {
       console.log("📝 No session or user - saving to localStorage only");
       
+      // Get test info for localStorage saving
+      const testInfo = canadianProvinces[selectedTest?.id as keyof typeof canadianProvinces];
+      
       // Save progress to localStorage for demo purposes
       const progressData = {
         date: new Date().toISOString(),
