@@ -55,11 +55,18 @@ function CircularProgress({ percentage, color, size = 64 }: CircularProgressProp
 
 export default function ProgressChart({ progress }: ProgressChartProps) {
   const sectionColors = {
-    Reading: "text-primary",
-    Listening: "text-secondary", 
-    Writing: "text-accent",
-    Speaking: "text-purple-600",
-    Grammar: "text-green-600"
+    "Math 30-1": "text-orange-600",
+    "Math 30-2": "text-orange-500", 
+    "English 30-1": "text-sky-600",
+    "English 30-2": "text-sky-500",
+    "Reading Comprehension": "text-green-600",
+    "Written Communication": "text-purple-600",
+    "Numeracy Skills": "text-blue-600",
+    "Reading": "text-green-600",
+    "Listening": "text-blue-600", 
+    "Writing": "text-purple-600",
+    "Speaking": "text-orange-600",
+    "Grammar": "text-sky-600"
   };
 
   const getWeeklyImprovement = (section: string) => {
@@ -92,21 +99,28 @@ export default function ProgressChart({ progress }: ProgressChartProps) {
               <p className="text-sm mt-1">Start practicing to see your progress!</p>
             </div>
           ) : (
-            progress.map((item) => {
-              const color = sectionColors[item.section as keyof typeof sectionColors] || "text-gray-600";
-              const improvement = getWeeklyImprovement(item.section);
+            progress.map((item: any) => {
+              const color = sectionColors[item.subject as keyof typeof sectionColors] || "text-sky-600";
+              
+              // Handle accuracy that might be an object {correct, total} or a number
+              let accuracyPercentage = 0;
+              if (typeof item.accuracy === 'object' && item.accuracy && 'correct' in item.accuracy && 'total' in item.accuracy) {
+                accuracyPercentage = item.accuracy.total > 0 ? Math.round((item.accuracy.correct / item.accuracy.total) * 100) : 0;
+              } else if (typeof item.accuracy === 'number') {
+                accuracyPercentage = item.accuracy;
+              }
               
               return (
-                <div key={`${item.examType}-${item.section}`} className="text-center">
+                <div key={`${item.examType}-${item.subject}`} className="text-center">
                   <div className="flex justify-center mb-3">
                     <CircularProgress 
-                      percentage={item.accuracy} 
+                      percentage={accuracyPercentage} 
                       color={color}
                     />
                   </div>
-                  <p className="font-medium">{item.section}</p>
+                  <p className="font-medium">{item.subject}</p>
                   <p className="text-xs text-textSecondary">
-                    {improvement > 0 ? '+' : ''}{improvement}% this week
+                    {item.totalQuestions} questions practiced
                   </p>
                 </div>
               );

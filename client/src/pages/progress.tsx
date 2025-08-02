@@ -187,9 +187,27 @@ export default function Progress() {
             <CardContent>
               <div className="space-y-4">
                 {progress
-                  .filter((p: any) => p.accuracy < 75)
+                  .filter((p: any) => {
+                    // Handle accuracy that might be an object {correct, total} or a number
+                    let accuracyPercentage = 0;
+                    if (typeof p.accuracy === 'object' && p.accuracy && 'correct' in p.accuracy && 'total' in p.accuracy) {
+                      accuracyPercentage = p.accuracy.total > 0 ? Math.round((p.accuracy.correct / p.accuracy.total) * 100) : 0;
+                    } else if (typeof p.accuracy === 'number') {
+                      accuracyPercentage = p.accuracy;
+                    }
+                    return accuracyPercentage < 75;
+                  })
                   .slice(0, 3)
-                  .map((item: any) => (
+                  .map((item: any) => {
+                    // Calculate display accuracy
+                    let displayAccuracy = 0;
+                    if (typeof item.accuracy === 'object' && item.accuracy && 'correct' in item.accuracy && 'total' in item.accuracy) {
+                      displayAccuracy = item.accuracy.total > 0 ? Math.round((item.accuracy.correct / item.accuracy.total) * 100) : 0;
+                    } else if (typeof item.accuracy === 'number') {
+                      displayAccuracy = item.accuracy;
+                    }
+                    
+                    return (
                     <div
                       key={`${item.examType}-${item.subject}`}
                       className="flex items-center justify-between p-4 bg-orange-50 border border-orange-200 rounded-lg"
@@ -199,7 +217,7 @@ export default function Progress() {
                           Focus on {item.subject} Skills
                         </h5>
                         <p className="text-sm text-textSecondary mb-2">
-                          Your {item.subject} accuracy is {item.accuracy}% in {item.examType}. Here's how to improve:
+                          Your {item.subject} accuracy is {displayAccuracy}% in {item.examType}. Here's how to improve:
                         </p>
                         <div className="text-xs text-gray-600 space-y-1">
                           <div className="flex items-center">
@@ -241,9 +259,18 @@ export default function Progress() {
                         Focus Area
                       </Badge>
                     </div>
-                  ))}
+                    );
+                  })}
                 
-                {progress.filter((p: any) => p.accuracy < 75).length === 0 && (
+                {progress.filter((p: any) => {
+                  let accuracyPercentage = 0;
+                  if (typeof p.accuracy === 'object' && p.accuracy && 'correct' in p.accuracy && 'total' in p.accuracy) {
+                    accuracyPercentage = p.accuracy.total > 0 ? Math.round((p.accuracy.correct / p.accuracy.total) * 100) : 0;
+                  } else if (typeof p.accuracy === 'number') {
+                    accuracyPercentage = p.accuracy;
+                  }
+                  return accuracyPercentage < 75;
+                }).length === 0 && (
                   <div className="text-center py-8 text-textSecondary">
                     <Award size={48} className="mx-auto mb-4 text-green-500" />
                     <h3 className="text-lg font-semibold text-textPrimary mb-2">Excellent Progress! 🎉</h3>
